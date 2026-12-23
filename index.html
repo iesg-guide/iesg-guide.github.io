@@ -24,7 +24,9 @@ bdi{direction:ltr;unicode-bidi:isolate}
 
 <style>
 .app{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:100vh;min-height:100dvh}
-.scene{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#E3EEF7;grid-column:2;grid-row:1}
+.scene{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#E4EEF7,#F8F5EF 25%,#FBECD6 45%,#F0E0C8 60%,#CDD3DA 70%,#C0D7E2);grid-column:2;grid-row:1}
+.scene[data-h=day]{background:linear-gradient(#EAF4FC,#F2FBFA 25%,#E9F7F4 45%,#D8EEEE 60%,#BDD8E0 70%,#C3DFE8)}.scene[data-h=gold]{background:linear-gradient(#EBF2F4,#FBF3E1 25%,#FFE6BB 45%,#F0DAB8 60%,#D3D1CE 70%,#BED4DC)}.scene[data-h=dusk]{background:linear-gradient(#12304A,#1C536C 25%,#38798C 45%,#5598A3 60%,#407987 70%,#18415A)}.scene[data-h=night]{background:linear-gradient(#0C141D,#0F1A29 25%,#132737 45%,#1C4655 60%,#224A58 70%,#0E1E2C)}
+.art img,.boat img{transition:opacity .35s}.scene img:not([srcset]){opacity:0!important;animation:none!important}
 .scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .8s}
 .scene[data-h=dawn] .dawn,.scene[data-h=day] .day,.scene[data-h=gold] .gold,.scene[data-h=dusk] .dusk,.scene[data-h=night] .night{opacity:1}
 .halo{position:absolute;left:50%;bottom:17%;height:56%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:rgba(214,246,232,.86);box-shadow:0 0 0 9px rgba(255,255,255,.35),0 0 0 11px rgba(17,149,199,.16),0 0 0 22px rgba(255,255,255,.22),0 0 0 24px rgba(17,149,199,.12),0 0 0 36px rgba(255,255,255,.14),0 0 0 38px rgba(17,149,199,.08);transition:background .8s,opacity .5s}
@@ -61,16 +63,16 @@ bdi{direction:ltr;unicode-bidi:isolate}
 
 <div class="app">
 <div class="scene" id="scene" data-h="dawn" aria-hidden="true">
-  <img class="bg dawn" src="dawn.webp" srcset="dawn.webp 2240w, dawn-l.webp 3840w" sizes="(max-width:900px) 100vw, 178vh" alt=""><img class="bg day" src="day.webp" srcset="day.webp 2240w, day-l.webp 3840w" sizes="(max-width:900px) 100vw, 178vh" alt=""><img class="bg gold" src="gold.webp" srcset="gold.webp 2240w, gold-l.webp 3840w" sizes="(max-width:900px) 100vw, 178vh" alt=""><img class="bg dusk" src="dusk.webp" srcset="dusk.webp 2240w, dusk-l.webp 3840w" sizes="(max-width:900px) 100vw, 178vh" alt=""><img class="bg night" src="night.webp" srcset="night.webp 2240w, night-l.webp 3840w" sizes="(max-width:900px) 100vw, 178vh" alt="">
+  <img class="bg dawn" data-p="dawn" srcset="dawn-s.webp .5x" fetchpriority="high" alt=""><img class="bg day" data-p="day" alt=""><img class="bg gold" data-p="gold" alt=""><img class="bg dusk" data-p="dusk" alt=""><img class="bg night" data-p="night" alt="">
   <div class="halo"></div>
   <svg class="wave" viewBox="0 0 1000 38" preserveAspectRatio="none"><g fill="none" vector-effect="non-scaling-stroke"><path d="M1000 16C860 6 760 30 620 26S400 8 250 20" stroke="#17A09A" stroke-width="16" opacity=".18" vector-effect="non-scaling-stroke"/><path d="M1000 16C860 6 760 30 620 26S400 8 250 20" stroke="#159A8F" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M80 20C50 23 20 17 0 20" stroke="#5E97AB" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13" vector-effect="non-scaling-stroke"/></g></svg>
-  <div class="art" data-a="0"><img src="a0.webp" srcset="a0.webp 1x, a0-l.webp 1.75x" alt="" style="margin-bottom:9%"></div>
-  <div class="art" data-a="1"><img src="a1.webp" srcset="a1.webp 1x, a1-l.webp 1.75x" alt=""></div>
-  <div class="art" data-a="2"><img src="a2.webp" srcset="a2.webp 1x, a2-l.webp 1.75x" alt=""></div>
-  <div class="art" data-a="3"><div class="rc"><img src="a3.webp" srcset="a3.webp 1x, a3-l.webp 1.75x" alt=""><div id="slip"></div></div></div>
-  <div class="art" data-a="4"><img src="a4.webp" srcset="a4.webp 1x, a4-l.webp 1.75x" alt="" style="max-width:96%"></div>
-  <div class="art" data-a="5"><span class="crt"><img src="a5.webp" srcset="a5.webp 1x, a5-l.webp 1.75x" alt="" style="width:100%;display:block"><img class="stamp" src="stamp.webp" alt=""></span></div>
-  <div class="boat"><img class="d" src="boat.webp" alt=""><img class="n" src="boat_n.webp" alt=""></div>
+  <div class="art on" data-a="0"><img data-p="a0" srcset="a0-s.webp .5x" fetchpriority="high" alt="" style="margin-bottom:9%"></div>
+  <div class="art" data-a="1"><img data-p="a1" alt=""></div>
+  <div class="art" data-a="2"><img data-p="a2" alt=""></div>
+  <div class="art" data-a="3"><div class="rc"><img data-p="a3" alt=""><div id="slip"></div></div></div>
+  <div class="art" data-a="4"><img data-p="a4" alt="" style="max-width:96%"></div>
+  <div class="art" data-a="5"><span class="crt"><img data-p="a5" alt="" width="1120" height="800" style="width:100%;height:auto;display:block"><img class="stamp" data-p="stamp" alt=""></span></div>
+  <div class="boat"><img class="d" data-p="boat" srcset="boat-s.webp .5x" alt=""><img class="n" data-p="boat_n" alt=""></div>
 </div>
 
 <button type="button" class="mus" id="mus" aria-pressed="true" aria-label="الموسيقى"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 35V12L37 8V31"/><circle cx="12.5" cy="35" r="4.8"/><circle cx="32.5" cy="31" r="4.8"/><path class="off" d="M7 8L41 42"/></svg></button>
@@ -128,7 +130,7 @@ main{flex:1 0 auto}
     <button type="button" aria-pressed="false"><i><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 25l10 10 20-22"/></svg></i><span><b>أرقام <bdi>Scope 1</bdi> و <bdi>Scope 2</bdi></b><small>من التقرير المتحقق منه</small></span></button>
   </div>
   <p class="cnt" id="cnt" aria-live="polite"></p>
-  <p class="we"><img src="icon.webp" alt="iESG"><span>علينا: نجهّز الملفات ونضغطها للحجم المطلوب</span></p>
+  <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>علينا: نجهّز الملفات ونضغطها للحجم المطلوب</span></p>
 </section>
 
 <section class="s" data-s="2" hidden>
@@ -141,7 +143,7 @@ main{flex:1 0 auto}
     <li><i>4</i><p>ارفعوا التقرير والبيان، واضغطوا <b>إرسال</b></p></li>
   </ol>
   <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>إرسال التقرير بالإيميل لا يُعتبر تقديمًا</span></p>
-  <p class="we"><img src="icon.webp" alt="iESG"><span>معاكم: نقدّم سوا خطوة بخطوة</span></p>
+  <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>معاكم: نقدّم سوا خطوة بخطوة</span></p>
   <a class="btn form" target="_blank" rel="noopener" href="https://fra.gov.eg/%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%b3%d9%86%d9%88%d9%8a-%d9%84%d8%a5%d9%81%d8%b5%d8%a7%d8%ad-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7-2/">افتحوا النموذج 1 على موقع الهيئة<svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14L12 36M14 12H36V34"/></svg></a>
   <p class="ask">سؤال عن النموذج؟ <a href="mailto:RCSF@fra.gov.eg"><bdi>RCSF@fra.gov.eg</bdi></a></p>
 </section>
@@ -188,7 +190,7 @@ main{flex:1 0 auto}
     <li><i>4</i><p>سجّلوها محاسبيًا: <b>أصل غير ملموس</b></p></li>
   </ol>
   <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>الشراء من السجلات مباشرة بره البورصة لا يُحتسب</span></p>
-  <p class="we"><img src="icon.webp" alt="iESG"><span>معاكم: نختار السمسار والشهادات والتوقيت</span></p>
+  <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>معاكم: نختار السمسار والشهادات والتوقيت</span></p>
 </section>
 
 <section class="s" data-s="5" hidden>
@@ -199,7 +201,7 @@ main{flex:1 0 auto}
     <li><i>2</i><p>استلموا <b>شهادة الإعدام</b> باسم شركتكم</p></li>
     <li><i>3</i><p>ارفعوها على النموذج 2 بنفس كلمة السر</p></li>
   </ol>
-  <p class="we"><img src="icon.webp" alt="iESG"><span>علينا: نجهّز الإخطار ومرفقاته</span></p>
+  <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>علينا: نجهّز الإخطار ومرفقاته</span></p>
   <a class="btn form" target="_blank" rel="noopener" href="https://fra.gov.eg/%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a5%d8%ae%d8%b7%d8%a7%d8%b1-%d8%a5%d8%b9%d8%af%d8%a7%d9%85-%d8%b4%d9%87%d8%a7%d8%af%d8%a7%d8%aa-%d8%ae%d9%81%d8%b6-%d8%a7%d9%84%d8%a7%d9%86%d8%a8%d8%b9%d8%a7%d8%ab-2/">افتحوا النموذج 2 على موقع الهيئة<svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14L12 36M14 12H36V34"/></svg></a>
   <p class="ask">سؤال عن النموذج؟ <a href="mailto:RCSF@fra.gov.eg"><bdi>RCSF@fra.gov.eg</bdi></a></p>
 </section>
@@ -295,6 +297,7 @@ function go(n, user) {
   $('go').classList.toggle('zero', n === 0); $('src').hidden = n > 0 && n < 6; $('next').textContent = n === 0 ? 'ابدأوا بالخطوة الأولى' : n === 6 ? 'ارجعوا للبداية' : n === 5 ? 'كده خلصنا' : 'التالي: ' + NAME[n + 1];
   const dark = n >= 5 && matchMedia('(max-width:900px)').matches; $('logo').src = LOGO[dark ? 'dark' : 'light'];
   if (user) { au.pause(); if (state.sound) speak(true); else voice('say'); save(); if (location.hash.slice(1) !== IDS[n]) location.hash = IDS[n]; scrollTo(0, 0); document.querySelector('.s:not([hidden]) h1').focus({ preventScroll: true }) }
+  load();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go, true) });
 $('next').addEventListener('click', () => go(state.step === 6 ? 0 : state.step + 1, true)); $('back').addEventListener('click', () => go(state.step - 1, true));
@@ -308,8 +311,30 @@ matchMedia('(max-width:900px)').addEventListener('change', () => go(state.step))
 const li = (...n) => n.map(i => '.li li:nth-child(' + i + ')').join(), ck = i => '#ck button:nth-child(' + i + ')', slip = i => '.slip dl>div:nth-child(' + i + ')';
 const CUES = [[], [[1.3, ck(1)], [6.1, ck(2)], [9, '']], [[2, li(1)], [7, li(2)], [8.7, li(3)], [14.1, li(4)], [16.1, '.no'], [18.9, '']], [[3.8, li(1)], [5.5, slip(3)], [6.6, slip(4)], [7.6, li(2)], [9.8, '']],
   [[1.4, li(1)], [6.1, ''], [8.9, '.no'], [11.3, '']], [[1.4, li(1)], [5.1, li(2, 3)], [7.8, '']], []];
-const FILE = n => 'voice-' + n + '.mp3', TUNE = 'music.mp3', LOGO = { light: 'logo_light.webp', dark: 'logo_dark.webp' }; let loaded = -1;
+const FILE = n => 'voice-' + n + '.mp3', TUNE = 'music.mp3', IMG = n => n + '.webp', LOGO = { light: 'logo_light.webp', dark: 'logo_dark.webp' }; let loaded = -1;
 const au = new Audio(); au.preload = 'none'; let hot = '', tick = 0;
+
+// On a slow line everything at once means nothing for a minute. So files come one group at a time, in the order the reader needs them:
+// this step's pictures (small), the next step's, her next words, this step in full sharpness, the music, then the rest.
+const PICS = Object.fromEntries(all('[data-p]').map(e => [e.dataset.p, e])), has = { dawn: 1, a0: 1, boat: 1 }, jobs = {}, clip = {}; let turn = 0, tune = null;
+const need = n => n < 0 || n > 6 ? [] : [HOUR[n], n < 6 && 'a' + n, n > 4 ? 'boat_n' : 'boat', n === 5 && 'stamp'].filter(Boolean);
+const big = p => { const r = $('scene').getBoundingClientRect(), x = self.devicePixelRatio || 1; return p in PICS && (PICS[p].classList.contains('bg') ? Math.max(r.width, r.height * 16 / 9) * x > 2500 : p[0] === 'a' && r.height * .64 * x > 950) };
+const once = (k, f) => jobs[k] || (jobs[k] = f().catch(() => { delete jobs[k] }));   // the line dropped: the next step asks for it again
+const pic = (p, v) => (has[p] || 0) >= v ? null : once(p + v, async () => {
+  const [f, x] = p === 'stamp' ? [p, 1] : v === 1 ? [p + '-s', .5] : big(p) ? [p + '-l', 1.75] : [p, 1], i = new Image();
+  i.srcset = IMG(f) + ' ' + x + 'x'; await i.decode(); if ((has[p] || 0) < v) { PICS[p].decoding = 'sync'; PICS[p].srcset = i.srcset; has[p] = v }
+});
+const get = (u, as) => fetch(u).then(r => r.ok ? r[as]() : Promise.reject(r.status));
+const say = n => n > 6 ? null : once('voice' + n, async () => { clip[n] = URL.createObjectURL(await get(FILE(n), 'blob')) });
+const band = () => state.music ? once('tune', async () => { tune = await get(TUNE, 'arrayBuffer'); strike() }) : null;
+const heard = () => new Promise(ok => { const t0 = Date.now(), look = () => { const b = au.buffered, end = b.length ? b.end(b.length - 1) : 0; au.paused || au.error || clip[loaded] || (au.duration && end > au.duration - .5) || Date.now() - t0 > 20000 ? ok() : setTimeout(look, 200) }; look() });   // while she is still arriving, nothing else takes the line
+async function load() {
+  const me = ++turn, n = state.step, thrifty = navigator.connection && navigator.connection.saveData, near = [n + 1, n + 2, n - 1, n + 3, n - 2, n + 4, n - 3, n + 5, n + 6, n - 4, n - 5, n - 6].filter(i => i >= 0 && i < 7);
+  const plan = [() => need(n).map(p => pic(p, 1)), () => [heard()], () => need(n + 1).map(p => pic(p, 1)), () => [say(n + 1)], () => need(n).map(p => pic(p, 2)), () => need(n + 1).map(p => pic(p, 2)), () => [band()],
+    ...(thrifty ? [] : near.flatMap(i => [() => need(i).map(p => pic(p, 1)), () => [say(i)], () => need(i).map(p => pic(p, 2))]))];
+  for (const f of plan) { await Promise.all(f()); if (me !== turn) return }
+  if (need(n).some(p => !has[p])) setTimeout(() => { if (me === turn) load() }, 4000);
+}
 const light = q => { if (q === hot) return; hot = q; all('.hot').forEach(e => e.classList.remove('hot')); if (q) for (const e of [...document.querySelector('.s:not([hidden])').querySelectorAll(q), ...$('slip').querySelectorAll(q)]) e.classList.add('hot') };
 // soft music from the film. It starts with the first tap, steps back while she speaks, and repeats without a gap
 // (the file holds one minute plus half a second on each side, so the repeat always lands on the same note)
@@ -318,16 +343,20 @@ function level() {
   const on = state.music && !state.quiet; $('mus').setAttribute('aria-pressed', on);
   if (vol) { const talk = $('play').dataset.v === 'stop', g = !on || document.hidden ? 0 : talk ? .30 : .62; vol.gain.cancelScheduledValues(ctx.currentTime); vol.gain.setTargetAtTime(g, ctx.currentTime, g > vol.gain.value ? .9 : .22) }
 }
+function strike() {
+  if (!ctx || !tune) return; const b = tune; tune = null;
+  new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)).then(b => { const m = ctx.createBufferSource(); m.buffer = b; m.loop = true; m.loopStart = .5; m.loopEnd = 60.5; m.connect(vol); m.start(0, .5); level() }).catch(() => {});
+}
 function music() {
   const AC = self.AudioContext || self.webkitAudioContext; if (!AC || !state.music || state.quiet) return level();
   if (!ctx) {
     ctx = new AC(); vol = ctx.createGain(); vol.gain.value = 0; vol.connect(ctx.destination);
-    fetch(TUNE).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).then(b => { const m = ctx.createBufferSource(); m.buffer = b; m.loop = true; m.loopStart = .5; m.loopEnd = 60.5; m.connect(vol); m.start(0, .5); level() }).catch(() => { ctx = vol = null });
+    strike();
   }
   if (ctx.state === 'suspended') ctx.resume().catch(() => {}); level();
 }
 document.addEventListener('visibilitychange', () => { if (!ctx) return; level(); if (document.hidden) setTimeout(() => { if (document.hidden && ctx) ctx.suspend().catch(() => {}) }, 900); else if (state.music && !state.quiet) ctx.resume().catch(() => {}) });
-$('mus').addEventListener('click', () => { const on = state.music && !state.quiet; if (on) state.music = false; else { state.music = true; state.quiet = false } music(); save() });
+$('mus').addEventListener('click', () => { const on = state.music && !state.quiet; if (on) state.music = false; else { state.music = true; state.quiet = false; band() } music(); save() });
 function voice(v) {   // say = ready to play, stop = playing, more = finished
   const b = $('play'), n = state.step; b.dataset.v = v; b.classList.toggle('ask1', v === 'say' && n === 0 && !au.src);
   $('playT').textContent = v === 'stop' ? 'وقّفوا الصوت' : v === 'more' ? 'اسمعوا تاني' : n === 0 ? 'اسمعوا المقدمة' : 'شغّلوا الصوت'; $('next').classList.toggle('nudge', v === 'more');
@@ -336,8 +365,8 @@ function voice(v) {   // say = ready to play, stop = playing, more = finished
 }
 function follow() { const t = au.currentTime, c = CUES[state.step].filter(x => x[0] <= t).pop(); $('ring').style.strokeDasharray = 100 * t / (au.duration || 99) + ' 100'; light(c ? c[1] : ''); tick = requestAnimationFrame(follow) }
 function speak(fresh) {
-  if (fresh) { au.src = FILE(state.step); loaded = state.step; $('ring').style.strokeDasharray = '0 100' }
-  voice('stop'); music(); const mine = au.src; au.play().then(() => { cancelAnimationFrame(tick); follow() }).catch(() => { if (au.src === mine && au.paused) voice('say') });
+  if (fresh) { au.src = clip[state.step] || FILE(state.step); loaded = state.step; $('ring').style.strokeDasharray = '0 100' }
+  voice('stop'); music(); const mine = au.src; au.play().then(() => { cancelAnimationFrame(tick); follow() }).catch(() => { if (au.src !== mine || !(au.paused || au.error)) return; if (au.error) loaded = -1; voice('say') });
 }
 au.addEventListener('ended', () => { $('ring').style.strokeDasharray = '100 100'; voice('more') });
 $('play').addEventListener('click', () => {
