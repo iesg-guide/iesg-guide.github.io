@@ -31,7 +31,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .8s}
 .scene[data-h=dawn] .dawn,.scene[data-h=day] .day,.scene[data-h=gold] .gold,.scene[data-h=dusk] .dusk,.scene[data-h=night] .night{opacity:1}
 .halo{position:absolute;left:50%;bottom:17%;height:56%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:rgba(214,246,232,.86);box-shadow:0 0 0 9px rgba(255,255,255,.35),0 0 0 11px rgba(17,149,199,.16),0 0 0 22px rgba(255,255,255,.22),0 0 0 24px rgba(17,149,199,.12),0 0 0 36px rgba(255,255,255,.14),0 0 0 38px rgba(17,149,199,.08);transition:background .8s,opacity .5s}
-[data-h=gold] .halo{background:rgba(255,239,196,.9)}[data-h=dusk] .halo{background:rgba(42,120,130,.72)}[data-h=dawn] .halo,[data-h=night] .halo{opacity:0}
+[data-h=gold] .halo{background:rgba(255,239,196,.9)}[data-h=dusk] .halo{background:rgba(42,120,130,.72)}[data-h=dawn] .halo,[data-h=night] .halo{opacity:0}.scene.mailing .halo{opacity:1;background:rgba(255,240,200,.92);box-shadow:0 0 0 9px rgba(255,255,255,.35),0 0 0 11px rgba(233,170,70,.26),0 0 0 22px rgba(255,255,255,.22),0 0 0 24px rgba(233,170,70,.19),0 0 0 36px rgba(255,255,255,.14),0 0 0 38px rgba(233,170,70,.13)}
 .art{position:absolute;left:0;right:0;bottom:14.5%;height:64%;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateX(-46px);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;visibility:hidden}
 .art.on{opacity:1;transform:none;visibility:visible}
 .art>img{max-width:84%;max-height:100%;object-fit:contain}
@@ -45,9 +45,10 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .pane{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:22px clamp(24px,4.4vw,72px) 0}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top img{height:44px;display:block}.top a{font-weight:500;font-size:15px;text-decoration:none;color:var(--soft);padding:10px 0}
 /* the five steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin:0 -10px 26px}
-.steps::before,.steps::after{content:"";position:absolute;top:20px;height:5px;border-radius:3px;right:10%;left:10%;background:#DDE9EE}
-.steps::after{left:auto;width:calc(80%*var(--p,0));background:linear-gradient(270deg,var(--leaf),#0F9B93 55%,var(--sky));transition:width .7s cubic-bezier(.3,.8,.3,1)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin:0 -10px 26px}
+.steps::before,.steps::after{content:"";position:absolute;top:20px;height:5px;border-radius:3px;right:25%;left:8.333%;background:#DDE9EE}
+.steps [data-go="7"]::before{content:"";position:absolute;z-index:-1;top:20px;left:-50%;width:100%;border-top:5px dotted #CFE0E7}.steps svg{display:block;width:25px;height:25px}
+.steps::after{left:auto;width:calc(66.667%*var(--p,0));background:linear-gradient(270deg,var(--leaf),#0F9B93 55%,var(--sky));transition:width .7s cubic-bezier(.3,.8,.3,1)}
 .steps button{position:relative;z-index:1;border:0;background:none;padding:0 2px 6px;font-weight:500;font-size:15px;line-height:1.5;color:var(--soft)}
 .steps i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:#fff;border:3px solid #CFE0E7;font:600 18px/1 Poppins;color:var(--soft);transition:.3s}
 .steps .done i{background:var(--green);border-color:var(--green);color:#fff}
@@ -58,7 +59,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
  .mus{position:absolute;top:9px;left:14px;width:44px;height:44px}
  .app{display:block;padding-bottom:84px}.scene{position:relative;height:clamp(270px,38vh,400px);transition:height .4s}.scene.tall{height:414px}.pane{min-height:0;padding:18px 20px 24px}
  .top{position:absolute;z-index:3;top:10px;left:18px;right:18px;margin:0}.top img{height:34px}.top a{display:none}
- .art{height:66%;bottom:13%}.tall .art{height:76%;bottom:9%}.boat{width:19%;max-width:120px;left:3%}.crt{width:min(72%,285px,32vh);margin-bottom:4%}.steps{margin:0 -8px 24px}.steps i{width:38px;height:38px;font-size:16px}.steps::before,.steps::after{top:17px}.steps button{font-size:13.5px}
+ .art{height:66%;bottom:13%}.tall .art{height:76%;bottom:9%}.boat{width:19%;max-width:120px;left:3%}.crt{width:min(72%,285px,32vh);margin-bottom:4%}.steps{margin:0 -8px 24px}.steps i{width:38px;height:38px;font-size:16px}.steps::before,.steps::after,.steps [data-go="7"]::before{top:17px}.steps button{font-size:13.5px;padding:0 0 6px}.steps svg{width:21px;height:21px}
 }
 </style>
 
@@ -73,7 +74,13 @@ bdi{direction:ltr;unicode-bidi:isolate}
   <div class="art" data-a="3"><div class="rc"><img data-p="a3" alt=""><div id="slip"></div></div></div>
   <div class="art" data-a="4"><img data-p="a4" alt="" style="max-width:96%"></div>
   <div class="art" data-a="5"><span class="crt"><img data-p="a5" alt="" width="1120" height="800" style="width:100%;height:auto;display:block"><img class="stamp" data-p="stamp" alt=""></span></div>
-  <div class="art" data-a="7"><div class="mail" id="mailcard"><header><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>إيميل للهيئة<em>مثال</em></header><p class="to"><span>إلى</span><bdi data-m></bdi></p><p class="to"><span>نسخة</span><bdi>RCSF@fra.gov.eg</bdi></p><table><tr><th>الشركة</th><th><bdi>Scope 1</bdi></th><th><bdi>Scope 2</bdi></th></tr><tr><td class="r1">القابضة</td><td class="nu">4.2</td><td class="nu">6.3</td></tr><tr><td class="r2">التابعة الأولى</td><td class="nu">3.1</td><td class="nu">8.4</td></tr><tr><td class="r2">التابعة التانية</td><td class="nu">1.6</td><td class="nu">5.2</td></tr></table><p class="or">أو: تقرير واحد للمجموعة كلها</p></div></div>
+  <div class="art" data-a="7"><div class="hs" id="hs"><img class="qy" data-p="a7" alt="">
+    <div class="org"><div class="pan"></div><svg class="ol" viewBox="-210 -20 420 360" width="420" height="360" aria-hidden="true"><path pathLength="1" d="M0 86V100"/><path pathLength="1" d="M0 100H-110Q-128 100-128 118V158"/><path pathLength="1" d="M0 100V158"/><path pathLength="1" d="M0 100H110Q128 100 128 118V158"/></svg>
+      <div class="nd o1"><b>القابضة</b><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><div class="nd o2 s1"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><div class="nd o2 s2"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>الشركات التابعة</b></div><div class="nd o2 s3"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div></div>
+    <div class="mail"><header><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>إيميل للهيئة<em>مثال</em></header><p class="to"><span>إلى</span><bdi id="to1"></bdi></p><p class="to"><span>نسخة</span><bdi id="to2"></bdi></p>
+      <table><tr><th>الشركة</th><th class="n1"><bdi>Scope 1</bdi></th><th class="n2"><bdi>Scope 2</bdi></th></tr><tr class="r1"><td>الشركة القابضة</td><td class="nu">4.2</td><td class="nu">6.3</td></tr><tr class="r2"><td>الشركة التابعة الأولى</td><td class="nu">3.1</td><td class="nu">8.4</td></tr><tr class="r2 r3"><td>الشركة التابعة التانية</td><td class="nu">1.6</td><td class="nu">5.2</td></tr></table>
+      <p class="or"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="var(--green)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H29L38 14V43H12ZM29 5V14H38M18 23H32M18 30H32M18 37H27"/></svg>أو: تقرير واحد للمجموعة كلها</p></div>
+    <p class="wp"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg>قبل تقديم أي تقرير</p></div></div>
   <div class="boat"><img class="d" data-p="boat" srcset="boat-s.webp .5x" alt=""><img class="n" data-p="boat_n" alt=""></div>
 </div>
 
@@ -82,7 +89,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 <div class="pane">
 <div class="top"><img id="logo" src="logo_light.webp" alt="iESG" width="147" height="46"><a href="https://iesgadvisory.com">iesgadvisory.com</a></div>
 <nav class="steps" id="steps" aria-label="الخطوات الخمس">
-  <button type="button" data-go="1"><i>1</i>جهِّزوا</button><button type="button" data-go="2"><i>2</i>قدِّموا</button><button type="button" data-go="3"><i>3</i>احفظوا</button><button type="button" data-go="4"><i>4</i>اشتروا</button><button type="button" data-go="5"><i>5</i>أعدِموا</button>
+  <button type="button" data-go="7"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>قابضة؟</button><button type="button" data-go="1"><i>1</i>جهِّزوا</button><button type="button" data-go="2"><i>2</i>قدِّموا</button><button type="button" data-go="3"><i>3</i>احفظوا</button><button type="button" data-go="4"><i>4</i>اشتروا</button><button type="button" data-go="5"><i>5</i>أعدِموا</button>
 </nav>
 
 <style>
@@ -108,7 +115,6 @@ main{flex:1 0 auto}
 <section class="s" data-s="0">
   <h1 tabindex="-1">تقريركم اتحقق منه… <span>والخطوة الجاية؟</span></h1>
   <p class="sub">خمس خطوات بالصوت والصورة، من تقديم التقرير للهيئة لحد إعدام شهادات الكربون.</p>
-  <button type="button" class="hold" data-go="7"><i><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5H32V17H16ZM4 31H16V43H4ZM18 31H30V43H18ZM32 31H44V43H32ZM24 17V31M10 31V24H38V31"/></svg></i><span><b>شركة قابضة؟</b> ابعتوا إيميل للهيئة دلوقتي، قبل ما تقدّموا.</span><svg class="go7" width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 10L16 24L30 38"/></svg></button>
   <dl class="facts">
     <div><dt>31 ديسمبر 2026</dt><dd>آخر موعد لتقديم تقرير 2025<br><span class="left" id="left" hidden></span></dd></div>
     <div><dt><bdi>20%</bdi></dt><dd>من انبعاثاتكم مطلوب تعويضها</dd></div>
@@ -126,7 +132,6 @@ main{flex:1 0 auto}
 <section class="s" data-s="1" hidden>
   <h1 tabindex="-1">جهِّزوا <span>الملفات وكلمة السر</span></h1>
   <p class="sub">قبل ما تفتحوا النموذج. علّموا على اللي جاهز عندكم.</p>
-  <button type="button" class="hold slim" data-go="7"><i><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5H32V17H16ZM4 31H16V43H4ZM18 31H30V43H18ZM32 31H44V43H32ZM24 17V31M10 31V24H38V31"/></svg></i><span><b>شركة قابضة؟</b> إيميل الهيئة الأول.</span><svg class="go7" width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 10L16 24L30 38"/></svg></button>
   <div class="ck" id="ck">
     <button type="button" aria-pressed="false"><i><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 25l10 10 20-22"/></svg></i><span><b>التقرير وبيان التحقق</b><small>بصيغة PDF، مضغوطين لحد 5 ميجا</small></span></button>
     <button type="button" aria-pressed="false"><i><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 25l10 10 20-22"/></svg></i><span><b>كلمة السر</b><small>خاصة بشركتكم، وبتوصلكم من الهيئة</small></span></button>
@@ -211,34 +216,44 @@ main{flex:1 0 auto}
 </section>
 
 <style>
-.hold{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 6px;padding:11px 14px;border:2px solid #F3C178;border-radius:16px;background:#FFF3DC;color:#7A3A06;font-weight:500;font-size:16.5px;line-height:1.55;text-align:start;transition:border-color .2s,box-shadow .2s}.hold:hover{border-color:#E39A33;box-shadow:0 6px 18px rgba(192,78,12,.14)}
-.hold b{font-weight:700}.hold i{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;background:#fff;color:#C04E0C}.hold .go7{flex:none;margin-inline-start:auto}
-.hold.slim{margin-bottom:12px;padding:6px 12px;font-size:16px}.hold.slim i{width:34px;height:34px;border-radius:10px}.hold.slim i svg{width:21px;height:21px}
 .two{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.two .form{margin:0}.copy{background:#fff;color:var(--green);box-shadow:inset 0 0 0 2px #A9DCC6}
-.li+.no{margin-top:18px}.no+.we{margin-top:10px}.art[data-a="7"]{z-index:1}.who{margin-top:8px}.who a{padding:3px 0}
-.mail{width:min(430px,90%);margin-bottom:3.5%;border-radius:16px;background:#fff;box-shadow:0 22px 44px rgba(40,70,80,.20);overflow:hidden;font-size:15px;line-height:1.5;text-align:start}
-.mail header{display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(270deg,var(--leaf),#1F9E86 50%,var(--sky));color:#fff;font-weight:700;font-size:17px}.mail em{margin-inline-start:auto;font:600 13px/1 Alexandria,sans-serif;padding:6px 11px;border-radius:20px;background:#fff;color:var(--green)}
-.mail p{display:flex;gap:10px;padding:8px 18px;border-bottom:1.5px solid #E3EDF1;font-weight:600}.mail p span{flex:none;width:62px;font-weight:500;color:#56657A}
-.mail table{width:calc(100% - 36px);margin:8px 18px 0;border-collapse:collapse}.mail th{padding:5px 0;font-weight:500;font-size:13.5px;color:#56657A;text-align:start}.mail td{padding:6px 0;border-top:2px dotted #D3E1E7;font-weight:600}.mail th+th,.mail td+td{width:76px;text-align:center}.mail td+td{font:600 16px/1.5 Poppins;color:var(--green)}
-.mail p,.mail td{transition:background .3s}.mail .hot{background:#FFF1C4!important}.mail .or{display:block;margin:8px 18px 14px;padding:7px 12px;border:0;border-radius:10px;background:var(--mint);color:#0A5F4C;text-align:center}
-@media (max-width:900px){.mail{width:min(320px,90%);font-size:13px;margin-bottom:12px}.mail header{padding:8px 14px;font-size:15px}.mail p{padding:5px 14px}.mail p span{width:52px}.mail table{width:calc(100% - 28px);margin:4px 14px 0}.mail th{padding:3px 0;font-size:12px}.mail td{padding:3px 0}.mail td+td{font-size:14px}.mail th+th,.mail td+td{width:62px}.mail .or{margin:6px 14px 10px;padding:4px 10px}.two .btn{flex:1 1 100%}}
-@media (max-width:900px) and (max-height:720px){.scene.mailing{height:318px}.mail{zoom:.76}}
-@media (max-width:480px){.hold{gap:10px;padding:9px 12px;font-size:15.5px}.hold i{width:38px;height:38px}.hold.slim{padding:5px 10px;font-size:15.5px}[data-s="7"] h1{font-size:26px}}
-@media (min-width:901px) and (max-height:880px){.hold{padding:7px 14px}.hold i{width:38px;height:38px}.hold.slim{margin-bottom:8px;padding:4px 12px}.hold+.facts{gap:12px 28px;margin:14px 0 14px}.hold+.ck{gap:6px}.hold+.ck button{padding:5px 16px}[data-s="1"] .cnt{margin-top:6px}[data-s="1"] .we{margin-top:6px}[data-s="7"] .sub{margin-bottom:12px}[data-s="7"] .li{gap:8px}[data-s="7"] .no{margin-top:12px;padding:7px 16px}[data-s="7"] .we{margin-top:8px;padding:7px 16px}.two{margin-top:12px}.two .btn{min-height:48px}[data-s="7"] .ask a{padding:4px 0}}
-@media (min-width:901px) and (max-height:750px){.hold{padding:7px 12px}.hold i{width:36px;height:36px}.hold.slim{margin-bottom:8px;padding:4px 12px}.two{margin-top:12px}}
+.li+.no{margin-top:18px}.no+.we{margin-top:10px}.art[data-a="7"]{z-index:1}.who{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}.who a{padding:3px 0}
+/* the scene of the chapter for holding companies, as in the film. It is drawn 720 by 500 (350 by 304 on a phone) and scaled to the space there is */
+.hs{position:absolute;left:50%;bottom:0;width:720px;height:500px;margin-left:-360px;transform:scale(var(--k,1));transform-origin:50% 100%;direction:rtl}.hs>*{position:absolute}.hs .qy{left:40px;bottom:0;width:640px;max-width:none}
+.org{left:360px;top:181px;width:0;height:0;transform:scale(.86);transition:transform .85s cubic-bezier(.6,0,.3,1),opacity .4s}.org>*{position:absolute}.org.in{transform:translate(249.5px,9px) scale(.46)}
+.pan{left:-212px;top:-178px;width:424px;height:486px;border-radius:36px;background:#fff;box-shadow:0 40px 80px rgba(90,80,40,.20);opacity:0;transition:opacity .4s}.org.in .pan{opacity:1;transition-delay:.4s}
+.ol{left:-210px;top:-20px;overflow:visible}.ol path{fill:none;stroke:#1A9E94;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.03}.ol.in path{stroke-dashoffset:0;transition:stroke-dashoffset .4s ease-in-out}
+.nd{left:0;top:0;width:0;height:0;color:#12303F;transform:scale(0)}.nd.in{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}.nd.s1{left:-128px}.nd.s3{left:128px}.nd.o2{top:196px}
+.nd i{position:absolute;left:-78px;top:-78px;width:156px;height:156px;border:11px solid #fff;border-radius:50%;background:linear-gradient(135deg,var(--leaf),#0F8F87 55%,var(--sky));box-shadow:0 16px 34px rgba(10,80,110,.24);color:#fff;display:grid;place-items:center}.nd i svg{width:76px;height:76px}.nd.o2 i{left:-52px;top:-52px;width:104px;height:104px;border-width:7px;background:#E4F3F4;color:#0B7A6E}.nd.o2 i svg{width:50px;height:50px}
+.nd b{position:absolute;left:0;top:-142px;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:38px;line-height:56px}.nd.o2 b{top:58px;font-weight:600;font-size:29px;line-height:42px}.nd.hot i{animation:beat .42s ease-in-out}@keyframes beat{50%{transform:scale(1.16)}}
+.mail{left:14px;top:66px;width:470px;border-radius:18px;background:#fff;box-shadow:0 22px 46px rgba(90,80,40,.24);overflow:hidden;font-size:16.5px;line-height:1.5;text-align:start;opacity:0;transform:translateY(64px) scale(.93)}.mail.in{opacity:1;transform:none;transition:opacity .4s,transform .75s cubic-bezier(.2,.8,.2,1)}
+.mail header{display:flex;align-items:center;gap:11px;height:50px;padding:0 20px;background:linear-gradient(270deg,var(--leaf),#1F9E86 50%,var(--sky));color:#fff;font-weight:700;font-size:19px}.mail em{margin-inline-start:auto;font:600 14px/1 Alexandria,sans-serif;padding:7px 13px;border-radius:20px;background:#fff;color:var(--green)}
+.mail .to{display:flex;align-items:center;gap:12px;height:41px;padding:0 20px;border-bottom:1.5px solid #E3EDF1;font-weight:600}.mail .to span{flex:none;width:52px;font-weight:500;color:#56657A}
+.mail table{width:430px;margin:4px 20px 0;border-collapse:collapse}.mail th{height:34px;padding:0;font-weight:500;font-size:14.5px;color:#56657A;text-align:start}.mail th bdi{padding:3px 10px;border-radius:9px;font-weight:600;transition:background .3s,color .3s}.mail th+th,.mail td+td{width:94px;text-align:center}
+.mail td{height:42px;padding:0;border-top:2px dotted #D3E1E7;font-weight:600}.mail td:first-child{opacity:0;transform:translateX(22px)}.mail .in td:first-child{opacity:1;transform:none;transition:opacity .35s,transform .45s}.mail td+td{font:600 18.5px/1 Poppins;color:var(--green)}
+.mail .to,.mail td{transition:background .3s}.mail .hot,.mail .hot td{background:#FFF1C4}.mail th.hot{background:none}.mail th.hot bdi{background:#FFF1C4;color:var(--green)}
+.mail .or{display:flex;align-items:center;justify-content:center;gap:10px;height:46px;margin:8px 16px 16px;border-radius:13px;background:linear-gradient(90deg,#DDF1F6,#E2F5E8);font-weight:700;font-size:17.5px;color:#0A5F4C;opacity:0;transform:scale(.92)}.mail .or.in{opacity:1;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}.mail .or.hot{background:linear-gradient(90deg,#DDF1F6,#E2F5E8);box-shadow:0 0 0 3px #7CCBA6}
+.wp{left:249px;top:449px;display:flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:15px;background:#FFF3DC;box-shadow:0 12px 26px rgba(120,80,20,.20);color:#7A3A06;font-weight:700;font-size:18px;white-space:nowrap;opacity:0;transform:translateX(-50%) translateY(22px) scale(.6)}.wp.in{opacity:1;transform:translateX(-50%);transition:opacity .2s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+@media (max-width:900px){.two .btn{flex:1 1 100%}
+ .hs{width:350px;height:304px;margin-left:-175px}.hs .qy{left:0;width:350px}.org{left:175px;top:88px;transform:scale(.57)}.org.in{transform:translate(0,-46px) scale(.3);opacity:0}
+ .mail{left:8px;top:8px;width:334px;border-radius:14px;font-size:13.5px}.mail header{height:37px;padding:0 14px;font-size:15.5px;gap:8px}.mail header svg{width:19px;height:19px}.mail em{font-size:12px;padding:5px 10px}.mail .to{height:30px;padding:0 14px;gap:8px}.mail .to span{width:42px}.mail table{width:306px;margin:2px 14px 0}.mail th{height:25px;font-size:12px}.mail th bdi{padding:2px 7px}.mail th+th,.mail td+td{width:68px}.mail td{height:29px}.mail td+td{font-size:15px}.mail .or{height:33px;margin:6px 11px 11px;font-size:14px;border-radius:10px}.mail .or svg{width:19px;height:19px}.wp{left:175px;top:272px;height:32px;padding:0 14px;border-radius:11px;font-size:14px;gap:7px}.wp svg{width:19px;height:19px}}
+@media (max-width:900px) and (max-height:720px){.scene.mailing{height:334px}}
+@media (max-width:480px){[data-s="7"] h1{font-size:26px}}@media (min-width:901px) and (max-height:880px){[data-s="7"] h1{font-size:clamp(26px,2.45vw,36px);line-height:1.26}}@media (min-width:901px) and (max-height:750px){[data-s="7"] h1{font-size:28px}}
+@media (min-width:901px) and (max-height:880px){.facts{gap:12px 28px;margin:14px 0}.ck{gap:6px}.ck button{padding:5px 16px}.cnt,[data-s="1"] .we{margin-top:6px}[data-s="7"] .sub{margin-bottom:12px}[data-s="7"] .li{gap:8px}[data-s="7"] .no{margin-top:12px;padding:7px 16px}[data-s="7"] .we{margin-top:8px;padding:7px 16px}.two{margin-top:12px}.two .btn{min-height:48px}[data-s="7"] .ask a{padding:4px 0}}
+@media (min-width:901px) and (max-height:750px){.two{margin-top:12px}}
 </style>
 <section class="s" data-s="7" hidden>
   <h1 tabindex="-1">شركة قابضة؟ <span>ابعتوا إيميل للهيئة دلوقتي</span></h1>
-  <p class="sub">قبل تقديم أي تقرير. اكتبوا فيه:</p>
+  <p class="sub">قبل تقديم أي تقرير. <span style="display:inline-block">مش شركة قابضة؟ دوسوا التالي.</span></p>
   <ol class="li">
-    <li><i>1</i><p>اسم <b>الشركة القابضة</b></p></li>
-    <li><i>2</i><p>أسماء <b>الشركات التابعة</b></p></li>
-    <li><i>3</i><p><b><bdi>Scope 1</bdi> و <bdi>Scope 2</bdi> لكل شركة</b>، أو إن عندكم <b>تقرير واحد</b> للمجموعة كلها</p></li>
+    <li><i>1</i><p>اكتبوا فيه اسم <b>الشركة القابضة</b></p></li>
+    <li><i>2</i><p>وأسماء <b>الشركات التابعة</b></p></li>
+    <li><i>3</i><p>و <b><bdi>Scope 1</bdi> و <bdi>Scope 2</bdi> لكل شركة</b>، أو <b>تقرير واحد</b> للمجموعة كلها</p></li>
   </ol>
   <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>الإيميل ده للتنسيق، مش بديل عن تقديم التقرير على النموذج</span></p>
-  <p class="we"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin:0"><path d="M20 10L6 22L20 34V26H28C36 26 41 31 42 39C44 27 38 18 28 18H20Z"/></svg><span>الهيئة هترد عليكم رسميًا: الشراء مرة واحدة عن المجموعة، ولّا كل شركة لوحدها</span></p>
+  <p class="we"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin:0"><path d="M20 10L6 22L20 34V26H28C36 26 41 31 42 39C44 27 38 18 28 18H20Z"/></svg><span>الهيئة هترد رسميًا: شراء واحد للمجموعة، ولّا كل شركة لوحدها</span></p>
   <div class="two"><a class="btn form" id="mail" href="mailto:RCSF@fra.gov.eg"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>اكتبوا الإيميل</a><button type="button" class="btn copy" id="copy">انسخوا نص جاهز</button></div>
-  <p class="ask who">إلى أ. نورهان أشرف: <a data-m></a><br>ونسخة على: <a href="mailto:RCSF@fra.gov.eg"><bdi>RCSF@fra.gov.eg</bdi></a></p>
+  <p class="ask who"><span>إلى: <a data-m></a></span> <span>نسخة: <a href="mailto:RCSF@fra.gov.eg"><bdi>RCSF@fra.gov.eg</bdi></a></span></p>
 </section>
 
 <section class="s" data-s="6" hidden>
@@ -268,7 +283,7 @@ main{flex:1 0 auto}
 @media (max-width:480px){.go{gap:9px;padding-inline:14px}.go .btn{padding:8px 10px;font-size:16px;white-space:nowrap}.go .back{padding:8px 4px}}
 @media (max-width:354px){.go{gap:6px;padding-inline:10px}.go .btn{padding:8px;font-size:14.5px}.go .back{padding:8px 2px}}@media (max-width:312px){.go .btn{white-space:normal;line-height:1.25;font-size:14px}}
 @media (min-width:1700px) and (min-height:880px){.pane{zoom:1.16;min-height:86.2dvh}#slip{zoom:1.18}}@media (min-width:2200px) and (min-height:1040px){.mus{zoom:1.3}.pane{zoom:1.34;min-height:74.6dvh}#slip{zoom:1.42}}
-@media (min-width:901px) and (max-height:750px){.pane{padding-top:14px}.top{margin-bottom:8px}.top img{height:36px}.top a{padding:4px 0}.steps{margin-bottom:14px}.steps i{width:38px;height:38px;margin-bottom:4px}.steps::before,.steps::after{top:17px}.s h1{font-size:32px}.sub{font-size:17px;margin-bottom:12px}.li{gap:7px}.li i{width:31px;height:31px;line-height:31px}.ck{gap:6px}.ck button{padding:4px 14px}.ck small{line-height:1.45}.no{margin-top:12px;padding:6px 14px}.we,.li+.we{margin-top:8px;padding:6px 14px}.form{margin-top:12px;min-height:46px}.ask a{padding:4px 0}.facts{gap:12px 28px;margin:14px 0 18px}.facts div{padding-top:8px}.try{margin-top:12px;padding:10px 18px 12px}.fl input{height:44px}.res{margin-top:6px}.go{padding:14px 0 12px}.go .btn{min-height:46px}.ply>span{width:46px;height:46px}.ply .ic{inset:11px}}
+@media (min-width:901px) and (max-height:750px){.pane{padding-top:14px}.top{margin-bottom:8px}.top img{height:36px}.top a{padding:4px 0}.steps{margin-bottom:14px}.steps i{width:38px;height:38px;margin-bottom:4px}.steps::before,.steps::after,.steps [data-go="7"]::before{top:17px}.s h1{font-size:32px}.sub{font-size:17px;margin-bottom:12px}.li{gap:7px}.li i{width:31px;height:31px;line-height:31px}.ck{gap:6px}.ck button{padding:4px 14px}.ck small{line-height:1.45}.no{margin-top:12px;padding:6px 14px}.we,.li+.we{margin-top:8px;padding:6px 14px}.form{margin-top:12px;min-height:46px}.ask a{padding:4px 0}.facts{gap:12px 28px;margin:14px 0 18px}.facts div{padding-top:8px}.try{margin-top:12px;padding:10px 18px 12px}.fl input{height:44px}.res{margin-top:6px}.go{padding:14px 0 12px}.go .btn{min-height:46px}.ply>span{width:46px;height:46px}.ply .ic{inset:11px}}
 </style>
 <p class="src" id="src">المصدر: قرار الهيئة العامة للرقابة المالية رقم 36 لسنة 2026 وقرار مد المهلة، وورشة عمل الهيئة يوم 23 ديسمبر 2026. الأرقام في الأمثلة للتوضيح. </p>
 <div class="go" id="go"><button type="button" class="btn back" id="back">السابق</button><button type="button" class="btn" id="next"></button>
@@ -279,8 +294,8 @@ main{flex:1 0 auto}
 <script>
 {
 const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
-const HOUR = ['dawn', 'day', 'day', 'gold', 'gold', 'dusk', 'night', 'day'], NAME = ['', 'جهِّزوا', 'قدِّموا', 'احفظوا الإيصال', 'اشتروا الشهادات', 'أعدِموا وأخطِروا', ''];
-const HOLD = 7;   // the screen for holding companies: beside the five steps, between the first screen and step 1
+const HOUR = ['dawn', 'day', 'day', 'gold', 'gold', 'dusk', 'night', 'dawn'], NAME = ['', 'جهِّزوا', 'قدِّموا', 'احفظوا الإيصال', 'اشتروا الشهادات', 'أعدِموا وأخطِروا', ''];
+const HOLD = 7, ORDER = [0, HOLD, 1, 2, 3, 4, 5, 6];   // the chapter for holding companies comes between the first screen and step 1
 const IDS = ['start', 'step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'done', 'holding'];
 const MONTH = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const two = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
@@ -328,15 +343,16 @@ function go(n, user) {
   n = n === HOLD ? n : Math.max(0, Math.min(6, n)); state.step = n; const k = n === HOLD ? 0 : n, sc = $('scene'); sc.dataset.h = HOUR[n]; sc.classList.toggle('tall', n === 3 || n === HOLD); sc.classList.toggle('mailing', n === HOLD);
   all('.s').forEach(s => { const on = +s.dataset.s === n; s.hidden = !on; s.classList.toggle('in', on && !!user) });
   all('.art').forEach(a => a.classList.toggle('on', +a.dataset.a === n));
-  all('#steps button').forEach((b, i) => { b.classList.toggle('done', i + 1 < k); if (i + 1 === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current') });
+  all('#steps button').forEach(b => { const i = +b.dataset.go; b.classList.toggle('done', i !== HOLD && i < k); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current') });
   $('steps').style.setProperty('--p', Math.max(0, Math.min(1, (k - 1) / 4)));
-  $('go').classList.toggle('zero', n === 0); $('src').hidden = n !== 0 && n !== 6; $('next').textContent = n === 0 ? 'ابدأوا بالخطوة الأولى' : n === 6 ? 'ارجعوا للبداية' : n === 5 ? 'كده خلصنا' : 'التالي: ' + NAME[k + 1];
+  $('go').classList.toggle('zero', n === 0); $('src').hidden = n !== 0 && n !== 6; $('next').textContent = n === 0 ? 'يلا نبدأ' : n === 6 ? 'ارجعوا للبداية' : n === 5 ? 'كده خلصنا' : 'التالي: ' + NAME[k + 1];
   const dark = k >= 5 && matchMedia('(max-width:900px)').matches; $('logo').src = LOGO[dark ? 'dark' : 'light'];
+  if (n === HOLD && (user || au.paused)) roll();
   if (user) { au.pause(); if (state.sound) speak(true); else voice('say'); save(); if (location.hash.slice(1) !== IDS[n]) location.hash = IDS[n]; scrollTo(0, 0); document.querySelector('.s:not([hidden]) h1').focus({ preventScroll: true }) }
   load();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go, true) });
-const after = () => state.step === HOLD ? 1 : state.step + 1, before = () => state.step === HOLD ? 0 : state.step - 1;
+const at = i => ORDER[ORDER.indexOf(state.step) + i], after = () => at(1) ?? 6, before = () => at(-1) ?? 0;
 $('next').addEventListener('click', () => go(state.step === 6 ? 0 : after(), true)); $('back').addEventListener('click', () => go(before(), true));
 $('ck').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = [...$('ck').children].indexOf(b); state.ticks[i] = !state.ticks[i]; ticks(); save() });
 for (const k of ['s1', 's2', 'day']) $(k).addEventListener('input', e => { state[k] = e.target.value; state.mine = true; numbers(); save() });
@@ -348,14 +364,14 @@ matchMedia('(max-width:900px)').addEventListener('change', () => go(state.step))
 const li = (...n) => n.map(i => '.li li:nth-child(' + i + ')').join(), ck = i => '#ck button:nth-child(' + i + ')', slip = i => '.slip dl>div:nth-child(' + i + ')';
 const CUES = [[], [[1.3, ck(1)], [6.1, ck(2)], [9, '']], [[2, li(1)], [7, li(2)], [8.7, li(3)], [14.1, li(4)], [16.1, '.no'], [18.9, '']], [[3.8, li(1)], [5.5, slip(3)], [6.6, slip(4)], [7.6, li(2)], [9.8, '']],
   [[1.4, li(1)], [6.1, ''], [8.9, '.no'], [11.3, '']], [[1.4, li(1)], [5.1, li(2, 3)], [7.8, '']], [],
-  [[1.5, '.to'], [3.4, ''], [5.7, li(1) + ',.r1'], [7.6, li(2) + ',.r2'], [9.35, li(3) + ',.nu'], [12.3, li(3) + ',.or'], [15.05, '']]];
+  [[2.6, '.to'], [4.6, ''], [5.7, li(1) + ',.r1,.o1'], [7.6, li(2) + ',.r2,.o2'], [9.35, li(3) + ',.n1'], [10.4, li(3) + ',.n2'], [12.3, li(3) + ',.or'], [15.05, '']]];
 const FILE = n => 'voice-' + n + '.mp3', TUNE = 'music.mp3', IMG = n => n + '.webp', LOGO = { light: 'logo_light.webp', dark: 'logo_dark.webp' }; let loaded = -1;
 const au = new Audio(); au.preload = 'none'; let hot = '', tick = 0;
 
 // On a slow line everything at once means nothing for a minute. So files come one group at a time, in the order the reader needs them:
 // this step's pictures (small), the next step's, her next words, this step in full sharpness, the music, then the rest.
 const PICS = Object.fromEntries(all('[data-p]').map(e => [e.dataset.p, e])), has = { dawn: 1, a0: 1, boat: 1 }, jobs = {}, clip = {}; let turn = 0, tune = null;
-const need = n => n === HOLD ? ['day', 'boat'] : n < 0 || n > 6 ? [] : [HOUR[n], n < 6 && 'a' + n, n > 4 ? 'boat_n' : 'boat', n === 5 && 'stamp'].filter(Boolean);
+const need = n => n === HOLD ? ['dawn', 'boat', 'a7'] : n == null ? [] : [HOUR[n], n < 6 && 'a' + n, n > 4 ? 'boat_n' : 'boat', n === 5 && 'stamp'].filter(Boolean);
 const big = p => { const r = $('scene').getBoundingClientRect(), x = self.devicePixelRatio || 1; return p in PICS && (PICS[p].classList.contains('bg') ? Math.max(r.width, r.height * 16 / 9) * x > 2500 : p[0] === 'a' && r.height * .64 * x > 950) };
 const once = (k, f) => jobs[k] || (jobs[k] = f().catch(() => { delete jobs[k] }));   // the line dropped: the next step asks for it again
 const pic = (p, v) => (has[p] || 0) >= v ? null : once(p + v, async () => {
@@ -363,17 +379,17 @@ const pic = (p, v) => (has[p] || 0) >= v ? null : once(p + v, async () => {
   i.srcset = IMG(f) + ' ' + x + 'x'; await i.decode(); if ((has[p] || 0) < v) { PICS[p].decoding = 'sync'; PICS[p].srcset = i.srcset; has[p] = v }
 });
 const get = (u, as) => fetch(u).then(r => r.ok ? r[as]() : Promise.reject(r.status));
-const say = n => n > HOLD ? null : once('voice' + n, async () => { clip[n] = URL.createObjectURL(await get(FILE(n), 'blob')) });
+const say = n => n == null ? null : once('voice' + n, async () => { clip[n] = URL.createObjectURL(await get(FILE(n), 'blob')) });
 const band = () => state.music ? once('tune', async () => { tune = await get(TUNE, 'arrayBuffer'); strike() }) : null;
 const heard = () => new Promise(ok => { const t0 = Date.now(), look = () => { const b = au.buffered, end = b.length ? b.end(b.length - 1) : 0; au.paused || au.error || clip[loaded] || (au.duration && end > au.duration - .5) || Date.now() - t0 > 20000 ? ok() : setTimeout(look, 200) }; look() });   // while she is still arriving, nothing else takes the line
 async function load() {
-  const me = ++turn, now = state.step, n = now === HOLD ? 0 : now, thrifty = navigator.connection && navigator.connection.saveData, near = [n + 1, n + 2, n - 1, n + 3, n - 2, n + 4, n - 3, n + 5, n + 6, n - 4, n - 5, n - 6].filter(i => i >= 0 && i < 7);
-  const plan = [() => need(now).map(p => pic(p, 1)), () => [heard()], () => need(n + 1).map(p => pic(p, 1)), () => [say(n + 1)], () => need(now).map(p => pic(p, 2)), () => need(n + 1).map(p => pic(p, 2)), () => [band()],
-    ...(thrifty ? [] : near.flatMap(i => [() => need(i).map(p => pic(p, 1)), () => [say(i)], () => need(i).map(p => pic(p, 2))])), ...(thrifty ? [] : [() => [say(HOLD)]])];
+  const me = ++turn, now = state.step, next = at(1), thrifty = navigator.connection && navigator.connection.saveData, near = [1, 2, -1, 3, -2, 4, -3, 5, -4, 6, -5, 7, -6, -7].map(at).filter(i => i != null);
+  const plan = [() => need(now).map(p => pic(p, 1)), () => [heard()], () => need(next).map(p => pic(p, 1)), () => [say(next)], () => need(now).map(p => pic(p, 2)), () => need(next).map(p => pic(p, 2)), () => [band()],
+    ...(thrifty ? [] : near.flatMap(i => [() => need(i).map(p => pic(p, 1)), () => [say(i)], () => need(i).map(p => pic(p, 2))]))];
   for (const f of plan) { await Promise.all(f()); if (me !== turn) return }
   if (need(now).some(p => !has[p])) setTimeout(() => { if (me === turn) load() }, 4000);
 }
-const light = q => { if (q === hot) return; hot = q; all('.hot').forEach(e => e.classList.remove('hot')); if (q) for (const box of [document.querySelector('.s:not([hidden])'), $('slip'), $('mailcard')]) for (const e of box.querySelectorAll(q)) e.classList.add('hot') };
+const light = q => { if (q === hot) return; hot = q; all('.hot').forEach(e => e.classList.remove('hot')); if (q) for (const box of [document.querySelector('.s:not([hidden])'), $('slip'), $('hs')]) for (const e of box.querySelectorAll(q)) e.classList.add('hot') };
 // soft music from the film. It starts with the first tap, steps back while she speaks, and repeats without a gap
 // (the file holds one minute plus half a second on each side, so the repeat always lands on the same note)
 let ctx = null, vol = null;
@@ -404,6 +420,7 @@ function voice(v) {   // say = ready to play, stop = playing, more = finished
 function follow() { const t = au.currentTime, c = CUES[state.step].filter(x => x[0] <= t).pop(); $('ring').style.strokeDasharray = 100 * t / (au.duration || 99) + ' 100'; light(c ? c[1] : ''); tick = requestAnimationFrame(follow) }
 function speak(fresh) {
   if (fresh) { au.src = clip[state.step] || FILE(state.step); loaded = state.step; $('ring').style.strokeDasharray = '0 100' }
+  if (fresh && state.step === HOLD) roll();
   voice('stop'); music(); const mine = au.src; au.play().then(() => { cancelAnimationFrame(tick); follow() }).catch(() => { if (au.src !== mine || !(au.paused || au.error)) return; if (au.error) loaded = -1; voice('say') });
 }
 au.addEventListener('ended', () => { $('ring').style.strokeDasharray = '100 100'; voice('more') });
@@ -413,7 +430,25 @@ $('play').addEventListener('click', () => {
   save();
 });
 const HER = ['nourhan.ashraf', 'fra.gov.eg'].join('@');   // put together here, so programs that collect addresses do not find it in the file
-for (const e of all('[data-m]')) if (e.tagName === 'A') { e.href = 'mailto:' + HER; e.append(el('bdi', HER)) } else e.textContent = HER;
+for (const e of all('[data-m]')) { e.href = 'mailto:' + HER; e.append(el('bdi', HER)) }
+// the scene of the chapter for holding companies runs on her voice, second by second, as in the film. With the sound off it runs through by itself, faster
+const hs = $('hs'), IN = [['.o1', .2], ['.ol', .65], ['.s3', 1], ['.s2', 1.1], ['.s1', 1.2], ['.org', 1.8], ['.mail', 2.15], ['.wp', 3.6], ['.r1', 5.75], ['.r2', 7.65], ['.r3', 7.95], ['.or', 12.35]].map(([q, t]) => [hs.querySelector(q), t]);
+const NUM = [...hs.querySelectorAll('.nu')].map((e, i) => [e, +e.textContent, (i % 2 ? 10.5 : 9.5) + .12 * (i >> 1)]), TYPE = [[$('to1'), HER, 2.8, .7], [$('to2'), 'RCSF@fra.gov.eg', 3.65, .45]];
+let T = 0, run = 0;
+function act() {
+  for (const [e, t] of IN) e.classList.toggle('in', T >= t);
+  for (const [e, v, t] of NUM) { const u = Math.min(1, (T - t) / .5); e.textContent = u > 0 ? (v * (1 - (1 - u) ** 3)).toFixed(1) : '' }
+  for (const [e, x, t, d] of TYPE) e.textContent = x.slice(0, Math.max(0, Math.round(x.length * Math.min(1, (T - t) / d))));
+}
+function roll() {
+  T = matchMedia('(prefers-reduced-motion:reduce)').matches ? 15 : 0; cancelAnimationFrame(run); act(); let was = 0;
+  const f = now => {
+    const d = was ? Math.min(.1, (now - was) / 1000) : 0, her = !au.paused && loaded === HOLD; was = now;
+    T = Math.max(T, her ? Math.max(au.currentTime, Math.min(1.7, T + d)) : Math.min(15, T + d * 4)); act(); if (state.step === HOLD && (T < 15 || her)) run = requestAnimationFrame(f);
+  };
+  run = requestAnimationFrame(f);
+}
+new ResizeObserver(() => { const a = hs.parentNode, slim = matchMedia('(max-width:900px)').matches; hs.style.setProperty('--k', Math.min(1.7, a.clientWidth * .98 / (slim ? 350 : 720), a.clientHeight / (slim ? 304 : 500)).toFixed(3)) }).observe(hs.parentNode);
 const MAIL = 'عناية الأستاذة نورهان أشرف،\nتحية طيبة وبعد،\n\nالشركة القابضة: \nالشركات التابعة: \nScope 1 و Scope 2 لكل شركة: \n(أو: تقرير واحد للمجموعة كلها)\n\nنرجو إفادتنا بطريقة شراء شهادات الكربون للمجموعة.\nالمسؤول عن الملف: ';
 const FULL = 'إلى: ' + HER + '\nنسخة: RCSF@fra.gov.eg\nالموضوع: شركة قابضة: بيانات المجموعة\n\nعناية الأستاذة نورهان أشرف،\nتحية طيبة وبعد،\n\nنرسل لكم بيانات مجموعتنا قبل تقديم تقارير البصمة الكربونية لعام 2025:\n\nالشركة القابضة: ........ | Scope 1: .... طن | Scope 2: .... طن\n\nالشركات التابعة:\n1. ........ | Scope 1: .... طن | Scope 2: .... طن\n2. ........ | Scope 1: .... طن | Scope 2: .... طن\n3. ........ | Scope 1: .... طن | Scope 2: .... طن\n\n(أو: أعددنا تقريرًا واحدًا للمجموعة كلها. Scope 1: .... طن | Scope 2: .... طن)\n\nنرجو إفادتنا بطريقة شراء شهادات الكربون: مرة واحدة عن المجموعة، أم كل شركة على حدة.\n\nالمسؤول عن الملف: ........\nالموبايل: ........\n\nوتفضلوا بقبول فائق الاحترام';
 $('mail').href = 'mailto:' + HER + '?cc=RCSF@fra.gov.eg&subject=' + encodeURIComponent('شركة قابضة: بيانات المجموعة') + '&body=' + encodeURIComponent(MAIL.replace(/\n/g, '\r\n'));
