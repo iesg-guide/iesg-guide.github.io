@@ -142,6 +142,25 @@ main{flex:0 1 auto;overflow:hidden auto;padding:2px 18px 9px}
 @media (max-width:335px){.go{gap:6px;padding-inline:10px}.go .btn{padding:7px;font-size:14.5px}.go .back{padding:7px 2px}.steps button{font-size:11.5px}}
 @media (min-width:600px){main{padding-inline:28px}.top,.dock,.go{padding-inline:28px}.s h1{font-size:33px}.sub{font-size:18px}.steps{--c:42px;margin-inline:20px}.steps button{font-size:15px}.cue{font-size:19px;padding:8px 22px 8px 18px;border-radius:30px;right:20px;bottom:12px}.act .btn{min-height:58px;font-size:19px}.help span{font-size:18px}.help a{min-height:50px;padding:2px 24px;font-size:18px}.help .num{display:inline}.go .btn{min-height:56px;font-size:18px}.open .s:not([hidden]) .more{padding-inline:32px}.f0:not(.open) .facts{grid-template-columns:repeat(4,1fr)}.f0:not(.open) .facts dt{font-size:21px}.one .dock:not(.solo) .num{display:none}.one .dock:not(.solo) .help a{width:88px;padding:5px 0 4px;font-size:15px}.one .act .btn{font-size:18px}}
 
+/* ---------- the opening page: a letter, and one big button */
+.hi{position:absolute;inset:0;z-index:40;overflow:hidden;cursor:pointer;background:linear-gradient(#E3EEF7,#F9F6F0 34%,#FCE9CD 70%,#F6D9B2);transition:opacity .5s;--w:min(66vw,46vh,360px)}
+.sky{position:absolute;left:0;bottom:0;width:100%;height:64%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 46%);mask-image:linear-gradient(transparent,#000 46%)}
+.hb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:max(14px,2.4vh) 18px max(12px,2vh);text-align:center}
+.hl{height:clamp(30px,6.4vh,54px);width:auto;display:block}
+.env{position:relative;width:var(--w);height:calc(var(--w)*.66);margin-top:2vh;perspective:900px;filter:drop-shadow(0 16px 24px rgba(66,60,30,.26));animation:fly 3.2s ease-in-out infinite}@keyframes fly{50%{transform:translateY(-7px) rotate(-1deg)}}
+.env .bk{position:absolute;inset:0;border-radius:calc(var(--w)*.045);background:linear-gradient(#0B6E4A,#0A5F7E)}
+.env svg{position:absolute;left:0;top:0;width:100%;display:block}.env .fr{height:100%;z-index:3}.env .fl{height:65.7%;z-index:4;transform-origin:50% 0;transition:transform .42s cubic-bezier(.4,0,.2,1),z-index 0s .20s}
+.env .lt{position:absolute;z-index:2;left:6%;right:6%;top:7%;height:84%;border-radius:calc(var(--w)*.035);background:linear-gradient(90deg,#40AD49,#159A8F 55%,#1195C7) top/100% 6% no-repeat #fff;box-shadow:0 2px 10px rgba(10,50,60,.2);display:grid;place-items:center;transition:transform .62s .22s cubic-bezier(.2,1.3,.35,1)}
+.lt b{padding:.04em .5em .2em;border-radius:.6em;background:var(--yellow);font-weight:700;font-size:calc(var(--w)*.165);line-height:1.5;white-space:nowrap}.lt b.lg{font-size:calc(var(--w)*.106)}
+.env .sl{position:absolute;z-index:5;left:50%;top:60%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 5px 14px rgba(8,50,50,.34),inset 0 0 0 calc(var(--w)*.010) #E1F2EA;display:grid;place-items:center;transition:transform .28s,opacity .28s}.sl img{width:68%;display:block}
+.ht h2{font-weight:700;font-size:clamp(23px,min(7.6vw,5.4vh),44px);line-height:1.35}.ht h2 span{background:linear-gradient(90deg,#007DB8,#00958F 50%,#258B3B);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}.ht p{font-weight:600;font-size:clamp(15px,min(4.4vw,2.9vh),22px);line-height:1.6;color:var(--soft)}
+.hq{display:flex;flex-direction:column;align-items:center;gap:4px}.hq .btn{min-height:clamp(52px,9vh,70px);padding:8px 40px;border-radius:36px;background:var(--yellow);color:var(--ink);font-size:clamp(18px,min(5.4vw,3.4vh),25px);box-shadow:0 12px 30px rgba(140,96,0,.30);animation:hg 1.7s ease-out infinite}@keyframes hg{0%{box-shadow:0 12px 30px rgba(140,96,0,.30),0 0 0 0 rgba(255,200,46,.75)}75%,100%{box-shadow:0 12px 30px rgba(140,96,0,.30),0 0 0 22px rgba(255,200,46,0)}}
+#hiNo{min-height:42px;padding:4px 18px;border:0;border-radius:21px;background:rgba(255,255,255,.72);font-weight:600;font-size:15px;color:var(--soft);margin-top:10px}
+.op .env{animation:none}.op .fl{transform:rotateX(180deg);z-index:1}.op .sl{opacity:0;transform:translate(-50%,-50%) scale(1.5)}.op .lt{transform:translateY(-66%) scale(1.07)}.op .ht,.op .hq,.op .hl{opacity:0;transition:opacity .22s;pointer-events:none}.hi.out{opacity:0;pointer-events:none}
+.cf{position:absolute;z-index:6;left:50%;top:18%;opacity:0;animation:cf 1.5s cubic-bezier(.12,.72,.35,1) both}@keyframes cf{0%{opacity:0;transform:translate(-50%,0) scale(.3)}12%{opacity:1}55%{opacity:1;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r))}100%{opacity:0;transform:translate(calc(-50% + var(--x)*1.12),calc(var(--y) + 130px)) rotate(calc(var(--r)*1.7))}}
+/* the button she is naming */
+.tap{position:relative;z-index:1;animation:tp .95s ease-in-out 2!important}@keyframes tp{0%,100%{transform:none;box-shadow:inset 0 0 0 2px #8FCFB4,0 0 0 0 rgba(255,200,46,0)}35%{transform:scale(1.06);box-shadow:inset 0 0 0 2px #8FCFB4,0 0 0 7px rgba(255,200,46,.96)}}.tap.btn{animation-name:tq!important}@keyframes tq{0%,100%{transform:none;box-shadow:0 0 0 0 rgba(255,200,46,0)}35%{transform:scale(1.022);box-shadow:0 0 0 7px rgba(255,200,46,.96)}}
+
 /* ---------- a laptop, or a phone lying down: words on the right, picture on the left, the same height */
 @media (min-width:901px) and (min-aspect-ratio:1/1),(min-width:520px) and (min-aspect-ratio:6/5){
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:minmax(0,1fr)}
@@ -174,6 +193,8 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:430px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:430px){.ov{display:none}.steps{--c:25px}.ck.sl button{min-height:34px;font-size:13px}.mus,.mus[aria-pressed=false]{position:static;width:36px;height:36px;background:var(--mint);box-shadow:none}}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:300px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:300px){.steps{display:none}.pane{padding-top:6px}.top{margin-bottom:1px}.top img{height:26px}.det{min-height:28px}.mus{width:28px;height:28px}.dock{margin-top:3px;padding:5px 7px}.act .btn,.one .act .btn,.one .dock:not(.solo) .help a,.one .solo .help a,.one .dock[data-n="1"] .help a{min-height:38px}.one .dock:not(.solo) .help svg{display:none}.go{padding:5px 0 6px}.go .btn{min-height:36px}.ply>span{width:36px;height:36px}}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:250px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:250px){.s h1,[data-s="7"] h1,[data-s="8"] h1{font-size:15px}.go .btn{font-size:12.5px}}
+@media (min-width:901px) and (min-aspect-ratio:1/1),(min-width:520px) and (min-aspect-ratio:6/5){.hi{--w:min(30vw,44vh,420px)}}
+@media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:560px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:560px){.hi{--w:min(38vw,58vh,360px)}.hb{display:grid;grid-template:auto auto/1fr 1fr;grid-template-areas:"t e" "q e";align-content:center;align-items:center;justify-items:center;gap:8px 4vw;padding:12px 5vw}.hl{position:absolute;right:16px;top:10px;height:28px}.env{grid-area:e;margin-top:8vh}.ht{grid-area:t;padding-top:26px}.hq{grid-area:q}.ht h2{font-size:clamp(19px,3.4vw,32px)}.ht p{font-size:clamp(13.5px,2vw,18px)}.hq .btn{min-height:50px;font-size:clamp(16px,2.4vw,22px);padding:6px 30px}#hiNo{margin-top:6px;min-height:36px}}
 @media (min-width:1700px) and (min-height:880px){.pane{zoom:1.05;height:calc(var(--h,100dvh)/1.05)}}@media (min-width:1700px) and (min-height:1011px){.pane{zoom:1.16;height:calc(var(--h,100dvh)/1.16)}.cue{zoom:1.16}}@media (min-width:2200px) and (min-height:1100px){.pane{zoom:1.34;height:calc(var(--h,100dvh)/1.34)}.cue{zoom:1.34}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -353,6 +374,18 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
   <button type="button" class="ply" id="play"><span><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23.5"/><circle cx="26" cy="26" r="23.5" pathLength="100" id="ring"/></svg><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="i-say" d="M8 19H15L25 10V38L15 29H8ZM32 18a8 8 0 0 1 0 12M37 12a16 16 0 0 1 0 24"/><path class="i-stop" d="M17 12V36M31 12V36"/><path class="i-more" d="M12 14V23H21M12.6 22.4A14 14 0 1 1 11 29"/></svg></span><b id="playT"></b></button></div>
 </div>
 <div class="veil" id="veil" hidden></div>
+<div class="hi" id="hi" role="dialog" aria-modal="true" aria-labelledby="hiT">
+<img class="sky" srcset="dawn-s.webp .5x, dawn.webp 1x" alt="">
+<div class="hb">
+  <img class="hl" src="logo_light.webp" alt="iESG" width="147" height="46">
+  <div class="env" aria-hidden="true"><i class="bk"></i><div class="lt"><b id="hiW">مبروك!</b></div>
+    <svg class="fr" viewBox="0 0 300 198" preserveAspectRatio="none"><defs><linearGradient id="ev1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2E9E57"/><stop offset=".6" stop-color="#0F8F87"/><stop offset="1" stop-color="#1195C7"/></linearGradient><linearGradient id="ev2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#40AD49"/><stop offset=".55" stop-color="#159A8F"/><stop offset="1" stop-color="#1FA5D6"/></linearGradient></defs><path d="M0 14L132 112Q150 124 168 112L300 14V184Q300 198 286 198H14Q0 198 0 184Z" fill="url(#ev1)"/><path d="M8 194L134 104M292 194L166 104" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".34" fill="none"/><path d="M0 14L132 112Q150 124 168 112L300 14" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/></svg>
+    <svg class="fl" viewBox="0 0 300 130" preserveAspectRatio="none"><path d="M12 0H288Q300 0 300 12V14L170 112Q150 128 130 112L0 14V12Q0 0 12 0Z" fill="url(#ev2)"/><path d="M0 14L130 112Q150 128 170 112L300 14" stroke="#fff" stroke-width="2.4" opacity=".55" fill="none"/></svg>
+    <span class="sl"><img src="icon.webp" alt=""></span></div>
+  <div class="ht"><h2 id="hiT">عندكم رسالة <span>من iESG</span></h2><p id="hiP">بخصوص تقرير البصمة الكربونية بتاعكم</p></div>
+  <div class="hq"><button type="button" class="btn" id="hiGo"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19H15L25 10V38L15 29H8ZM32 18a8 8 0 0 1 0 12M37 12a16 16 0 0 1 0 24"/></svg><span>افتحوا الرسالة</span></button><button type="button" id="hiNo">من غير صوت</button></div>
+</div></div>
+<script>try { if (history.state && history.state.step >= 0) document.getElementById('hi').remove() } catch (e) {}</script>
 </div>
 
 <script>
@@ -471,13 +504,16 @@ const at = i => ORDER[ORDER.indexOf(state.step) + i], after = () => at(1) ?? 6, 
 $('next').addEventListener('click', () => go(state.step === 6 ? 0 : after(), true)); $('back').addEventListener('click', () => go(before(), true));
 $('ck').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = [...$('ck').children].indexOf(b); state.ticks[i] = !state.ticks[i]; ticks(); save() });
 for (const k of ['s1', 's2', 'day']) $(k).addEventListener('input', e => { state[k] = e.target.value; state.mine = true; numbers(); save(); if (film && au.paused) { cancelAnimationFrame(run); T = SEG[3][1]; film.rest(3) } });
-document.addEventListener('keydown', e => { if (e.target.closest('input') || e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'Escape') shut(); if (e.key === 'ArrowLeft') go(after(), true); if (e.key === 'ArrowRight') go(before(), true) });
+document.addEventListener('keydown', e => { if ($('hi') || e.target.closest('input') || e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'Escape') shut(); if (e.key === 'ArrowLeft') go(after(), true); if (e.key === 'ArrowRight') go(before(), true) });
 
 // her voice: one file per screen, cut from the boat film. It plays, stops, and waits for the next button.
 // SEG = the seconds of the film that belong to a screen. CUES = [second of the film, which lines light up until the next mark]
 const SEG = {"0":[0.5,6.98],"8":[7.42,26.64],"7":[29.3,49.53],"1":[49.93,56.4],"2":[56.8,70.78],"3":[71.17,83.28],"4":[83.67,95.15],"5":[95.55,103.83],"6":[104.22,110.02]},
   CUES = {"0":[],"8":[[12.49,".li li:nth-child(1)"],[16.27,".li li:nth-child(2)"],[18.61,".li li:nth-child(3),.c2"],[23.7,".c3"],[26.04,""]],"7":[[31.05,".c7"],[33.45,".li li:nth-child(1)"],[35.1,".li li:nth-child(2)"],[39.33,".we"],[43.15,".we,.w1"],[44.18,".we,.w2"],[45.56,".c8"],[48.59,""]],"1":[[52.88,"#ck button:nth-child(1)"],[55.45,""]],"2":[[60.17,".li li:nth-child(1)"],[61.88,".li li:nth-child(3)"],[65.7,".li li:nth-child(4)"],[67.35,".no"],[70.31,""]],"3":[[73.94,".li li:nth-child(1)"],[75.97,".li li:nth-child(2)"],[79.95,".li li:nth-child(3)"],[82.97,""]],"4":[[86.33,".c4"],[87.7,".li li:nth-child(1)"],[92.22,".c5"],[94.62,""]],"5":[[98.46,".li li:nth-child(1)"],[100.67,".li li:nth-child(3)"],[102.4,""]],"6":[[105.92,".c6"],[107.94,""],[109.31,""]]};
 const FILE = n => 'voice-' + n + '.mp3', TUNE = 'music.mp3', IMG = n => n + '.webp'; let loaded = -1;
+const HOLDS = {"7": [45.2, 6.35]}, TAPS = {"0":[[8.15,"#wa"],[9.31,"#call"]],"8":[[21.59,"#mail8"],[22.91,"#mail8"]],"7":[[18.71,"#mail"],[20.03,"#mail"]],"2":[[16.41,".act[data-s=\"2\"] .btn"],[17.25,".act[data-s=\"2\"] .btn"]],"4":[[12.81,"#wa"],[13.97,".act[data-s=\"4\"] .btn"]],"5":[[9.75,".act[data-s=\"5\"] .btn"],[10.59,".act[data-s=\"5\"] .btn"]]};   // [second of the film, how long it waits]; [second of her voice, the button]
+const sec = (n, u) => { const f = SEG[n][0] + u, h = HOLDS[n]; return !h || f <= h[0] ? f : Math.max(h[0], f - h[1]) };
+let tapped = null; const tap = t => { const x = (TAPS[state.step] || []).filter(x => x[0] <= t).pop() || null; if (x === tapped) return; tapped = x; all('.tap').forEach(e => e.classList.remove('tap')); void app.offsetWidth; if (x) document.querySelector(x[1])?.classList.add('tap') };
 const au = new Audio(); au.preload = 'none'; let hot = '', tick = 0;
 
 // On a slow line everything at once means nothing for a minute. So files come one group at a time, in the order the reader needs them:
@@ -526,10 +562,10 @@ $('mus').addEventListener('click', () => { if (asleep && state.music && rouse())
 function voice(v) {   // say = ready to play, stop = playing, more = finished
   const b = $('play'), n = state.step; b.dataset.v = v; b.classList.toggle('ask1', v === 'say' && n === 0 && !au.src);
   $('playT').textContent = v === 'stop' ? 'وقّفوا الصوت' : v === 'more' ? 'اسمعوا تاني' : n === 0 ? 'اسمعوا المقدمة' : 'شغّلوا الصوت'; $('next').classList.toggle('nudge', v === 'more');
-  if (v !== 'stop') { cancelAnimationFrame(tick); light('') }
+  if (v !== 'stop') { cancelAnimationFrame(tick); light(''); tap(-1) }
   level();
 }
-function follow() { const t = au.currentTime, c = CUES[state.step].filter(x => x[0] <= t + SEG[state.step][0]).pop(); $('ring').style.strokeDasharray = 100 * t / (au.duration || 99) + ' 100'; light(c ? c[1] : ''); if (!film) point(t + SEG[state.step][0]); tick = requestAnimationFrame(follow) }
+function follow() { const t = au.currentTime, f = sec(state.step, t), c = CUES[state.step].filter(x => x[0] <= f).pop(); tap(t); $('ring').style.strokeDasharray = 100 * t / (au.duration || 99) + ' 100'; light(c ? c[1] : ''); if (!film) point(f); tick = requestAnimationFrame(follow) }
 function speak(fresh) {
   if (fresh) { au.src = clip[state.step] || FILE(state.step); loaded = state.step; $('ring').style.strokeDasharray = '0 100' }
   voice('stop'); music(); const mine = au.src; if (fresh) roll(); else spin(); au.play().then(() => { cancelAnimationFrame(tick); follow() }).catch(() => { if (au.src !== mine || !(au.paused || au.error)) return; if (au.error) loaded = -1; voice('say') });
@@ -546,6 +582,20 @@ const rouse = () => { au.src = clip[state.step] || FILE(state.step); au.play().c
 const first = e => { if (e.target.closest?.('[data-go],#next,#back,#play,#mus,a,input') || /^Arrow|^Tab$|^Esc/.test(e.key || '')) return; if (!state.sound || !au.paused || rouse()) up() };   // those start her themselves, or lead somewhere else
 const up = () => { asleep = false; TOUCH.forEach(t => removeEventListener(t, first, true)) };
 function wake() { if (!state.sound || rouse()) return; asleep = true; TOUCH.forEach(t => addEventListener(t, first, { capture: true, passive: true })); au.addEventListener('playing', up, { once: true }) }
+// ---- the opening page. Nothing may speak on a phone before the first touch, and that touch used to be the button to the next screen, so nobody heard the first words.
+// Now it opens a letter: she says "مبروك" as the letter comes out, and the first screen follows
+const HI = { 7: ['للشركات القابضة: إيميل تاني للهيئة', 'شركة قابضة؟'], 8: ['لكل الشركات: طلب كلمة المرور من الهيئة', 'كلمة المرور'] };
+function hello() {
+  const e = $('hi'); if (!e) return wake(); if (!state.sound || rouse()) return e.remove();   // switched off on this page, or the browser lets her start by herself
+  const rest = all('.scene,.pane'), n = state.step; if (HI[n]) { $('hiP').textContent = HI[n][0]; $('hiW').textContent = HI[n][1]; $('hiW').className = 'lg' } rest.forEach(x => x.inert = true); say(n);
+  addEventListener('keydown', function k(x) { if (!$('hi')) return removeEventListener('keydown', k); if ((x.key === 'Enter' || x.key === ' ') && !x.target.closest?.('button')) { x.preventDefault(); $('hiGo').click() } });
+  e.addEventListener('click', x => {
+    if (e.classList.contains('op')) return; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if (x.target.closest('#hiNo')) { state.sound = false; state.quiet = true; voice('say') } else speak(true); save(); rest.forEach(x => x.inert = false); e.classList.add('op');
+    if (!calm) for (let i = 0; i < 40; i++) { const c = el('i', null, 'cf'), a = Math.PI * (1.08 + .84 * i / 39), r = 90 + 170 * Math.random(), z = 7 + 7 * Math.random(); c.style.cssText = `--x:${(Math.cos(a) * r * 1.15).toFixed(0)}px;--y:${(Math.sin(a) * r).toFixed(0)}px;--r:${(720 * Math.random() - 360).toFixed(0)}deg;width:${z.toFixed(0)}px;height:${(z * (i % 3 ? .55 : 1)).toFixed(0)}px;border-radius:${i % 3 ? 2 : 9}px;background:${['#FFC82E', '#40AD49', '#1195C7', '#7BE68D', '#fff'][i % 5]};animation-delay:${(.30 + .10 * Math.random()).toFixed(2)}s`; e.querySelector('.env').append(c) }
+    setTimeout(() => { e.classList.add('out'); cur().classList.add('in'); cur().querySelector('h1').focus({ preventScroll: true }) }, calm ? 0 : 1750); setTimeout(() => e.remove(), calm ? 0 : 2300);
+  });
+}
 const BOX = ['RCSF', 'fra.gov.eg'].join('@');
 // the pictures are the boat film's own scenes, drawn live: the same moves on the same words (scene.js is made from the film).
 // With the sound on they follow her voice. With the sound off they run through by themselves, a little faster. Then they rest
@@ -560,9 +610,9 @@ function spin() {
   const n = state.step, [a, z] = SEG[n]; if (!film || !film.has(n)) return; let was = 0, mark = -1, idle = 0; cancelAnimationFrame(run);
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { T = z; film.seek(z); if (film.rests(n)) film.rest(n); point(z); return }
   const f = now => {
-    if (state.step !== n) return; const gone = was ? (now - was) / 1000 : 0, d = Math.min(.1, gone), due = a + au.currentTime; was = now; if (au.currentTime !== mark) { mark = au.currentTime; idle = 0 } else idle += gone;
+    if (state.step !== n) return; const gone = was ? (now - was) / 1000 : 0, d = Math.min(.1, gone), due = sec(n, au.currentTime), wait = HOLDS[n] && due === HOLDS[n][0]; was = now; if (au.currentTime !== mark) { mark = au.currentTime; idle = 0 } else idle += gone;
     const her = !au.paused && loaded === n && idle < 4;   // a voice that does not get going within four seconds holds nothing up
-    T = her ? Math.abs(due - T) > .25 ? due : T + d + (due - T - d) * .12 : Math.min(z, T + d * 1.5); film.seek(Math.min(T, z)); point(T); if (T < z || her) run = requestAnimationFrame(f); else rest(n);
+    T = her ? wait || Math.abs(due - T) > .25 ? due : T + d + (due - T - d) * .12 : Math.min(z, T + d * 1.5); film.seek(Math.min(T, z)); point(T); if (T < z || her) run = requestAnimationFrame(f); else rest(n);
   };
   run = requestAnimationFrame(f);
 }
@@ -591,7 +641,7 @@ function start(d) {
   $('s1').value = state.s1; $('s2').value = state.s2; $('day').value = state.day;
   const now = new Date(), n = Math.round((new Date(2026, 11, 31) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   if (n >= 0) { $('left').hidden = false; $('left').textContent = n === 0 ? 'النهارده آخر يوم' : 'باقي ' + plural(n, 'يوم واحد', 'يومين', 'أيام', 'يوم') }
-  numbers(); ticks(); go(state.step); voice('say'); wake();
+  numbers(); ticks(); go(state.step); voice('say'); hello();
 }
 start();
 }
