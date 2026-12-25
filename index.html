@@ -40,7 +40,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .boat img{display:block;width:100%}.boat .n{display:none}[data-h=dusk] .boat .n,[data-h=night] .boat .n{display:block}[data-h=dusk] .boat .d,[data-h=night] .boat .d{display:none}
 @keyframes bob{50%{transform:translateY(5px) rotate(1.4deg)}}
 .pane{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:22px clamp(24px,4.4vw,72px) 0}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top img{height:44px;display:block}.top a{font-weight:500;font-size:15px;text-decoration:none;color:var(--soft);padding:10px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top img{height:44px;width:auto;display:block}.top a{font-weight:500;font-size:15px;text-decoration:none;color:var(--soft);padding:10px 0}
 /* the five steps */
 .steps{display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin:0 -10px 26px}
 .steps::before,.steps::after{content:"";position:absolute;top:20px;height:5px;border-radius:3px;right:35.714%;left:7.143%;background:#DDE9EE}
@@ -55,7 +55,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 @media (max-width:900px){
  .mus{position:absolute;top:9px;left:14px;width:44px;height:44px}
  .app{display:block;padding-bottom:84px}.scene{position:relative;height:clamp(270px,min(84vw,50vh),400px)}.wave{bottom:0;height:25px}.pane{min-height:0;padding:15px 20px 24px}
- .top{position:absolute;z-index:3;top:10px;left:18px;right:18px;margin:0}.top img{height:34px}.top a{display:none}
+ .top{position:absolute;z-index:3;top:7px;left:18px;right:18px;margin:0}.top img{height:38px}.top a{display:none}
  .art{height:66%;bottom:13%}.boat{width:14%;max-width:88px;left:2.5%;bottom:.6%}.steps{margin:0 -8px 13px}.steps i{width:38px;height:38px;font-size:16px}.steps::before,.steps::after,.steps [data-go="7"]::before,.steps [data-go="8"]::before{top:17px}.steps button{font-size:13px;padding:0 0 6px}.steps svg{width:21px;height:21px}
 }
 </style>
@@ -94,7 +94,7 @@ main{flex:1 0 auto}
 .no{display:flex;gap:12px;align-items:center;margin-top:18px;padding:9px 16px;border-radius:14px;background:#FFF3DC;color:#7A3A06;font-weight:600;font-size:16.5px;line-height:1.55}.no svg{flex:none;margin:0}
 .we{display:flex;gap:14px;align-items:center;margin-top:10px;padding:9px 16px;border-radius:14px;background:var(--mint);color:#0A5F4C;font-weight:600;font-size:16.5px;line-height:1.55}.li+.we{margin-top:18px}.we img{height:26px;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 26px;border:0;border-radius:26px;font-weight:700;font-size:17px;line-height:1.4;text-decoration:none;text-align:center;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.98)}
-.ask{margin-top:2px;font-size:15.5px;color:var(--soft)}.ask a{display:inline-block;padding:9px 0}.form{background:var(--green);color:#fff;margin-top:18px}.main{background:var(--yellow);color:var(--ink)}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;font-weight:500;font-size:16px;color:var(--soft)}.ask a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 18px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px #A9DCC6;color:var(--green);font-weight:700;text-decoration:none;transition:background .2s}.ask a:hover{background:var(--mint)}.num{font:600 .94em/1.4 Poppins;white-space:nowrap}.form{background:var(--green);color:#fff;margin-top:18px}.main{background:var(--yellow);color:var(--ink)}
 </style>
 
 <main id="main">
@@ -143,7 +143,7 @@ main{flex:1 0 auto}
   <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>إرسال التقرير بالإيميل مش تقديم</span></p>
   <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>معاكم: نقدّم سوا خطوة بخطوة</span></p>
   <a class="btn form" target="_blank" rel="noopener" href="https://fra.gov.eg/%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%b3%d9%86%d9%88%d9%8a-%d9%84%d8%a5%d9%81%d8%b5%d8%a7%d8%ad-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7-2/">افتحوا النموذج 1 على موقع الهيئة<svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14L12 36M14 12H36V34"/></svg></a>
-  <p class="ask">سؤال عن النموذج؟ <a href="mailto:RCSF@fra.gov.eg"><bdi>RCSF@fra.gov.eg</bdi></a></p>
+  <div class="ask"><span>سؤال عن النموذج؟</span><a target="_blank" rel="noopener" href="https://wa.me/201009243209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%86%D8%A7%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC%201%20%28%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9%20%D8%B1%D9%82%D9%85%2036%29.%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5H41V34H23L13 42V34H7ZM16 17.5H32M16 25H26"/></svg>واتساب</a><a href="tel:+201009243209"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg>كلمونا<bdi class="num" dir="ltr">0100 924 3209</bdi></a></div>
 </section>
 
 <style>
@@ -152,7 +152,7 @@ main{flex:1 0 auto}
 .fl input{display:block;width:100%;height:50px;margin-top:4px;padding:0 14px;border:2px solid #BFD6DF;border-radius:13px;background:#fff;font-weight:600;font-size:17px;color:var(--ink)}.fl input[dir=ltr]{text-align:right}.fl input:focus{border-color:var(--sky);outline:0}.fl input[aria-invalid=true]{border-color:#C04E0C}
 .res{margin-top:10px;font-size:17px;line-height:1.7}.res b{font-weight:700;color:var(--green)}.cav{font-size:14.5px;line-height:1.6;color:#56657A}
 .li .key{margin-inline:-12px;padding:9px 12px;border-radius:14px;background:#FFC82E}.li .key i{background:#fff;color:#121A26}
-@media (max-width:560px){.facts{gap:16px 20px;margin:18px 0 22px}.facts dt{font-size:21.5px}.facts dd{font-size:15.5px}.form{width:100%;padding:8px 14px;font-size:16.5px}.fl{grid-template-columns:1fr 1fr}.fl label:last-child{grid-column:1/-1}}
+@media (max-width:560px){.facts{gap:16px 20px;margin:18px 0 22px}.facts dt{font-size:21.5px}.facts dd{font-size:15.5px}.form{width:100%;padding:8px 14px;font-size:16.5px}.ask{margin-top:16px}.ask span{flex:1 1 100%}.ask a{flex:1 1 0}.ask .num{display:none}.form .num{display:none}.fl{grid-template-columns:1fr 1fr}.fl label:last-child{grid-column:1/-1}}
 </style>
 <section class="s" data-s="3" hidden>
   <p class="ov">الخطوة التالتة</p>
@@ -187,6 +187,7 @@ main{flex:1 0 auto}
   </ol>
   <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>الشراء من السجلات مباشرة بره البورصة لا يُحتسب</span></p>
   <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>معاكم: نختار شركة السمسرة والشهادات والتوقيت</span></p>
+  <a class="btn form" href="tel:+201009243209"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg>محتاجين مساعدة؟ كلمونا دلوقتي<bdi class="num" dir="ltr">0100 924 3209</bdi></a>
 </section>
 
 <section class="s" data-s="5" hidden>
@@ -200,7 +201,7 @@ main{flex:1 0 auto}
   </ol>
   <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>علينا: نجهّز الإخطار ومرفقاته</span></p>
   <a class="btn form" target="_blank" rel="noopener" href="https://fra.gov.eg/%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a5%d8%ae%d8%b7%d8%a7%d8%b1-%d8%a5%d8%b9%d8%af%d8%a7%d9%85-%d8%b4%d9%87%d8%a7%d8%af%d8%a7%d8%aa-%d8%ae%d9%81%d8%b6-%d8%a7%d9%84%d8%a7%d9%86%d8%a8%d8%b9%d8%a7%d8%ab-2/">افتحوا النموذج 2 على موقع الهيئة<svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14L12 36M14 12H36V34"/></svg></a>
-  <p class="ask">سؤال عن النموذج؟ <a href="mailto:RCSF@fra.gov.eg"><bdi>RCSF@fra.gov.eg</bdi></a></p>
+  <div class="ask"><span>سؤال عن النموذج؟</span><a target="_blank" rel="noopener" href="https://wa.me/201009243209?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%86%D8%A7%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC%202%20%28%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9%20%D8%B1%D9%82%D9%85%2036%29.%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9%3A%20"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5H41V34H23L13 42V34H7ZM16 17.5H32M16 25H26"/></svg>واتساب</a><a href="tel:+201009243209"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg>كلمونا<bdi class="num" dir="ltr">0100 924 3209</bdi></a></div>
 </section>
 
 <style>
@@ -210,7 +211,7 @@ main{flex:1 0 auto}
 .wh{margin:-8px 0 16px;font-size:16px;color:var(--soft)}.wh summary{display:inline-block;padding:4px 0;cursor:pointer;color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:#A9DCC6;text-underline-offset:5px;list-style:none}.wh summary::-webkit-details-marker{display:none}.wh p{margin:4px 0 0;padding:9px 14px;border-radius:12px;background:#EFF6FA}
 @media (max-width:900px){.two .btn{flex:1 1 100%}.wh{margin:-6px 0 14px}}
 @media (max-width:480px){[data-s="7"] h1,[data-s="8"] h1{font-size:26px}}@media (min-width:901px) and (max-height:880px){[data-s="7"] h1,[data-s="8"] h1{font-size:clamp(26px,2.45vw,36px);line-height:1.26}}@media (min-width:901px) and (max-height:750px){[data-s="7"] h1,[data-s="8"] h1{font-size:28px}}
-@media (min-width:901px) and (max-height:880px){.facts{gap:12px 28px;margin:14px 0}.ck{gap:6px}.ck button{padding:5px 16px}.cnt,[data-s="1"] .we{margin-top:6px}[data-s="7"] .sub,[data-s="8"] .sub{margin-bottom:12px}[data-s="7"] .li,[data-s="8"] .li{gap:8px}[data-s="7"] .no,[data-s="8"] .no{margin-top:12px;padding:7px 16px}[data-s="7"] .we,[data-s="8"] .we{margin-top:8px;padding:7px 16px}.two{margin-top:12px}.two .btn{min-height:48px}[data-s="7"] .ask a,[data-s="8"] .ask a{padding:4px 0}}
+@media (min-width:901px) and (max-height:880px){.facts{gap:12px 28px;margin:14px 0}.ck{gap:6px}.ck button{padding:5px 16px}.cnt,[data-s="1"] .we{margin-top:6px}[data-s="7"] .sub,[data-s="8"] .sub{margin-bottom:12px}[data-s="7"] .li,[data-s="8"] .li{gap:8px}[data-s="7"] .no,[data-s="8"] .no{margin-top:12px;padding:7px 16px}[data-s="7"] .we,[data-s="8"] .we{margin-top:8px;padding:7px 16px}.two{margin-top:12px}.two .btn{min-height:48px}}
 @media (min-width:901px) and (max-height:880px){.wh{margin:-7px 0 6px}}
 @media (min-width:901px) and (max-height:750px){.two{margin-top:12px}}
 </style>
@@ -269,9 +270,9 @@ main{flex:1 0 auto}
 @media (max-width:480px){.go{gap:9px;padding-inline:14px}.go .btn{padding:8px 10px;font-size:16px;white-space:nowrap}.go .back{padding:8px 4px}}
 @media (max-width:354px){.go{gap:6px;padding-inline:10px}.go .btn{padding:8px;font-size:14.5px}.go .back{padding:8px 2px}}@media (max-width:312px){.go .btn{white-space:normal;line-height:1.25;font-size:14px}}
 @media (min-width:1700px) and (min-height:880px){.pane{zoom:1.16;min-height:86.2dvh}}@media (min-width:2200px) and (min-height:1040px){.mus{zoom:1.3}.pane{zoom:1.34;min-height:74.6dvh}}
-@media (min-width:901px) and (max-height:750px){.pane{padding-top:14px}.top{margin-bottom:8px}.top img{height:36px}.top a{padding:4px 0}.steps{margin-bottom:14px}.steps i{width:38px;height:38px;margin-bottom:4px}.steps::before,.steps::after,.steps [data-go="7"]::before,.steps [data-go="8"]::before{top:17px}.s h1{font-size:32px}.sub{font-size:17px;margin-bottom:12px}.li{gap:7px}.li i{width:31px;height:31px;line-height:31px}.ck{gap:6px}.ck button{padding:4px 14px}.ck small{line-height:1.45}.no{margin-top:12px;padding:6px 14px}.we,.li+.we{margin-top:8px;padding:6px 14px}.form{margin-top:12px;min-height:46px}.ask a{padding:4px 0}.facts{gap:12px 28px;margin:14px 0 18px}.facts div{padding-top:8px}.try{margin-top:12px;padding:10px 18px 12px}.fl input{height:44px}.res{margin-top:6px}.go{padding:14px 0 12px}.go .btn{min-height:46px}.ply>span{width:46px;height:46px}.ply .ic{inset:11px}}
+@media (min-width:901px) and (max-height:750px){.pane{padding-top:14px}.top{margin-bottom:8px}.top img{height:36px}.top a{padding:4px 0}.steps{margin-bottom:14px}.steps i{width:38px;height:38px;margin-bottom:4px}.steps::before,.steps::after,.steps [data-go="7"]::before,.steps [data-go="8"]::before{top:17px}.s h1{font-size:32px}.sub{font-size:17px;margin-bottom:12px}.li{gap:7px}.li i{width:31px;height:31px;line-height:31px}.ck{gap:6px}.ck button{padding:4px 14px}.ck small{line-height:1.45}.no{margin-top:12px;padding:6px 14px}.we,.li+.we{margin-top:8px;padding:6px 14px}.form{margin-top:12px;min-height:46px}.ask{margin-top:8px}.ask a{min-height:38px}.facts{gap:12px 28px;margin:14px 0 18px}.facts div{padding-top:8px}.try{margin-top:12px;padding:10px 18px 12px}.fl input{height:44px}.res{margin-top:6px}.go{padding:14px 0 12px}.go .btn{min-height:46px}.ply>span{width:46px;height:46px}.ply .ic{inset:11px}}
 /* the line above each title costs a little room: lower windows close up elsewhere */
-@media (min-width:901px) and (max-height:880px){.ov{font-size:15px;line-height:1.3;margin:0}.steps{margin-bottom:15px}.s h1{font-size:clamp(26px,2.5vw,37px);line-height:1.26}.s .sub{margin-bottom:11px}.s .li{gap:8px}.s .no{margin-top:11px;padding:6px 16px}.s .we{margin-top:8px;padding:6px 16px}.s .form{margin-top:11px;min-height:46px}.s .ask a{padding:2px 0}.s .try{margin-top:12px;padding:9px 20px 11px}.s .res{margin-top:6px}}
+@media (min-width:901px) and (max-height:880px){.ov{font-size:15px;line-height:1.3;margin:0}.steps{margin-bottom:15px}.s h1{font-size:clamp(26px,2.5vw,37px);line-height:1.26}.s .sub{margin-bottom:11px}.s .li{gap:8px}.s .no{margin-top:11px;padding:6px 16px}.s .we{margin-top:8px;padding:6px 16px}.s .form{margin-top:11px;min-height:46px}.s .ask{margin-top:7px}.s .ask a{min-height:36px;padding:1px 15px}.s .try{margin-top:12px;padding:9px 20px 11px}.s .res{margin-top:6px}}
 @media (min-width:901px) and (max-height:750px){.ov{font-size:14.5px;line-height:1.2}.steps{margin-bottom:9px}.s h1{font-size:28px;line-height:1.2}.s .sub{font-size:16px;line-height:1.6;margin-bottom:7px}.s .li{gap:5px}.s .li p{line-height:1.6}.s .no,.s .we{margin-top:7px;padding:4px 14px;font-size:15.5px}.s .form{margin-top:8px;min-height:42px}.s .ck{gap:4px}.s .ck button{padding:3px 14px}.wh{margin:-5px 0 4px}.go{padding:10px 0 9px}}
 @media (min-width:1700px) and (min-height:880px) and (max-height:1010px){.pane{zoom:1.05;min-height:95.2dvh}.steps{margin-bottom:18px}}
 </style>
@@ -293,7 +294,8 @@ const words = d => d.getDate() + ' ' + MONTH[d.getMonth()] + ' ' + d.getFullYear
 // what the reader has done so far; mine = they put in numbers of their own
 let state = { step: 0, s1: '4.2', s2: '6.3', day: iso(new Date()), ticks: [false, false, false, false], mine: false, sound: true, music: true, quiet: false };
 const KEY = 'iesg-after-verification';
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) {} };
+// the sound is on every time the guide is opened. Switched off, it stays off for as long as this page is open
+const save = () => { const { sound, music, quiet, ...rest } = state; try { localStorage.setItem(KEY, JSON.stringify(rest)); sessionStorage.setItem(KEY, JSON.stringify({ sound, music, quiet })) } catch (e) {} };
 
 // numbers typed with Arabic or Latin digits, 1,234.5 or 4,2
 function toNum(t) {
@@ -393,7 +395,7 @@ function music() {
   if (ctx.state === 'suspended') ctx.resume().catch(() => {}); level();
 }
 document.addEventListener('visibilitychange', () => { if (!ctx) return; level(); if (document.hidden) setTimeout(() => { if (document.hidden && ctx) ctx.suspend().catch(() => {}) }, 900); else if (state.music && !state.quiet) ctx.resume().catch(() => {}) });
-$('mus').addEventListener('click', () => { const on = state.music && !state.quiet; if (on) state.music = false; else { state.music = true; state.quiet = false; band() } music(); save() });
+$('mus').addEventListener('click', () => { if (asleep && state.music && rouse()) return up(); const on = state.music && !state.quiet; if (on) state.music = false; else { state.music = true; state.quiet = false; band() } music(); save() });
 function voice(v) {   // say = ready to play, stop = playing, more = finished
   const b = $('play'), n = state.step; b.dataset.v = v; b.classList.toggle('ask1', v === 'say' && n === 0 && !au.src);
   $('playT').textContent = v === 'stop' ? 'وقّفوا الصوت' : v === 'more' ? 'اسمعوا تاني' : n === 0 ? 'اسمعوا المقدمة' : 'شغّلوا الصوت'; $('next').classList.toggle('nudge', v === 'more');
@@ -411,6 +413,12 @@ $('play').addEventListener('click', () => {
   if (v === 'stop') { au.pause(); state.sound = false; state.quiet = true; voice('say') } else { state.sound = true; state.quiet = false; speak(v === 'more' || loaded !== state.step) }
   save();
 });
+// She starts by herself wherever the browser lets a page speak unasked. Phones, and most laptops on a first visit, let nothing sound before the first touch: there the first touch anywhere starts her and the music
+const TOUCH = ['pointerup', 'touchend', 'click', 'keydown']; let asleep = false;
+const rouse = () => { au.src = clip[state.step] || FILE(state.step); au.play().catch(() => {}); if (au.paused) return false; au.pause(); speak(true); return true };   // a browser that refuses leaves it paused
+const first = e => { if (e.target.closest?.('[data-go],#next,#back,#play,#mus,a,input') || /^Arrow|^Tab$|^Esc/.test(e.key || '')) return; if (!state.sound || !au.paused || rouse()) up() };   // those start her themselves, or lead somewhere else
+const up = () => { asleep = false; TOUCH.forEach(t => removeEventListener(t, first, true)) };
+function wake() { if (!state.sound || rouse()) return; asleep = true; TOUCH.forEach(t => addEventListener(t, first, { capture: true, passive: true })); au.addEventListener('playing', up, { once: true }) }
 const BOX = ['RCSF', 'fra.gov.eg'].join('@');
 // the pictures are the boat film's own scenes, drawn live: the same moves on the same words (scene.js is made from the film).
 // With the sound on they follow her voice. With the sound off they run through by themselves, a little faster. Then they rest
@@ -447,15 +455,15 @@ for (const [n, m, c] of [[HOLD, 'mail', 'copy'], [PASS, 'mail8', 'copy8']]) {
   });
 }
 function start(d) {
-  let old = null; try { old = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
-  if (old) for (const k of ['sound', 'music', 'quiet']) if (typeof old[k] === 'boolean') state[k] = old[k];
+  let old = null, off = null; try { old = JSON.parse(localStorage.getItem(KEY)); off = JSON.parse(sessionStorage.getItem(KEY)) } catch (e) {}
+  if (off) for (const k of ['sound', 'music', 'quiet']) if (typeof off[k] === 'boolean') state[k] = off[k];
   if (old && Array.isArray(old.ticks)) { state.ticks = [0, 1, 2, 3].map(i => !!old.ticks[i]); if (old.mine) Object.assign(state, { s1: String(old.s1), s2: String(old.s2), day: String(old.day), mine: true }) }
   if (d && d.state) Object.assign(state, d.state);
   const h = IDS.indexOf(location.hash.slice(1)); if (h >= 0) state.step = h;
   $('s1').value = state.s1; $('s2').value = state.s2; $('day').value = state.day;
   const now = new Date(), n = Math.round((new Date(2026, 11, 31) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   if (n >= 0) { $('left').hidden = false; $('left').textContent = n === 0 ? 'النهارده آخر يوم' : 'باقي ' + plural(n, 'يوم واحد', 'يومين', 'أيام', 'يوم') }
-  numbers(); ticks(); go(state.step); voice('say');
+  numbers(); ticks(); go(state.step); voice('say'); wake();
 }
 start();
 }
