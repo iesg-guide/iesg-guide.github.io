@@ -99,7 +99,7 @@ BLOCK.p=()=>{const g=stop.p,L='lp';haloE(g,960,600,350,'gold');pic('q_form',380,
  const r1=mrow(w,90,'إلى'),r2=mrow(w,162,'من',0);typ(r1,'RCSF@fra.gov.eg',kt+.45,.7);r2.textContent='الإيميل الرسمي للشركة';const to=C(L,'off');tl.fromTo(r2,{autoAlpha:0,x:26},{autoAlpha:1,x:0,duration:.4},to-.05);tl.fromTo(r2,{backgroundColor:'rgba(255,226,130,0)'},{backgroundColor:'rgba(255,226,130,.85)',duration:.2},to).to(r2,{backgroundColor:'rgba(255,226,130,0)',duration:.45},to+1.5);sn(to,'line',.5);
  const FL=[['house','اسم الشركة'],['mail','إيميل الشركة'],['person','اسم المسؤول'],['job','المسمى الوظيفي'],['at','إيميل المسؤول'],['phone','رقم التواصل']],cw=431;
  FL.forEach(([i,t],k)=>{const e=E(`<div class="fd" style="right:${34+(k%2)*(cw+18)}px;top:${246+(k/2|0)*90}px;width:${cw}px;height:78px;font-size:35px">${mi(i,'#1195C7',42,3.6)}<span>${t}</span></div>`,w),t0=k<2?C(L,'co')+.02+k*.24:C(L,'who')+(k-2)*.24;gsap.set(e,{opacity:.30});tl.to(e,{opacity:1,duration:.2},t0).to(e,{scale:1.05,duration:.14,ease:'power2.out',yoyo:true,repeat:1},t0);sn(t0+.02,'tick',.62-.22*(k%2))});
- const nt=E(`<div class="abs rtl" style="left:34px;right:34px;top:522px;height:88px;border-radius:22px;background:linear-gradient(90deg,#E9F8EE,#E3F4F9);display:flex;align-items:center;justify-content:center;gap:22px;padding-bottom:4px;font-weight:700;font-size:38px;line-height:1;color:#0A5F4C;white-space:nowrap"><img src="icon.webp" style="height:46px"><span>نص الإيميل جاهز في الدليل</span></div>`,w),tn=C(L,'off')+1.05;tl.fromTo(nt,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.45},tn);sn(tn,'we',.5);
+ const nt=E(`<div class="abs rtl" style="left:34px;right:34px;top:522px;height:88px;border-radius:22px;background:linear-gradient(90deg,#E9F8EE,#E3F4F9);display:flex;align-items:center;justify-content:center;gap:22px;padding-bottom:4px;font-weight:700;font-size:38px;line-height:1;color:#0A5F4C;white-space:nowrap"><img src="icon.webp" style="height:46px"><span>نص الإيميل جاهز هنا</span></div>`,w),tn=C(L,'off')+1.05;tl.fromTo(nt,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.45},tn);sn(tn,'we',.5);
  // sent. The password comes back
  const m=C(L,'must');tl.to(w,{keyframes:[{y:18,scale:.96,duration:.18,ease:'power2.out'},{x:-240,y:-560,scale:.16,rotation:-10,autoAlpha:0,duration:.6,ease:'power2.in'}]},m-.3);sn(m-.12,'fly',.36);
  const wc=E(`<div class="card rtl" style="left:474px;top:300px;width:566px;height:372px"></div>`,g);E(`<div class="lb" style="left:0;right:0;top:26px;text-align:center;font-weight:700;font-size:54px;line-height:80px;color:${INK}">كلمة مرور واحدة</div>`,wc);E(`<div class="lb" style="left:0;right:0;top:104px;text-align:center;font-weight:500;font-size:37px;line-height:58px;color:#3A4759">لتقديم النموذجين</div>`,wc);
@@ -268,11 +268,12 @@ const REST={3:[[C('l6','code')+.19,[980,200,1640,900]],[C('l6','form2')+1.6,[236
 // a scene is drawn when it is needed. Every move is prepared once while the scene is laid out, so a jump to any screen, forwards or back, finds the right sizes
 let NUMS=null;const build=k=>{if(TL[k])return;const d=stop[k].style.display;stop[k].style.display='';tl=TL[k]=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.6}});BLOCK[k]();tl.progress(1).progress(0);stop[k].style.display=d;if(PAP&&NUMS)numbers(...NUMS)};
 let cur=0,NOW=0,OVER=0;const ease=u=>u<=0?0:u>=1?1:u<.5?4*u*u*u:1-(-2*u+2)**3/2;
-const slim=()=>host.clientWidth<620&&host.clientWidth>host.clientHeight*.95,rect=s=>(!slim()&&s[2])||s[1];
+const slim=()=>host.clientWidth<620,rect=s=>(!slim()&&s[2])||s[1];
 function look(){const w=host.clientWidth,h=host.clientHeight,L=SH[cur];if(!w||!h||!L)return;let r;
  if(OVER)r=REST[cur][slim()?0:1][1];else{let i=0;while(i+1<L.length&&L[i+1][0]<=NOW)i++;r=rect(L[i]);if(i){const q=rect(L[i-1]),u=ease((NOW-L[i][0])/.9);r=r.map((v,k)=>q[k]+(v-q[k])*u)}}
- const s=slim(),t=s?50:h*.10,b=h*(s?.105:.135),x=s?8:w*.035,k=Math.min((w-2*x)/(r[2]-r[0]),(h-t-b)/(r[3]-r[1]),Math.max(.62,w/1050));
- S.style.transform=`translate(${(w/2-(r[0]+r[2])/2*k).toFixed(2)}px,${(h-b-r[3]*k).toFixed(2)}px) scale(${k.toFixed(4)})`}
+ // the river keeps a strip at the bottom: there the note points at the button
+ const s=slim(),t=s?Math.max(8,h*.035):h*.10,b=s?Math.max(47,h*.12):Math.max(66,h*.135),x=s?8:w*.035,k=Math.min((w-2*x)/(r[2]-r[0]),(h-t-b)/(r[3]-r[1]),Math.max(.62,w/1050)),up=s?Math.max(0,h-t-b-(r[3]-r[1])*k)*.42:0;
+ S.style.transform=`translate(${(w/2-(r[0]+r[2])/2*k).toFixed(2)}px,${(h-b-up-r[3]*k).toFixed(2)}px) scale(${k.toFixed(4)})`}
 const seek=(t,over)=>{NOW=t;OVER=over&&cur in REST;const c=cam(t);for(const k of SCR[cur]||[])TL[k].time(Math.max(0,t),false),stop[k].style.transform=`translate(${(c-A[k]).toFixed(1)}px,0)`;look()};
 const rest=()=>seek(REST[cur][slim()?0:1][0],1);let was=null;new ResizeObserver(()=>{const s=slim();if(OVER&&s!==was)rest();else look();was=s}).observe(host);
 // the pictures of a screen are fetched when it is next in line
