@@ -11,6 +11,7 @@
 <style>
 /* iESG brand: green and blue on white, yellow for the one main call. The same drawn world as the film. */
 @font-face{font-family:Alexandria;src:url(alexandria-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Alexandria;src:url(alexandria-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Alexandria;src:url(alexandria-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:Alexandria;src:url(alexandria-700.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Poppins;src:url(poppins-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Poppins;src:url(poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Poppins;src:url(poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:Poppins;src:url(poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Al;src:url(alexandria-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Al;src:url(alexandria-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Al;src:url(alexandria-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:Al;src:url(alexandria-700.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Po;src:url(poppins-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Po;src:url(poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Po;src:url(poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:Po;src:url(poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--ink:#121A26;--soft:#3A4759;--green:#0B7A4B;--leaf:#40AD49;--blue:#0074AD;--sky:#1195C7;--yellow:#FFC82E;--mint:#E8F6F0;--ice:#E4F2F8;--line:#D3E4EA}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 Poppins,Alexandria,sans-serif;overflow-x:clip}
@@ -30,18 +31,14 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .art img,.boat img{transition:opacity .35s}.scene img:not([srcset]){opacity:0!important;animation:none!important}
 .scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .8s}
 .scene[data-h=dawn] .dawn,.scene[data-h=day] .day,.scene[data-h=gold] .gold,.scene[data-h=dusk] .dusk,.scene[data-h=night] .night{opacity:1}
-.halo{position:absolute;left:50%;bottom:17%;height:56%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:rgba(214,246,232,.86);box-shadow:0 0 0 9px rgba(255,255,255,.35),0 0 0 11px rgba(17,149,199,.16),0 0 0 22px rgba(255,255,255,.22),0 0 0 24px rgba(17,149,199,.12),0 0 0 36px rgba(255,255,255,.14),0 0 0 38px rgba(17,149,199,.08);transition:background .8s,opacity .5s}
-[data-h=gold] .halo{background:rgba(255,239,196,.9)}[data-h=dusk] .halo{background:rgba(42,120,130,.72)}[data-h=dawn] .halo,[data-h=night] .halo{opacity:0}.scene.mailing .halo{opacity:1;background:rgba(255,240,200,.92);box-shadow:0 0 0 9px rgba(255,255,255,.35),0 0 0 11px rgba(233,170,70,.26),0 0 0 22px rgba(255,255,255,.22),0 0 0 24px rgba(233,170,70,.19),0 0 0 36px rgba(255,255,255,.14),0 0 0 38px rgba(233,170,70,.13)}
 .art{position:absolute;left:0;right:0;bottom:14.5%;height:64%;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateX(-46px);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;visibility:hidden}
 .art.on{opacity:1;transform:none;visibility:visible}
 .art>img{max-width:84%;max-height:100%;object-fit:contain}
-.rc{position:relative;width:min(88%,73vh)}.rc>img{position:absolute;bottom:0;left:0;width:100%}#slip{position:relative;width:min(330px,88%);margin:0 auto 5.5%}
 .wave{position:absolute;left:0;right:0;bottom:3.6%;width:100%;height:38px}
-.boat{position:absolute;left:4%;bottom:3.2%;width:17%;max-width:18vh;animation:bob 5s ease-in-out infinite;transform-origin:50% 90%}
+#film{position:absolute;inset:0;opacity:0;transition:opacity .3s}#film.on{opacity:1}
+.boat{position:absolute;left:3%;bottom:1.4%;width:12.5%;max-width:13vh;animation:bob 5s ease-in-out infinite;transform-origin:50% 90%}
 .boat img{display:block;width:100%}.boat .n{display:none}[data-h=dusk] .boat .n,[data-h=night] .boat .n{display:block}[data-h=dusk] .boat .d,[data-h=night] .boat .d{display:none}
 @keyframes bob{50%{transform:translateY(5px) rotate(1.4deg)}}
-.crt{position:relative;display:block;width:min(74%,57vh);margin-bottom:6%}.stamp{position:absolute;width:43%;left:7%;bottom:13%;transform:scale(1) rotate(-2deg)}
-.on .stamp{animation:st .38s cubic-bezier(.6,0,.9,.4) .55s backwards}@keyframes st{from{opacity:0;transform:scale(2.3) rotate(-24deg)}}
 .pane{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:22px clamp(24px,4.4vw,72px) 0}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top img{height:44px;display:block}.top a{font-weight:500;font-size:15px;text-decoration:none;color:var(--soft);padding:10px 0}
 /* the five steps */
@@ -57,38 +54,18 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .mus{position:fixed;z-index:6;top:18px;left:18px;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.86);color:var(--green);box-shadow:0 4px 14px rgba(20,50,70,.16);transition:background .3s,color .3s}.mus:hover{background:#fff}.mus svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.mus .off{display:none;stroke-width:4.6}.mus[aria-pressed=false]{color:#66768A}.mus[aria-pressed=false] .off{display:block}
 @media (max-width:900px){
  .mus{position:absolute;top:9px;left:14px;width:44px;height:44px}
- .app{display:block;padding-bottom:84px}.scene{position:relative;height:clamp(270px,38vh,400px);transition:height .4s}.scene.tall{height:414px}.pane{min-height:0;padding:18px 20px 24px}
+ .app{display:block;padding-bottom:84px}.scene{position:relative;height:clamp(270px,min(84vw,50vh),400px)}.wave{bottom:0;height:25px}.pane{min-height:0;padding:15px 20px 24px}
  .top{position:absolute;z-index:3;top:10px;left:18px;right:18px;margin:0}.top img{height:34px}.top a{display:none}
- .art{height:66%;bottom:13%}.tall .art{height:76%;bottom:9%}.boat{width:19%;max-width:120px;left:3%}.crt{width:min(72%,285px,32vh);margin-bottom:4%}.steps{margin:0 -8px 24px}.steps i{width:38px;height:38px;font-size:16px}.steps::before,.steps::after,.steps [data-go="7"]::before,.steps [data-go="8"]::before{top:17px}.steps button{font-size:13px;padding:0 0 6px}.steps svg{width:21px;height:21px}
+ .art{height:66%;bottom:13%}.boat{width:14%;max-width:88px;left:2.5%;bottom:.6%}.steps{margin:0 -8px 13px}.steps i{width:38px;height:38px;font-size:16px}.steps::before,.steps::after,.steps [data-go="7"]::before,.steps [data-go="8"]::before{top:17px}.steps button{font-size:13px;padding:0 0 6px}.steps svg{width:21px;height:21px}
 }
 </style>
 
 <div class="app">
 <div class="scene" id="scene" data-h="dawn" aria-hidden="true">
   <img class="bg dawn" data-p="dawn" srcset="dawn-s.webp .5x" fetchpriority="high" alt=""><img class="bg day" data-p="day" alt=""><img class="bg gold" data-p="gold" alt=""><img class="bg dusk" data-p="dusk" alt=""><img class="bg night" data-p="night" alt="">
-  <div class="halo"></div>
   <svg class="wave" viewBox="0 0 1000 38" preserveAspectRatio="none"><g fill="none" vector-effect="non-scaling-stroke"><path d="M1000 16C860 6 760 30 620 26S400 8 250 20" stroke="#17A09A" stroke-width="16" opacity=".18" vector-effect="non-scaling-stroke"/><path d="M1000 16C860 6 760 30 620 26S400 8 250 20" stroke="#159A8F" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M80 20C50 23 20 17 0 20" stroke="#5E97AB" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13" vector-effect="non-scaling-stroke"/></g></svg>
   <div class="art on" data-a="0"><img data-p="a0" srcset="a0-s.webp .5x" fetchpriority="high" alt="" style="margin-bottom:9%"></div>
-  <div class="art" data-a="1"><img data-p="a1" alt=""></div>
-  <div class="art" data-a="2"><img data-p="a2" alt=""></div>
-  <div class="art" data-a="3"><div class="rc"><img data-p="a3" alt=""><div id="slip"></div></div></div>
-  <div class="art" data-a="4"><img data-p="a4" alt="" style="max-width:96%"></div>
-  <div class="art" data-a="5"><span class="crt"><img data-p="a5" alt="" width="1120" height="800" style="width:100%;height:auto;display:block"><img class="stamp" data-p="stamp" alt=""></span></div>
-  <div class="art" data-a="7 8"><div class="hs"><img class="qy" data-p="a7" alt=""></div>
-    <div class="hs" id="ps"><div class="mail"><header><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>إيميل للهيئة<em>كل الشركات</em></header><p class="to"><span>إلى</span><bdi id="to8"></bdi></p><p class="to frm"><span>من</span><b>الإيميل الرسمي للشركة</b></p>
-      <div class="six"><span class="f1"><svg width="21" height="21" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M32 23h2.5M32 30h2.5"/></svg>اسم الشركة</span><span class="f2"><svg width="21" height="21" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>إيميل الشركة</span><span class="f3"><svg width="21" height="21" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 23a8.5 8.5 0 1 0-.1 0ZM8 42c1-9 8-13 16-13s15 4 16 13"/></svg>اسم المسؤول</span><span class="f4"><svg width="21" height="21" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15H42V40H6ZM17 15V8H31V15M6 25H42"/></svg>المسمى الوظيفي</span><span class="f5"><svg width="21" height="21" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 24a7 7 0 1 1-14 0a7 7 0 1 1 14 0V27c0 6 9 6 9-3A16 16 0 1 0 33 37"/></svg>إيميل المسؤول</span><span class="f6"><svg width="21" height="21" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H20L24 16L18 20C20 25 23 28 28 30L32 24L43 28V36C43 41 38 43 34 42C19 39 9 29 6 14C5 9 7 5 12 5Z"/></svg>رقم التواصل</span></div></div>
-      <div class="kc"><i><svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="32" r="9"/><path d="M22.5 25.5L41 7M34 14L40 20M28 20L33 25"/></svg></i><b>كلمة المرور</b><u>للنموذجين 1 و 2</u></div>
-      <p class="wp"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5a19 19 0 1 0 .1 0M24 13V25L32 30"/></svg>لازم توصلكم قبل 31 ديسمبر</p></div>
-    <div class="hs" id="hs">
-    <div class="org"><div class="pan"></div><svg class="ol" viewBox="-210 -20 420 360" width="420" height="360" aria-hidden="true"><path pathLength="1" d="M0 86V100"/><path pathLength="1" d="M0 100H-110Q-128 100-128 118V158"/><path pathLength="1" d="M0 100V158"/><path pathLength="1" d="M0 100H110Q128 100 128 118V158"/></svg>
-      <div class="nd o1"><u class="k0">36</u><b>القابضة</b><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><div class="nd o2 s1"><u class="k1">36</u><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><div class="nd o2 s2"><u class="k2">36</u><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>الشركات التابعة</b></div><div class="nd o2 s3"><u class="k3">36</u><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div></div>
-    <div class="mail"><header><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>إيميل للهيئة<em>مثال</em></header><p class="to"><span>إلى</span><bdi id="to1"></bdi></p>
-      <table><tr><th>الشركات الخاضعة للقرار 36</th><th class="n1">إجمالي البصمة</th></tr><tr class="r1"><td>الشركة القابضة</td><td class="nu">10.5</td></tr><tr class="r2"><td>الشركة التابعة الأولى</td><td class="nu">11.5</td></tr><tr class="r2 r3"><td>الشركة التابعة التانية</td><td class="nu">6.8</td></tr></table>
-      <p class="or"><svg width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 25l10 10 20-22"/></svg>رقم لكل شركة على حدة</p></div>
-    <p class="wp"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg>قبل تقديم أي تقرير</p>
-    <p class="cnd"><span>خاضعة هي كمان <b>للقرار 36</b></span></p>
-    <div class="rep"><header><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10L6 22L20 34V26H28C36 26 41 31 42 39C44 27 38 18 28 18H20Z"/></svg>بعد المراجعة: طريقة شراء الشهادات</header><div class="wy w1">للمجموعة كلها<svg viewBox="0 0 300 212" aria-hidden="true"><defs><linearGradient id="wgg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#40AD49"/><stop offset=".55" stop-color="#0F8F87"/><stop offset="1" stop-color="#1195C7"/></linearGradient></defs><rect class="rg_" x="13" y="4" width="274" height="90" rx="36" fill="#E4F5EA" stroke="#1E9A4C" stroke-width="3.60"/><g class="nd_"><circle cx="249" cy="52" r="32" fill="#0A506E" opacity=".16"/><circle cx="249" cy="49" r="32" fill="#fff"/><circle cx="249" cy="49" r="27.52" fill="url(#wgg)"/><g transform="translate(233 33) scale(0.66)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="nd_"><circle cx="180" cy="52" r="23" fill="#0A506E" opacity=".16"/><circle cx="180" cy="49" r="23" fill="#fff"/><circle cx="180" cy="49" r="19.78" fill="#E4F3F4"/><g transform="translate(168.5 37.5) scale(0.47)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#0B7A6E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="nd_"><circle cx="116" cy="52" r="23" fill="#0A506E" opacity=".16"/><circle cx="116" cy="49" r="23" fill="#fff"/><circle cx="116" cy="49" r="19.78" fill="#E4F3F4"/><g transform="translate(104.5 37.5) scale(0.47)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#0B7A6E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="nd_"><circle cx="52" cy="52" r="23" fill="#0A506E" opacity=".16"/><circle cx="52" cy="49" r="23" fill="#fff"/><circle cx="52" cy="49" r="19.78" fill="#E4F3F4"/><g transform="translate(40.5 37.5) scale(0.47)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#0B7A6E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><path class="ar_ ag" d="M150 100V121M144 114L150 121L156 114" fill="none" stroke="#1A9E94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="cg"><g transform="translate(150 167) scale(1)"><rect x="-55" y="-35" width="112" height="76" rx="9" fill="#0A506E" opacity=".13"/><rect x="-56" y="-38" width="112" height="76" rx="9" fill="#fff" stroke="#1E9A4C" stroke-width="4"/><rect x="-48.50" y="-30.50" width="97" height="61" rx="5" fill="none" stroke="#BFE3D2" stroke-width="1.6"/><circle cx="31" cy="-13" r="11.50" fill="#1E9A4C"/><path d="M25.50 -8C25 -16 30 -20 37 -19.50C38 -12 33.50 -7 26.50 -8.50M25.50 -7L31.50 -14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 -17H-37M12 -7H-25M38 10H-37M38 20H-12" stroke="#9CCFB9" stroke-width="4.20" stroke-linecap="round" fill="none"/></g></g></svg></div><div class="wy w2">كل شركة لوحدها<svg viewBox="0 0 300 212" aria-hidden="true"><defs><linearGradient id="wgh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#40AD49"/><stop offset=".55" stop-color="#0F8F87"/><stop offset="1" stop-color="#1195C7"/></linearGradient></defs><g class="nd_"><circle cx="250" cy="43" r="32" fill="#0A506E" opacity=".16"/><circle cx="250" cy="40" r="32" fill="#fff"/><circle cx="250" cy="40" r="27.52" fill="url(#wgh)"/><g transform="translate(234 24) scale(0.66)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><path class="ar_ ae0" d="M250 80V108M244 101L250 108L256 101" fill="none" stroke="#1A9E94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="ce0"><g transform="translate(250 145) scale(0.54)"><rect x="-55" y="-35" width="112" height="76" rx="9" fill="#0A506E" opacity=".13"/><rect x="-56" y="-38" width="112" height="76" rx="9" fill="#fff" stroke="#1E9A4C" stroke-width="4"/><rect x="-48.50" y="-30.50" width="97" height="61" rx="5" fill="none" stroke="#BFE3D2" stroke-width="1.6"/><circle cx="31" cy="-13" r="11.50" fill="#1E9A4C"/><path d="M25.50 -8C25 -16 30 -20 37 -19.50C38 -12 33.50 -7 26.50 -8.50M25.50 -7L31.50 -14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 -17H-37M12 -7H-25M38 10H-37M38 20H-12" stroke="#9CCFB9" stroke-width="4.20" stroke-linecap="round" fill="none"/></g></g><g class="nd_"><circle cx="181" cy="49" r="23" fill="#0A506E" opacity=".16"/><circle cx="181" cy="46" r="23" fill="#fff"/><circle cx="181" cy="46" r="19.78" fill="#E4F3F4"/><g transform="translate(169.5 34.5) scale(0.47)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#0B7A6E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><path class="ar_ ae1" d="M181 77V108M175 101L181 108L187 101" fill="none" stroke="#1A9E94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="ce1"><g transform="translate(181 145) scale(0.54)"><rect x="-55" y="-35" width="112" height="76" rx="9" fill="#0A506E" opacity=".13"/><rect x="-56" y="-38" width="112" height="76" rx="9" fill="#fff" stroke="#1E9A4C" stroke-width="4"/><rect x="-48.50" y="-30.50" width="97" height="61" rx="5" fill="none" stroke="#BFE3D2" stroke-width="1.6"/><circle cx="31" cy="-13" r="11.50" fill="#1E9A4C"/><path d="M25.50 -8C25 -16 30 -20 37 -19.50C38 -12 33.50 -7 26.50 -8.50M25.50 -7L31.50 -14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 -17H-37M12 -7H-25M38 10H-37M38 20H-12" stroke="#9CCFB9" stroke-width="4.20" stroke-linecap="round" fill="none"/></g></g><g class="nd_"><circle cx="117" cy="49" r="23" fill="#0A506E" opacity=".16"/><circle cx="117" cy="46" r="23" fill="#fff"/><circle cx="117" cy="46" r="19.78" fill="#E4F3F4"/><g transform="translate(105.5 34.5) scale(0.47)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#0B7A6E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><path class="ar_ ae2" d="M117 77V108M111 101L117 108L123 101" fill="none" stroke="#1A9E94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="ce2"><g transform="translate(117 145) scale(0.54)"><rect x="-55" y="-35" width="112" height="76" rx="9" fill="#0A506E" opacity=".13"/><rect x="-56" y="-38" width="112" height="76" rx="9" fill="#fff" stroke="#1E9A4C" stroke-width="4"/><rect x="-48.50" y="-30.50" width="97" height="61" rx="5" fill="none" stroke="#BFE3D2" stroke-width="1.6"/><circle cx="31" cy="-13" r="11.50" fill="#1E9A4C"/><path d="M25.50 -8C25 -16 30 -20 37 -19.50C38 -12 33.50 -7 26.50 -8.50M25.50 -7L31.50 -14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 -17H-37M12 -7H-25M38 10H-37M38 20H-12" stroke="#9CCFB9" stroke-width="4.20" stroke-linecap="round" fill="none"/></g></g><g class="nd_"><circle cx="53" cy="49" r="23" fill="#0A506E" opacity=".16"/><circle cx="53" cy="46" r="23" fill="#fff"/><circle cx="53" cy="46" r="19.78" fill="#E4F3F4"/><g transform="translate(41.5 34.5) scale(0.47)"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="#0B7A6E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><path class="ar_ ae3" d="M53 77V108M47 101L53 108L59 101" fill="none" stroke="#1A9E94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="ce3"><g transform="translate(53 145) scale(0.54)"><rect x="-55" y="-35" width="112" height="76" rx="9" fill="#0A506E" opacity=".13"/><rect x="-56" y="-38" width="112" height="76" rx="9" fill="#fff" stroke="#1E9A4C" stroke-width="4"/><rect x="-48.50" y="-30.50" width="97" height="61" rx="5" fill="none" stroke="#BFE3D2" stroke-width="1.6"/><circle cx="31" cy="-13" r="11.50" fill="#1E9A4C"/><path d="M25.50 -8C25 -16 30 -20 37 -19.50C38 -12 33.50 -7 26.50 -8.50M25.50 -7L31.50 -14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 -17H-37M12 -7H-25M38 10H-37M38 20H-12" stroke="#9CCFB9" stroke-width="4.20" stroke-linecap="round" fill="none"/></g></g></svg></div><span class="ya">أو</span></div>
-    <p class="non">مفيش شركات تابعة خاضعة؟<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11" stroke="#5A6B7C" stroke-width="3.6"/><g class="xc"><path d="M6 42L42 6" stroke="#fff" stroke-width="10"/><path d="M6 42L42 6" stroke="#DB3326" stroke-width="5"/></g></svg></p><p class="gon">كمِّلوا على الخطوة الأولى<i>1</i></p></div></div>
+  <div id="film"></div>
   <div class="boat"><img class="d" data-p="boat" srcset="boat-s.webp .5x" alt=""><img class="n" data-p="boat_n" alt=""></div>
 </div>
 
@@ -104,6 +81,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 main{flex:1 0 auto}
 .s h1{font-weight:700;font-size:clamp(28px,2.95vw,43px);line-height:1.3;letter-spacing:-.2px;outline:0}
 .s h1 span{display:inline-block;background:linear-gradient(90deg,#007DB8,#00958F 50%,#258B3B);-webkit-background-clip:text;background-clip:text;color:transparent;padding:2px 2px 10px}
+.ov{margin:0 0 2px;font-weight:600;font-size:17px;line-height:1.6;color:#0B7A6E}
 .sub{font-weight:500;font-size:18px;color:var(--soft);margin:0 0 18px}
 .s.in{animation:in .5s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateX(-22px)}}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:22px 0 26px}
@@ -121,12 +99,13 @@ main{flex:1 0 auto}
 
 <main id="main">
 <section class="s" data-s="0">
-  <h1 tabindex="-1">تقرير البصمة الكربونية اتحقق منه… <span>والخطوة الجاية؟</span></h1>
+  <p class="ov">مبروك!</p>
+  <h1 tabindex="-1">تقرير البصمة الكربونية اتحقق منه… <span>الرحلة لسه ما خلصتش</span></h1>
   <p class="sub">الأول <b>كلمة المرور</b>، وبعدها خمس خطوات: من تقديم التقرير للهيئة لحد إعدام شهادات الكربون.</p>
   <dl class="facts">
-    <div><dt>31 ديسمبر 2026</dt><dd>آخر موعد لتقديم تقرير 2025<br><span class="left" id="left" hidden></span></dd></div>
+    <div><dt>31 ديسمبر 2026</dt><dd>آخر يوم لتقديم تقرير 2025<br><span class="left" id="left" hidden></span></dd></div>
     <div><dt><bdi>20%</bdi></dt><dd>من انبعاثاتكم مطلوب تعويضها</dd></div>
-    <div><dt>90 يومًا</dt><dd>من يوم التقديم، للشراء والإعدام</dd></div>
+    <div><dt>90 يوم</dt><dd>من يوم التقديم، للشراء والإعدام</dd></div>
     <div><dt><bdi>5 MB</bdi></dt><dd>أقصى حجم للملفات المرفوعة</dd></div>
   </dl>
 </section>
@@ -138,6 +117,7 @@ main{flex:1 0 auto}
 .cnt{margin-top:10px;font-weight:600;font-size:16px;color:var(--green)}
 </style>
 <section class="s" data-s="1" hidden>
+  <p class="ov">الخطوة الأولى</p>
   <h1 tabindex="-1">جهِّزوا <span>الملفات</span></h1>
   <p class="sub">قبل ما تفتحوا النموذج. علّموا على اللي جاهز عندكم.</p>
   <div class="ck" id="ck">
@@ -151,6 +131,7 @@ main{flex:1 0 auto}
 </section>
 
 <section class="s" data-s="2" hidden>
+  <p class="ov">الخطوة التانية</p>
   <h1 tabindex="-1">قدِّموا <span>على نموذج الهيئة</span></h1>
   <p class="sub">النموذج 1 على موقع الهيئة</p>
   <ol class="li">
@@ -159,7 +140,7 @@ main{flex:1 0 auto}
     <li><i>3</i><p>دخّلوا <bdi>Scope 1</bdi> و <bdi>Scope 2</bdi>، و<b>النموذج يحسب عدد الشهادات</b></p></li>
     <li><i>4</i><p>ارفعوا التقرير والبيان، واضغطوا <b>إرسال</b></p></li>
   </ol>
-  <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>إرسال التقرير بالإيميل لا يُعتبر تقديمًا</span></p>
+  <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>إرسال التقرير بالإيميل مش تقديم</span></p>
   <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>معاكم: نقدّم سوا خطوة بخطوة</span></p>
   <a class="btn form" target="_blank" rel="noopener" href="https://fra.gov.eg/%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%b3%d9%86%d9%88%d9%8a-%d9%84%d8%a5%d9%81%d8%b5%d8%a7%d8%ad-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7-2/">افتحوا النموذج 1 على موقع الهيئة<svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14L12 36M14 12H36V34"/></svg></a>
   <p class="ask">سؤال عن النموذج؟ <a href="mailto:RCSF@fra.gov.eg"><bdi>RCSF@fra.gov.eg</bdi></a></p>
@@ -170,19 +151,17 @@ main{flex:1 0 auto}
 .fl{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:12px}.fl label{font-weight:500;font-size:15px;line-height:1.5;color:var(--soft)}
 .fl input{display:block;width:100%;height:50px;margin-top:4px;padding:0 14px;border:2px solid #BFD6DF;border-radius:13px;background:#fff;font-weight:600;font-size:17px;color:var(--ink)}.fl input[dir=ltr]{text-align:right}.fl input:focus{border-color:var(--sky);outline:0}.fl input[aria-invalid=true]{border-color:#C04E0C}
 .res{margin-top:10px;font-size:17px;line-height:1.7}.res b{font-weight:700;color:var(--green)}.cav{font-size:14.5px;line-height:1.6;color:#56657A}
-.slip{background:#fff;border-radius:16px 16px 0 0;box-shadow:0 22px 44px rgba(60,60,40,.20);direction:rtl;font-size:15px;line-height:1.5;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 9px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 9px) no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 9px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 9px) no-repeat;padding-bottom:22px}
-.slip header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:16px 16px 0 0;background:linear-gradient(270deg,var(--leaf),#1F9E86 50%,var(--sky));color:#fff;font-weight:700;font-size:17px}.slip header em{font:600 13px/1 Alexandria,sans-serif;padding:6px 11px;border-radius:20px;background:#fff;color:var(--green)}
-.slip dl{padding:4px 18px 0}.slip dl>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 0;border-bottom:2px dotted #D3E1E7}.slip dt{font-weight:500;color:var(--soft)}.slip dd{font-weight:700;font-size:19px}.slip small{grid-column:1/-1;font-size:13.5px;color:#56657A}
-.slip .code{margin:6px -10px 4px;padding:6px 8px 7px;border:3px solid #F2B200;border-radius:12px;background:#FFF4CC}.slip .code dt{font-weight:700;color:var(--ink,#121A26)}.slip .code small{font-weight:600;color:#6B4A00}.li .key{margin-inline:-12px;padding:9px 12px;border-radius:14px;background:#FFC82E}.li .key i{background:#fff;color:#121A26}.slip .big{margin:8px -8px;padding:8px 10px;border:0;border-radius:12px;background:linear-gradient(90deg,#DDF1F6,#E2F5E8)}.slip .big dt{font-weight:700;color:#0A5F4C}.slip .big dd{font-size:32px;line-height:1.2;color:var(--green)}.slip .big small{color:#0A5F4C}
+.li .key{margin-inline:-12px;padding:9px 12px;border-radius:14px;background:#FFC82E}.li .key i{background:#fff;color:#121A26}
 @media (max-width:560px){.facts{gap:16px 20px;margin:18px 0 22px}.facts dt{font-size:21.5px}.facts dd{font-size:15.5px}.form{width:100%;padding:8px 14px;font-size:16.5px}.fl{grid-template-columns:1fr 1fr}.fl label:last-child{grid-column:1/-1}}
-@media (max-width:900px){#slip{width:286px}.slip{font-size:13.5px;padding-bottom:14px}.slip header{padding:8px 14px;font-size:15px}.slip dl{padding:0 14px}.slip dl>div{padding:4px 0}.slip dd{font-size:16px}.slip small{font-size:12.5px;line-height:1.35}.slip .code{margin:4px -7px 3px;padding:3px 6px 4px;border-width:2.5px}.slip .big{margin:4px -6px;padding:4px 8px}.slip .big dd{font-size:24px}}
 </style>
 <section class="s" data-s="3" hidden>
+  <p class="ov">الخطوة التالتة</p>
   <h1 tabindex="-1">احفظوا <span>الإيصال</span></h1>
   <p class="sub">أهم ورقة في الرحلة. بيظهر لكم بعد الإرسال على طول.</p>
   <ul class="li">
     <li><i><svg width="19" height="19" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:7px"><path d="M13 5H35V43L30 39.5L24 43L18 39.5L13 43ZM19 15H29M19 22H29M19 29H25"/></svg></i><p><b>اطبعوه وصوّروه</b> قبل ما تقفلوا الصفحة، وابعتوا لنا نسخة</p></li>
     <li class="key"><i><svg width="19" height="19" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:7px"><path d="M19 7L15 41M33 7L29 41M8 17H41M7 31H40"/></svg></i><p><b>الكود التسجيلي:</b> احتفظوا بيه، هتحتاجوه في النموذج 2</p></li>
+    <li><i><svg width="19" height="19" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:7px"><path d="M24 5a19 19 0 1 0 .1 0M24 13V25L32 30"/></svg></i><p><b>90 يوم من يوم التقديم</b> للخطوتين الجايين: الشراء والإعدام</p></li>
   </ul>
   <div class="try">
     <h2>جرّبوا على أرقامكم</h2>
@@ -197,8 +176,9 @@ main{flex:1 0 auto}
 </section>
 
 <section class="s" data-s="4" hidden>
+  <p class="ov">الخطوة الرابعة</p>
   <h1 tabindex="-1">اشتروا <span>الشهادات</span></h1>
-  <p class="sub">من البورصة المصرية<span id="need4"></span></p>
+  <p class="sub"><span class="c4">من <b>البورصة المصرية</b>.</span> <span class="c5">المطلوب يغطي <b><bdi>20%</bdi></b> من انبعاثاتكم.</span><span id="need4"></span></p>
   <ol class="li">
     <li><i>1</i><p>اتعاقدوا مع إحدى <b>شركات السمسرة المصرح لها بالتعامل على الشهادات الكربونية فقط</b></p></li>
     <li><i>2</i><p>طلّعوا <b>كود موحد</b> باسم الشركة، أو استخدموا كودكم الحالي بالبورصة</p></li>
@@ -210,6 +190,7 @@ main{flex:1 0 auto}
 </section>
 
 <section class="s" data-s="5" hidden>
+  <p class="ov">الخطوة الخامسة</p>
   <h1 tabindex="-1">أعدِموا <span>وأخطِروا الهيئة</span></h1>
   <p class="sub">النموذج 2 على موقع الهيئة</p>
   <ol class="li">
@@ -224,74 +205,46 @@ main{flex:1 0 auto}
 
 <style>
 .two{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.two .form{margin:0}.copy{background:#fff;color:var(--green);box-shadow:inset 0 0 0 2px #A9DCC6}
-.li+.no{margin-top:18px}.no+.we{margin-top:10px}.art[data-a="7 8"]{z-index:1}.who{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}.who a{padding:3px 0}
-/* the scene of the chapter for holding companies, as in the film. It is drawn 720 by 500 (350 by 304 on a phone) and scaled to the space there is */
-.hs{position:absolute;left:50%;bottom:0;width:720px;height:500px;margin-left:-360px;transform:scale(var(--k,1));transform-origin:50% 100%;direction:rtl}.hs>*{position:absolute}.hs .qy{left:40px;bottom:0;width:640px;max-width:none}
-.org{left:360px;top:181px;width:0;height:0;transform:scale(.86);transition:transform .85s cubic-bezier(.6,0,.3,1),opacity .4s}.org>*{position:absolute}.org.in{transform:translate(249.5px,9px) scale(.46)}
-.pan{left:-212px;top:-178px;width:424px;height:486px;border-radius:36px;background:#fff;box-shadow:0 40px 80px rgba(90,80,40,.20);opacity:0;transition:opacity .4s}.org.in .pan{opacity:1;transition-delay:.4s}
-.ol{left:-210px;top:-20px;overflow:visible}.ol path{fill:none;stroke:#1A9E94;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.03}.ol.in path{stroke-dashoffset:0;transition:stroke-dashoffset .4s ease-in-out}
-.nd{left:0;top:0;width:0;height:0;color:#12303F;transform:scale(0)}.nd.in{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}.nd.s1{left:-128px}.nd.s3{left:128px}.nd.o2{top:196px}
-.nd i{position:absolute;left:-78px;top:-78px;width:156px;height:156px;border:11px solid #fff;border-radius:50%;background:linear-gradient(135deg,var(--leaf),#0F8F87 55%,var(--sky));box-shadow:0 16px 34px rgba(10,80,110,.24);color:#fff;display:grid;place-items:center}.nd i svg{width:76px;height:76px}.nd.o2 i{left:-52px;top:-52px;width:104px;height:104px;border-width:7px;background:#E4F3F4;color:#0B7A6E}.nd.o2 i svg{width:50px;height:50px}
-.nd b{position:absolute;left:0;top:-142px;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:38px;line-height:56px}.nd.o2 b{top:58px;font-weight:600;font-size:29px;line-height:42px}.nd.hot i{animation:beat .42s ease-in-out}@keyframes beat{50%{transform:scale(1.16)}}
-.mail{left:14px;top:66px;width:470px;border-radius:18px;background:#fff;box-shadow:0 22px 46px rgba(90,80,40,.24);overflow:hidden;font-size:16.5px;line-height:1.5;text-align:start;opacity:0;transform:translateY(64px) scale(.93)}.mail.in{opacity:1;transform:none;transition:opacity .4s,transform .75s cubic-bezier(.2,.8,.2,1)}
-.mail header{display:flex;align-items:center;gap:11px;height:50px;padding:0 20px;background:linear-gradient(270deg,var(--leaf),#1F9E86 50%,var(--sky));color:#fff;font-weight:700;font-size:19px}.mail em{margin-inline-start:auto;font:600 14px/1 Alexandria,sans-serif;padding:7px 13px;border-radius:20px;background:#fff;color:var(--green)}
-.mail .to{display:flex;align-items:center;gap:12px;height:41px;padding:0 20px;border-bottom:1.5px solid #E3EDF1;font-weight:600}.mail .to span{flex:none;width:52px;font-weight:500;color:#56657A}
-.mail table{width:430px;margin:4px 20px 0;border-collapse:collapse}.mail th{height:34px;padding:0;font-weight:500;font-size:14.5px;color:#56657A;text-align:start}.mail th bdi{padding:3px 10px;border-radius:9px;font-weight:600;transition:background .3s,color .3s}.mail th+th,.mail td+td{width:132px;text-align:center}
-.mail td{height:42px;padding:0;border-top:2px dotted #D3E1E7;font-weight:600}.mail td:first-child{opacity:0;transform:translateX(22px)}.mail .in td:first-child{opacity:1;transform:none;transition:opacity .35s,transform .45s}.mail td+td{font:600 18.5px/1 Poppins;color:var(--green)}
-.mail .to,.mail td{transition:background .3s}.mail .hot,.mail .hot td{background:#FFF1C4}.mail th.hot{background:none}.mail th.hot bdi{background:#FFF1C4;color:var(--green)}
-.mail .or{display:flex;align-items:center;justify-content:center;gap:10px;height:46px;margin:8px 16px 16px;border-radius:13px;background:linear-gradient(90deg,#DDF1F6,#E2F5E8);font-weight:700;font-size:17.5px;color:#0A5F4C;opacity:0;transform:scale(.92)}.mail .or.in{opacity:1;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}.mail .or.hot{background:linear-gradient(90deg,#DDF1F6,#E2F5E8);box-shadow:0 0 0 3px #7CCBA6}
-.hs[hidden]{display:none}.mail .frm b{font-weight:600}.six{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px 16px 17px}.six span{display:flex;align-items:center;gap:10px;height:50px;padding:0 13px;border-radius:13px;background:#EFF6FA;font-weight:600;font-size:16px;white-space:nowrap;opacity:0;transform:translateY(16px)}.six .in{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.5,.5,1),background .3s}.six .hot{background:#FFF1C4}.six svg{flex:none}
-.kc{left:506px;top:98px;width:200px;height:236px;border-radius:26px;background:#fff;box-shadow:0 22px 46px rgba(90,80,40,.24);text-align:center;opacity:0;transform:scale(.6)}.kc.in{opacity:1;transform:none;transition:opacity .2s,transform .55s cubic-bezier(.3,1.6,.5,1)}.kc i{display:grid;place-items:center;width:128px;height:128px;margin:18px auto 8px;border-radius:50%;background:var(--yellow);color:var(--ink)}.kc b{display:block;font-weight:700;font-size:21px;line-height:1.4}.kc u{display:block;text-decoration:none;font-weight:500;font-size:14.5px;line-height:1.5;color:var(--soft)}
-.mail.out,.wp.out,.cnd.out,.org.out{opacity:0!important;transition:opacity .35s,transform .45s}.mail.out{transform:translateX(-70px) scale(.9)}
-.nd u{position:absolute;z-index:1;left:26px;top:-86px;width:66px;height:66px;border:5px solid #fff;border-radius:50%;background:var(--yellow);color:var(--ink);box-shadow:0 8px 18px rgba(90,64,0,.28);display:grid;place-items:center;font:700 27px/1 Poppins;text-decoration:none;transform:scale(0)}.nd.o2 u{left:14px;top:-62px;width:46px;height:46px;border-width:4px;font-size:18px}.nd u.in{transform:none;transition:transform .45s cubic-bezier(.3,1.9,.5,1)}
-.cnd,.non,.gon{display:flex;align-items:center;gap:12px;height:46px;padding:0 22px;border-radius:23px;background:#fff;box-shadow:0 12px 26px rgba(40,70,90,.22);color:var(--ink);font-weight:600;font-size:18px;white-space:nowrap;opacity:0}.cnd{left:360px;top:449px;transform:translateX(-50%) translateY(22px) scale(.6)}.cnd b{color:var(--green)}.cnd.in{opacity:1;transform:translateX(-50%);transition:opacity .2s,transform .5s cubic-bezier(.3,1.6,.5,1)}
-.rep{left:30px;top:56px;width:660px;height:376px;border-radius:18px;background:#fff;box-shadow:0 22px 46px rgba(90,80,40,.24);overflow:hidden;opacity:0;transform:translateX(64px) scale(.93)}.rep.in{opacity:1;transform:none;transition:opacity .35s,transform .65s cubic-bezier(.2,.8,.2,1)}
-.rep header{display:flex;align-items:center;gap:11px;height:50px;padding:0 20px;background:linear-gradient(270deg,var(--leaf),#1F9E86 50%,var(--sky));color:#fff;font-weight:700;font-size:19px}
-.wy{position:absolute;top:66px;width:302px;height:294px;padding-top:13px;border-radius:16px;background:#F3F9F8;box-shadow:inset 0 0 0 2px #D5E8E6;color:var(--ink);text-align:center;font-weight:700;font-size:21px;line-height:1.5;opacity:0;transform:translateY(26px)}.wy.in{opacity:1;transform:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.wy.hot{box-shadow:inset 0 0 0 4px var(--yellow)}.w1{right:16px}.w2{left:16px}.wy svg{display:block;width:270px;height:191px;margin:15px auto 0;overflow:visible}
-.ya{position:absolute;left:309px;top:192px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15.5px;transform:scale(0)}.ya.in{transform:none;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
-.rg_,.ar_{opacity:0;transition:opacity .3s}.rg_.in,.ar_.in{opacity:1}.cg,.ce0,.ce1,.ce2,.ce3{transform:scale(0);transform-box:fill-box;transform-origin:center}.cg.in,.ce0.in,.ce1.in,.ce2.in,.ce3.in{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
-.non{right:30px;top:446px;transform:translateY(22px) scale(.7)}.gon{left:30px;top:446px;padding-inline-end:8px;background:var(--green);color:#fff;font-weight:700;transform:translateY(22px) scale(.7)}.gon i{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font:700 17px/1 Poppins}.non.in,.gon.in{opacity:1;transform:none;transition:opacity .2s,transform .5s cubic-bezier(.3,1.6,.5,1)}.xc path{stroke-dasharray:52;stroke-dashoffset:52}.xc.in path{stroke-dashoffset:0;transition:stroke-dashoffset .3s ease-in}
-.c7,.c8{display:inline-block;border-radius:8px;transition:background .3s,box-shadow .3s}.sub b{color:var(--ink);font-weight:700}.c7.hot,.c8.hot{background:#FFF1C4;box-shadow:0 0 0 5px #FFF1C4}
+.li+.no{margin-top:18px}.no+.we{margin-top:10px}.who{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}.who a{padding:3px 0}
+.c2,.c3,.c4,.c5,.c6,.c7,.c8,.w1,.w2{border-radius:8px;transition:background .3s,box-shadow .3s}.sub b{color:var(--ink);font-weight:700}.c2.hot,.c3.hot,.c4.hot,.c5.hot,.c6.hot,.c7.hot,.c8.hot,.w1.hot,.w2.hot{background:#FFF1C4;box-shadow:0 0 0 5px #FFF1C4}
 .wh{margin:-8px 0 16px;font-size:16px;color:var(--soft)}.wh summary{display:inline-block;padding:4px 0;cursor:pointer;color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:#A9DCC6;text-underline-offset:5px;list-style:none}.wh summary::-webkit-details-marker{display:none}.wh p{margin:4px 0 0;padding:9px 14px;border-radius:12px;background:#EFF6FA}
-.wp{left:249px;top:449px;display:flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:15px;background:#FFF3DC;box-shadow:0 12px 26px rgba(120,80,20,.20);color:#7A3A06;font-weight:700;font-size:18px;white-space:nowrap;opacity:0;transform:translateX(-50%) translateY(22px) scale(.6)}.wp.in{opacity:1;transform:translateX(-50%);transition:opacity .2s,transform .5s cubic-bezier(.3,1.6,.5,1)}
-@media (max-width:900px){.two .btn{flex:1 1 100%}
- .hs{width:350px;height:304px;margin-left:-175px}.hs .qy{left:0;width:350px}.org{left:175px;top:88px;transform:scale(.57)}.org.in{transform:translate(0,-46px) scale(.3);opacity:0}
- .mail{left:8px;top:8px;width:334px;border-radius:14px;font-size:13.5px}.mail header{height:37px;padding:0 14px;font-size:15.5px;gap:8px}.mail header svg{width:19px;height:19px}.mail em{font-size:12px;padding:5px 10px}.mail .to{height:30px;padding:0 14px;gap:8px}.mail .to span{width:42px}.mail table{width:306px;margin:2px 14px 0}.mail th{height:25px;font-size:12px}.mail th bdi{padding:2px 7px}.mail th+th,.mail td+td{width:92px}.six{gap:6px;padding:9px 11px 12px}.six span{height:35px;padding:0 9px;gap:7px;border-radius:10px;font-size:12.5px}.six svg{width:17px;height:17px}.kc{display:none}.mail td{height:29px}.mail td+td{font-size:15px}.mail .or{height:33px;margin:6px 11px 11px;font-size:14px;border-radius:10px}.mail .or svg{width:19px;height:19px}.wp{left:175px;top:272px;height:32px;padding:0 14px;border-radius:11px;font-size:14px;gap:7px}.wp svg{width:19px;height:19px}
- .cnd{left:175px;top:262px;height:34px;padding:0 15px;font-size:14px}.rep{left:8px;top:6px;width:334px;height:228px;border-radius:14px}.rep header{height:35px;padding:0 14px;font-size:15px;gap:8px}.rep header svg{width:18px;height:18px}.wy{top:43px;width:155px;height:177px;padding-top:7px;border-radius:12px;font-size:14px}.w1{right:7px}.w2{left:7px}.wy svg{width:141px;height:100px;margin-top:12px}.ya{left:153px;top:116px;width:28px;height:28px;font-size:12px}.non,.gon{height:30px;padding:0 13px;font-size:13.5px;gap:8px}.non svg{width:21px;height:21px}.non{right:8px;top:241px}.gon{left:8px;top:274px;padding-inline-end:5px}.gon i{width:23px;height:23px;font-size:13px}.wh{margin:-6px 0 14px}}
-@media (max-width:900px) and (max-height:720px){.scene.mailing{height:334px}}
+@media (max-width:900px){.two .btn{flex:1 1 100%}.wh{margin:-6px 0 14px}}
 @media (max-width:480px){[data-s="7"] h1,[data-s="8"] h1{font-size:26px}}@media (min-width:901px) and (max-height:880px){[data-s="7"] h1,[data-s="8"] h1{font-size:clamp(26px,2.45vw,36px);line-height:1.26}}@media (min-width:901px) and (max-height:750px){[data-s="7"] h1,[data-s="8"] h1{font-size:28px}}
 @media (min-width:901px) and (max-height:880px){.facts{gap:12px 28px;margin:14px 0}.ck{gap:6px}.ck button{padding:5px 16px}.cnt,[data-s="1"] .we{margin-top:6px}[data-s="7"] .sub,[data-s="8"] .sub{margin-bottom:12px}[data-s="7"] .li,[data-s="8"] .li{gap:8px}[data-s="7"] .no,[data-s="8"] .no{margin-top:12px;padding:7px 16px}[data-s="7"] .we,[data-s="8"] .we{margin-top:8px;padding:7px 16px}.two{margin-top:12px}.two .btn{min-height:48px}[data-s="7"] .ask a,[data-s="8"] .ask a{padding:4px 0}}
 @media (min-width:901px) and (max-height:880px){.wh{margin:-7px 0 6px}}
 @media (min-width:901px) and (max-height:750px){.two{margin-top:12px}}
 </style>
 <section class="s" data-s="8" hidden>
-  <h1 tabindex="-1">اطلبوا <span>كلمة المرور دلوقتي</span></h1>
-  <p class="sub"><span class="c1"><b>كل الشركات</b> الخاضعة للقرار 36.</span> <span class="c2">لازم توصلكم <b>قبل 31 ديسمبر</b>.</span></p>
+  <p class="ov">قبل أي خطوة</p>
+  <h1 tabindex="-1">لكل الشركات: <span>اطلبوا كلمة المرور</span></h1>
+  <p class="sub"><span class="c2">لازم توصلكم <b>قبل 31 ديسمبر</b>.</span> <span class="c3">وآخر يوم للتقديم: <b>31 ديسمبر 2026</b>.</span></p>
   <ol class="li">
     <li><i>1</i><p>ابعتوا إيميل من <b>الإيميل الرسمي للشركة</b> إلى <b><bdi>RCSF@fra.gov.eg</bdi></b></p></li>
     <li><i>2</i><p>اكتبوا فيه <b>اسم الشركة وإيميلها</b>، و<b>اسم مسؤول التواصل ووظيفته وإيميله ورقمه</b></p></li>
-    <li><i>3</i><p>كلمة المرور دي للنموذجين: <b>التقرير السنوي</b>، و<b>إخطار إعدام الشهادات</b></p></li>
+    <li><i>3</i><p><b>كلمة مرور واحدة</b> لتقديم النموذجين: التقرير السنوي، وإخطار إعدام الشهادات</p></li>
   </ol>
   <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>علينا: نص الإيميل جاهز، كمِّلوا بياناتكم وابعتوا</span></p>
   <div class="two"><a class="btn form" id="mail8" href="mailto:RCSF@fra.gov.eg"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>اكتبوا الإيميل</a><button type="button" class="btn copy" id="copy8">انسخوا نص جاهز</button></div>
 </section>
 
 <section class="s" data-s="7" hidden>
-  <h1 tabindex="-1">شركة قابضة؟ <span>ابعتوا كمان بيانات المجموعة</span></h1>
-  <p class="sub"><span class="c7">لو عندكم <b>شركات تابعة خاضعة للقرار 36</b>، وقبل تقديم أي تقرير.</span> <span class="c8">مفيش؟ أو مش قابضة؟ دوسوا التالي.</span></p>
+  <p class="ov">خطوة إضافية</p>
+  <h1 tabindex="-1">شركة قابضة؟ <span>إيميل تاني للهيئة</span></h1>
+  <p class="sub"><span class="c7">لو عندكم <b>شركات تابعة خاضعة للقرار 36</b>، وقبل تقديم أي تقرير.</span> <span class="c8">مفيش؟ أو مش قابضة؟ كمِّلوا على <b>الخطوة الأولى</b>.</span></p>
   <details class="wh"><summary>يعني إيه خاضعة للقرار 36؟</summary><p>شركة نشاطها مالي غير مصرفي، ورأس مالها المصدر أو صافي حقوق ملكيتها أكتر من <b>100 مليون جنيه</b>.</p></details>
   <ol class="li">
     <li><i>1</i><p>ابعتوا إيميل تاني إلى <b><bdi>RCSF@fra.gov.eg</bdi></b></p></li>
     <li><i>2</i><p>فيه <b>أسماء الشركات التابعة</b> الخاضعة للقرار، و<b>إجمالي البصمة الكربونية لكل شركة</b> على حدة</p></li>
   </ol>
   <p class="no"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#C04E0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6L44 41H4ZM24 19V29M24 35.4v.2"/></svg><span>الإيميل ده للتنسيق، مش بديل عن تقديم التقرير على النموذج</span></p>
-  <p class="we"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin:0"><path d="M20 10L6 22L20 34V26H28C36 26 41 31 42 39C44 27 38 18 28 18H20Z"/></svg><span>الهيئة هتراجع البيانات معاكم، وتتحدد طريقة شراء الشهادات: <b>للمجموعة كلها</b>، أو <b>كل شركة لوحدها</b></span></p>
+  <p class="we"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin:0"><path d="M20 10L6 22L20 34V26H28C36 26 41 31 42 39C44 27 38 18 28 18H20Z"/></svg><span>الهيئة هتراجع البيانات معاكم، وتتحدد طريقة شراء الشهادات: <b class="w1">للمجموعة كلها</b>، أو <b class="w2">كل شركة لوحدها</b></span></p>
   <div class="two"><a class="btn form" id="mail" href="mailto:RCSF@fra.gov.eg"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H43V38H5ZM6 11L24 27L42 11"/></svg>اكتبوا الإيميل</a><button type="button" class="btn copy" id="copy">انسخوا نص جاهز</button></div>
 </section>
 
 <section class="s" data-s="6" hidden>
-  <h1 tabindex="-1">كده التزامكم كمل… <span>لحد السنة الجاية</span></h1>
-  <p class="sub">ابعتوا لنا الإيصال أول ما يظهر، وإحنا معاكم طول الطريق.</p>
+  <p class="ov">آخر الرحلة</p>
+  <h1 tabindex="-1">كده التزامكم كامل… <span>معاكم في كل خطوة</span></h1>
+  <p class="sub c6">ابعتوا لنا الإيصال أول ما يظهر.</p>
   <p id="sum" class="we" hidden></p>
   <a class="btn main" style="margin-top:22px" target="_blank" rel="noopener" href="https://iesgadvisory.com">كلموا iESG</a>
 </section>
@@ -307,16 +260,20 @@ main{flex:1 0 auto}
 [data-v=say] .i-say,[data-v=stop] .i-stop,[data-v=more] .i-more{display:block!important}[data-v=stop] #ring,[data-v=more] #ring{opacity:1}[data-v=stop]>span{background:var(--green)}[data-v=stop]:hover>span{background:var(--green)}[data-v=stop] .ic{color:#fff}
 [data-v=say].ask1>span{animation:nu 1.8s ease-out infinite}
 /* the line she is saying lights up */
-.li li,.ck button,.no,.we,.slip dl>div,.facts div{transition:background .3s,box-shadow .3s,border-color .3s}
-.li li.hot{background:#DDF2EA;box-shadow:0 0 0 7px #DDF2EA;border-radius:8px}.ck .hot{border-color:var(--leaf);box-shadow:0 0 0 4px #D5F0DF}.no.hot{box-shadow:0 0 0 3px #EDA84C}.we.hot{box-shadow:0 0 0 3px #7CCBA6}.slip .hot{background:#FFF1C4;box-shadow:0 0 0 6px #FFF1C4;border-radius:4px}.slip .big.hot{background:#FFF1C4;box-shadow:none;border-radius:12px}.slip .code.hot{background:#FFE9A0;box-shadow:0 0 0 5px rgba(255,200,46,.45);border-radius:12px}.li li.key.hot{background:#FFC82E;box-shadow:0 0 0 6px rgba(255,200,46,.40);border-radius:14px}.facts .hot{border-color:var(--leaf)}
+.li li,.ck button,.no,.we,.facts div{transition:background .3s,box-shadow .3s,border-color .3s}
+.li li.hot{background:#DDF2EA;box-shadow:0 0 0 7px #DDF2EA;border-radius:8px}.ck .hot{border-color:var(--leaf);box-shadow:0 0 0 4px #D5F0DF}.no.hot{box-shadow:0 0 0 3px #EDA84C}.we.hot{box-shadow:0 0 0 3px #7CCBA6}.li li.key.hot{background:#FFC82E;box-shadow:0 0 0 6px rgba(255,200,46,.40);border-radius:14px}.facts .hot{border-color:var(--leaf)}
 .src{padding:4px 0 20px;font-size:13.5px;line-height:1.75;color:#56657A}
 @media (max-width:900px){.ply{margin:0}.ply b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.src{padding-top:18px}.go{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -8px 26px rgba(20,50,70,.12)}.go .btn{flex:1}.go .back{flex:none;padding:8px 6px}}
 .go .btn,.ply b{white-space:nowrap}
 @media (min-width:901px) and (max-width:1340px){.go:not(.zero) .ply b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-width:480px){.go{gap:9px;padding-inline:14px}.go .btn{padding:8px 10px;font-size:16px;white-space:nowrap}.go .back{padding:8px 4px}}
 @media (max-width:354px){.go{gap:6px;padding-inline:10px}.go .btn{padding:8px;font-size:14.5px}.go .back{padding:8px 2px}}@media (max-width:312px){.go .btn{white-space:normal;line-height:1.25;font-size:14px}}
-@media (min-width:1700px) and (min-height:880px){.pane{zoom:1.16;min-height:86.2dvh}#slip{zoom:1.18}}@media (min-width:2200px) and (min-height:1040px){.mus{zoom:1.3}.pane{zoom:1.34;min-height:74.6dvh}#slip{zoom:1.42}}
+@media (min-width:1700px) and (min-height:880px){.pane{zoom:1.16;min-height:86.2dvh}}@media (min-width:2200px) and (min-height:1040px){.mus{zoom:1.3}.pane{zoom:1.34;min-height:74.6dvh}}
 @media (min-width:901px) and (max-height:750px){.pane{padding-top:14px}.top{margin-bottom:8px}.top img{height:36px}.top a{padding:4px 0}.steps{margin-bottom:14px}.steps i{width:38px;height:38px;margin-bottom:4px}.steps::before,.steps::after,.steps [data-go="7"]::before,.steps [data-go="8"]::before{top:17px}.s h1{font-size:32px}.sub{font-size:17px;margin-bottom:12px}.li{gap:7px}.li i{width:31px;height:31px;line-height:31px}.ck{gap:6px}.ck button{padding:4px 14px}.ck small{line-height:1.45}.no{margin-top:12px;padding:6px 14px}.we,.li+.we{margin-top:8px;padding:6px 14px}.form{margin-top:12px;min-height:46px}.ask a{padding:4px 0}.facts{gap:12px 28px;margin:14px 0 18px}.facts div{padding-top:8px}.try{margin-top:12px;padding:10px 18px 12px}.fl input{height:44px}.res{margin-top:6px}.go{padding:14px 0 12px}.go .btn{min-height:46px}.ply>span{width:46px;height:46px}.ply .ic{inset:11px}}
+/* the line above each title costs a little room: lower windows close up elsewhere */
+@media (min-width:901px) and (max-height:880px){.ov{font-size:15px;line-height:1.3;margin:0}.steps{margin-bottom:15px}.s h1{font-size:clamp(26px,2.5vw,37px);line-height:1.26}.s .sub{margin-bottom:11px}.s .li{gap:8px}.s .no{margin-top:11px;padding:6px 16px}.s .we{margin-top:8px;padding:6px 16px}.s .form{margin-top:11px;min-height:46px}.s .ask a{padding:2px 0}.s .try{margin-top:12px;padding:9px 20px 11px}.s .res{margin-top:6px}}
+@media (min-width:901px) and (max-height:750px){.ov{font-size:14.5px;line-height:1.2}.steps{margin-bottom:9px}.s h1{font-size:28px;line-height:1.2}.s .sub{font-size:16px;line-height:1.6;margin-bottom:7px}.s .li{gap:5px}.s .li p{line-height:1.6}.s .no,.s .we{margin-top:7px;padding:4px 14px;font-size:15.5px}.s .form{margin-top:8px;min-height:42px}.s .ck{gap:4px}.s .ck button{padding:3px 14px}.wh{margin:-5px 0 4px}.go{padding:10px 0 9px}}
+@media (min-width:1700px) and (min-height:880px) and (max-height:1010px){.pane{zoom:1.05;min-height:95.2dvh}.steps{margin-bottom:18px}}
 </style>
 <p class="src" id="src">المصدر: قرار الهيئة العامة للرقابة المالية رقم 36 لسنة 2026 وقرار مد المهلة، وتعميم الهيئة للشركات المخاطبة بالقرار، وورشة عمل الهيئة يوم 23 ديسمبر 2026. الأرقام في الأمثلة للتوضيح. </p>
 <div class="go" id="go"><button type="button" class="btn back" id="back">السابق</button><button type="button" class="btn" id="next"></button>
@@ -327,9 +284,8 @@ main{flex:1 0 auto}
 <script>
 {
 const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
-const HOUR = ['dawn', 'day', 'day', 'gold', 'gold', 'dusk', 'night', 'dawn', 'dawn'], NAME = ['', 'جهِّزوا', 'قدِّموا', 'احفظوا الإيصال', 'اشتروا الشهادات', 'أعدِموا وأخطِروا', ''];
+const HOUR = ['dawn', 'day', 'day', 'gold', 'gold', 'dusk', 'night', 'day', 'dawn'], NAME = ['', 'جهِّزوا', 'قدِّموا', 'احفظوا الإيصال', 'اشتروا الشهادات', 'أعدِموا وأخطِروا', ''];
 const HOLD = 7, PASS = 8, ORDER = [0, PASS, HOLD, 1, 2, 3, 4, 5, 6], pre = n => n === HOLD || n === PASS;   // between the first screen and step 1: the password, for every company, then the chapter for holding companies
-const MUTE = [HOLD, PASS];   // chapters that wait for her new recording
 const IDS = ['start', 'step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'done', 'holding', 'password'];
 const MONTH = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const two = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
@@ -354,76 +310,69 @@ function work() {
 }
 function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e }
 function numbers() {
-  const w = work(), slip = el('div', null, 'slip'), h = el('header', 'إيصال التقديم'), dl = el('dl');
-  h.append(el('em', 'مثال'));
-  const row = (t, v, s, cls) => { const r = el('div', null, cls), dd = el('dd'), x = el('bdi', v); dd.append(x); r.append(el('dt', t), dd, el('small', s)); dl.append(r) };
-  row('الكود التسجيلي', '•••••', 'احتفظوا بيه: هتحتاجوه في النموذج 2', 'code');
-  row('المطلوب تعويضه (طن)', w.ok ? show(w.need, 3) : '؟', w.ok ? '\u206620%\u2069 من إجمالي \u2066' + show(w.total, 0) + '\u2069 طن' : '\u206620%\u2069 من إجمالي انبعاثاتكم');
-  row('عدد الشهادات', w.ok ? show(w.n, 0) : '؟', 'أي كسر يتقرّب لأعلى', 'big');
-  row('آخر موعد', w.last ? two(w.last.getDate()) + ' / ' + two(w.last.getMonth() + 1) + ' / ' + w.last.getFullYear() : '؟', '90 يومًا من يوم التقديم، للشراء والإعدام');
-  slip.append(h, dl); $('slip').replaceChildren(slip);
+  const w = work();
+  if (film) film.numbers(w.ok ? show(w.need, 3) : '؟', w.ok ? show(w.n, 0) : '؟', w.last ? two(w.last.getDate()) + ' / ' + two(w.last.getMonth() + 1) + ' / ' + w.last.getFullYear() : '؟', state.mine);
   $('s1').setAttribute('aria-invalid', isNaN(w.a)); $('s2').setAttribute('aria-invalid', isNaN(w.b));
   const cert = plural(w.n, 'شهادة واحدة', 'شهادتين', 'شهادات', 'شهادة'), r = $('res'); r.replaceChildren();
   if (!w.ok) r.append('اكتبوا رقم في الخانتين، زي 4.2');
   else if (!w.last) r.append('محتاجين ', el('b', cert), '. اختاروا يوم التقديم عشان نحسب آخر موعد.');
   else r.append('محتاجين ', el('b', cert), '، وآخر موعد ', el('b', words(w.last)), '.');
   const full = state.mine && w.ok && w.last;
-  $('need4').textContent = full ? '. محتاجين ' + cert + ' قبل ' + words(w.last) : '';
+  $('need4').textContent = full ? ' محتاجين ' + cert + ' قبل ' + words(w.last) + '.' : '';
   $('wk').hidden = !full; if (full) $('wk').textContent = 'على تاريخكم: قبل ' + words(w.week);
   $('sum').hidden = !full; if (full) $('sum').textContent = 'حسب أرقامكم: ' + cert + '، وآخر موعد ' + words(w.last);
 }
 function ticks() { const n = state.ticks.filter(Boolean).length; [...$('ck').children].forEach((b, i) => b.setAttribute('aria-pressed', state.ticks[i])); $('cnt').textContent = n === 4 ? 'كله جاهز. افتحوا النموذج في الخطوة الجاية.' : 'جاهز ' + n + ' من 4' }
 function go(n, user) {
-  n = pre(n) ? n : Math.max(0, Math.min(6, n)); state.step = n; const k = pre(n) ? 0 : n, sc = $('scene'); sc.dataset.h = HOUR[n]; sc.classList.toggle('tall', n === 3 || pre(n)); sc.classList.toggle('mailing', pre(n)); hs.hidden = n !== HOLD; ps.hidden = n !== PASS;
+  n = pre(n) ? n : Math.max(0, Math.min(6, n)); state.step = n; const k = pre(n) ? 0 : n, sc = $('scene'); sc.dataset.h = HOUR[n];
   all('.s').forEach(s => { const on = +s.dataset.s === n; s.hidden = !on; s.classList.toggle('in', on && !!user) });
   all('.art').forEach(a => a.classList.toggle('on', a.dataset.a.split(' ').includes(String(n))));
   all('#steps button').forEach(b => { const i = +b.dataset.go; b.classList.toggle('done', i === PASS ? k > 0 || n === HOLD : i !== HOLD && i < k); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current') });
   $('steps').style.setProperty('--p', Math.max(0, Math.min(1, (k - 1) / 4)));
   $('go').classList.toggle('zero', n === 0); $('src').hidden = n !== 0 && n !== 6; $('next').textContent = n === 0 ? 'يلا نبدأ' : n === 6 ? 'ارجعوا للبداية' : n === 5 ? 'كده خلصنا' : n === PASS ? 'التالي: شركة قابضة؟' : 'التالي: ' + NAME[k + 1];
   const dark = k >= 5 && matchMedia('(max-width:900px)').matches; $('logo').src = LOGO[dark ? 'dark' : 'light'];
-  if (pre(n) && (user || au.paused)) roll();
-  if (user) { au.pause(); if (state.sound && !MUTE.includes(n)) speak(true); else voice('say'); save(); if (location.hash.slice(1) !== IDS[n]) location.hash = IDS[n]; scrollTo(0, 0); document.querySelector('.s:not([hidden]) h1').focus({ preventScroll: true }) }
+  if (user || au.paused || !film) roll();
+  if (user) { au.pause(); if (state.sound) speak(true); else voice('say'); save(); if (location.hash.slice(1) !== IDS[n]) location.hash = IDS[n]; scrollTo(0, 0); document.querySelector('.s:not([hidden]) h1').focus({ preventScroll: true }) }
   load();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go, true) });
 const at = i => ORDER[ORDER.indexOf(state.step) + i], after = () => at(1) ?? 6, before = () => at(-1) ?? 0;
 $('next').addEventListener('click', () => go(state.step === 6 ? 0 : after(), true)); $('back').addEventListener('click', () => go(before(), true));
 $('ck').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = [...$('ck').children].indexOf(b); state.ticks[i] = !state.ticks[i]; ticks(); save() });
-for (const k of ['s1', 's2', 'day']) $(k).addEventListener('input', e => { state[k] = e.target.value; state.mine = true; numbers(); save() });
+for (const k of ['s1', 's2', 'day']) $(k).addEventListener('input', e => { state[k] = e.target.value; state.mine = true; numbers(); save(); if (film && au.paused) { cancelAnimationFrame(run); T = SEG[3][1]; film.rest(3) } });
 document.addEventListener('keydown', e => { if (e.target.closest('input') || e.altKey || e.metaKey || e.ctrlKey) return; if (e.key === 'ArrowLeft') go(after(), true); if (e.key === 'ArrowRight') go(before(), true) });
 addEventListener('hashchange', () => { const i = IDS.indexOf(location.hash.slice(1)); if (i >= 0 && i !== state.step) go(i, true) });
 matchMedia('(max-width:900px)').addEventListener('change', () => go(state.step));
 
-// her voice: one file per screen. It plays, stops, and waits for the next button.  [second, which lines light up until the next mark]
-const li = (...n) => n.map(i => '.li li:nth-child(' + i + ')').join(), ck = i => '#ck button:nth-child(' + i + ')', slip = i => '.slip dl>div:nth-child(' + i + ')';
-const CUES = [[], [[1.3, ck(1)], [5.9, '']], [[2, li(1)], [7, li(2)], [8.7, li(3)], [14.1, li(4)], [16.1, '.no'], [18.9, '']], [[3.8, li(1)], [5.5, slip(3)], [6.6, slip(4)], [7.7, li(2) + ',' + slip(1)], [30, '']],
-  [[1.4, li(1)], [6.1, ''], [8.9, '.no'], [11.3, '']], [[1.4, li(1)], [5.1, li(2, 3)], [7.8, '']], [],
-  [[1.35, '.c7'], [4.8, ''], [5.95, '.to'], [7.9, ''], [8.75, li(1) + ',.r1,.o1'], [10.35, li(1) + ',.r2,.o2'], [12, li(2) + ',.n1'], [12.8, li(2) + ',.n2'], [14.15, li(2) + ',.or'], [16.6, '.we'], [20.5, '.we,.w1'], [22.35, '.we,.w2'], [24.75, '.c8'], [29.9, '']]];
+// her voice: one file per screen, cut from the boat film. It plays, stops, and waits for the next button.
+// SEG = the seconds of the film that belong to a screen. CUES = [second of the film, which lines light up until the next mark]
+const SEG = {"0":[0.5,6.98],"8":[7.42,26.64],"7":[29.3,49.53],"1":[49.93,56.4],"2":[56.8,70.78],"3":[71.17,83.28],"4":[83.67,95.15],"5":[95.55,103.83],"6":[104.22,110.02]},
+  CUES = {"0":[],"8":[[12.49,".li li:nth-child(1)"],[16.27,".li li:nth-child(2)"],[18.61,".li li:nth-child(3),.c2"],[23.7,".c3"],[26.04,""]],"7":[[31.05,".c7"],[33.45,".li li:nth-child(1)"],[35.1,".li li:nth-child(2)"],[39.33,".we"],[43.15,".we,.w1"],[44.18,".we,.w2"],[45.56,".c8"],[48.59,""]],"1":[[52.88,"#ck button:nth-child(1)"],[55.45,""]],"2":[[60.17,".li li:nth-child(1)"],[61.88,".li li:nth-child(3)"],[65.7,".li li:nth-child(4)"],[67.35,".no"],[70.31,""]],"3":[[73.94,".li li:nth-child(1)"],[75.97,".li li:nth-child(2)"],[79.95,".li li:nth-child(3)"],[82.97,""]],"4":[[86.33,".c4"],[87.7,".li li:nth-child(1)"],[92.22,".c5"],[94.62,""]],"5":[[98.46,".li li:nth-child(1)"],[100.67,".li li:nth-child(3)"],[102.4,""]],"6":[[105.92,".c6"],[107.94,""],[109.31,""]]};
 const FILE = n => 'voice-' + n + '.mp3', TUNE = 'music.mp3', IMG = n => n + '.webp', LOGO = { light: 'logo_light.webp', dark: 'logo_dark.webp' }; let loaded = -1;
 const au = new Audio(); au.preload = 'none'; let hot = '', tick = 0;
 
 // On a slow line everything at once means nothing for a minute. So files come one group at a time, in the order the reader needs them:
 // this step's pictures (small), the next step's, her next words, this step in full sharpness, the music, then the rest.
 const PICS = Object.fromEntries(all('[data-p]').map(e => [e.dataset.p, e])), has = { dawn: 1, a0: 1, boat: 1 }, jobs = {}, clip = {}; let turn = 0, tune = null;
-const need = n => pre(n) ? ['dawn', 'boat', 'a7'] : n == null ? [] : [HOUR[n], n < 6 && 'a' + n, n > 4 ? 'boat_n' : 'boat', n === 5 && 'stamp'].filter(Boolean);
+const need = n => n == null ? [] : [HOUR[n], !n && 'a0', n > 4 && n < 7 ? 'boat_n' : 'boat'].filter(Boolean);
 const big = p => { const r = $('scene').getBoundingClientRect(), x = self.devicePixelRatio || 1; return p in PICS && (PICS[p].classList.contains('bg') ? Math.max(r.width, r.height * 16 / 9) * x > 2500 : p[0] === 'a' && r.height * .64 * x > 950) };
 const once = (k, f) => jobs[k] || (jobs[k] = f().catch(() => { delete jobs[k] }));   // the line dropped: the next step asks for it again
 const pic = (p, v) => (has[p] || 0) >= v ? null : once(p + v, async () => {
-  const [f, x] = p === 'stamp' ? [p, 1] : v === 1 ? [p + '-s', .5] : big(p) ? [p + '-l', 1.75] : [p, 1], i = new Image();
+  const [f, x] = v === 1 ? [p + '-s', .5] : big(p) ? [p + '-l', 1.75] : [p, 1], i = new Image();
   i.srcset = IMG(f) + ' ' + x + 'x'; await i.decode(); if ((has[p] || 0) < v) { PICS[p].decoding = 'sync'; PICS[p].srcset = i.srcset; has[p] = v }
 });
 const get = (u, as) => fetch(u).then(r => r.ok ? r[as]() : Promise.reject(r.status));
-const say = n => n == null || MUTE.includes(n) ? null : once('voice' + n, async () => { clip[n] = URL.createObjectURL(await get(FILE(n), 'blob')) });
+const say = n => n == null ? null : once('voice' + n, async () => { clip[n] = URL.createObjectURL(await get(FILE(n), 'blob')) });
 const band = () => state.music ? once('tune', async () => { tune = await get(TUNE, 'arrayBuffer'); strike() }) : null;
 const heard = () => new Promise(ok => { const t0 = Date.now(), look = () => { const b = au.buffered, end = b.length ? b.end(b.length - 1) : 0; au.paused || au.error || clip[loaded] || (au.duration && end > au.duration - .5) || Date.now() - t0 > 20000 ? ok() : setTimeout(look, 200) }; look() });   // while she is still arriving, nothing else takes the line
 async function load() {
   const me = ++turn, now = state.step, next = at(1), thrifty = navigator.connection && navigator.connection.saveData, near = [1, 2, -1, 3, -2, 4, -3, 5, -4, 6, -5, 7, -6, -7].map(at).filter(i => i != null);
-  const plan = [() => need(now).map(p => pic(p, 1)), () => [heard()], () => need(next).map(p => pic(p, 1)), () => [say(next)], () => need(now).map(p => pic(p, 2)), () => need(next).map(p => pic(p, 2)), () => [band()],
-    ...(thrifty ? [] : near.flatMap(i => [() => need(i).map(p => pic(p, 1)), () => [say(i)], () => need(i).map(p => pic(p, 2))]))];
+  const plan = [() => need(now).map(p => pic(p, 1)), ...(now ? [() => [stage()]] : []), () => [heard()], () => [stage()], () => [film && film.warm(next)], () => need(next).map(p => pic(p, 1)), () => [say(next)], () => need(now).map(p => pic(p, 2)), () => need(next).map(p => pic(p, 2)), () => [band()],
+    ...(thrifty ? [] : near.flatMap(i => [() => need(i).map(p => pic(p, 1)), () => [film && film.warm(i)], () => [say(i)], () => need(i).map(p => pic(p, 2))]))];
   for (const f of plan) { await Promise.all(f()); if (me !== turn) return }
   if (need(now).some(p => !has[p])) setTimeout(() => { if (me === turn) load() }, 4000);
 }
-const light = q => { if (q === hot) return; hot = q; all('.hot').forEach(e => e.classList.remove('hot')); if (q) for (const box of [document.querySelector('.s:not([hidden])'), $('slip'), $('hs'), $('ps')]) for (const e of box.querySelectorAll(q)) e.classList.add('hot') };
+const light = q => { if (q === hot) return; hot = q; all('.hot').forEach(e => e.classList.remove('hot')); if (q) for (const e of document.querySelector('.s:not([hidden])').querySelectorAll(q)) e.classList.add('hot') };
 // soft music from the film. It starts with the first tap, steps back while she speaks, and repeats without a gap
 // (the file holds one minute plus half a second on each side, so the repeat always lands on the same note)
 let ctx = null, vol = null;
@@ -446,16 +395,15 @@ function music() {
 document.addEventListener('visibilitychange', () => { if (!ctx) return; level(); if (document.hidden) setTimeout(() => { if (document.hidden && ctx) ctx.suspend().catch(() => {}) }, 900); else if (state.music && !state.quiet) ctx.resume().catch(() => {}) });
 $('mus').addEventListener('click', () => { const on = state.music && !state.quiet; if (on) state.music = false; else { state.music = true; state.quiet = false; band() } music(); save() });
 function voice(v) {   // say = ready to play, stop = playing, more = finished
-  const b = $('play'), n = state.step; b.dataset.v = v; b.hidden = MUTE.includes(n); b.classList.toggle('ask1', v === 'say' && (n === 0 || pre(n)) && !au.src);
+  const b = $('play'), n = state.step; b.dataset.v = v; b.classList.toggle('ask1', v === 'say' && n === 0 && !au.src);
   $('playT').textContent = v === 'stop' ? 'وقّفوا الصوت' : v === 'more' ? 'اسمعوا تاني' : n === 0 ? 'اسمعوا المقدمة' : 'شغّلوا الصوت'; $('next').classList.toggle('nudge', v === 'more');
   if (v !== 'stop') { cancelAnimationFrame(tick); light('') }
   level();
 }
-function follow() { const t = au.currentTime, c = CUES[state.step].filter(x => x[0] <= t).pop(); $('ring').style.strokeDasharray = 100 * t / (au.duration || 99) + ' 100'; light(c ? c[1] : ''); tick = requestAnimationFrame(follow) }
+function follow() { const t = au.currentTime, c = CUES[state.step].filter(x => x[0] <= t + SEG[state.step][0]).pop(); $('ring').style.strokeDasharray = 100 * t / (au.duration || 99) + ' 100'; light(c ? c[1] : ''); tick = requestAnimationFrame(follow) }
 function speak(fresh) {
   if (fresh) { au.src = clip[state.step] || FILE(state.step); loaded = state.step; $('ring').style.strokeDasharray = '0 100' }
-  if (fresh && pre(state.step)) roll();
-  voice('stop'); music(); const mine = au.src; au.play().then(() => { cancelAnimationFrame(tick); follow() }).catch(() => { if (au.src !== mine || !(au.paused || au.error)) return; if (au.error) loaded = -1; voice('say') });
+  voice('stop'); music(); const mine = au.src; if (fresh) roll(); else spin(); au.play().then(() => { cancelAnimationFrame(tick); follow() }).catch(() => { if (au.src !== mine || !(au.paused || au.error)) return; if (au.error) loaded = -1; voice('say') });
 }
 au.addEventListener('ended', () => { $('ring').style.strokeDasharray = '100 100'; voice('more') });
 $('play').addEventListener('click', () => {
@@ -463,32 +411,27 @@ $('play').addEventListener('click', () => {
   if (v === 'stop') { au.pause(); state.sound = false; state.quiet = true; voice('say') } else { state.sound = true; state.quiet = false; speak(v === 'more' || loaded !== state.step) }
   save();
 });
-const BOX = ['RCSF', 'fra.gov.eg'].join('@'), hs = $('hs'), ps = $('ps');
-// the scene of the chapter for holding companies runs on her voice, second by second, as in the film. With the sound off it runs through by itself, faster
-const IN = [['.o1', .2], ['.ol', 1.25], ['.s3', 1.65], ['.s2', 1.75], ['.s1', 1.85], ['.k0', 2.65], ['.cnd', 2.6], ['.k3', 3.45], ['.k2', 3.6], ['.k1', 3.75], ['.org', 4.9], ['.mail', 5.35], ['.wp', 6.8], ['.r1', 9.2], ['.r2', 10.4], ['.r3', 10.72], ['.or', 14.15], ['.rep', 17.05], ['.w1', 17.6], ['.w2', 17.8], ['.ya', 18.5], ['.rg_', 20.85], ['.ag', 21.5], ['.cg', 21.65], ...[0, 1, 2, 3].flatMap(i => [['.ae' + i, 22.72 + .13 * i], ['.ce' + i, 23.05 + .15 * i]]), ['.non', 25.05], ['.xc', 27.2], ['.gon', 28.45]].map(([q, t]) => [hs.querySelector(q), t]);
-const OUT = [['.cnd', 4.72], ['.mail', 16.8], ['.org', 16.8], ['.wp', 16.8]].map(([q, t]) => [hs.querySelector(q), t]), LAST = 30;
-const NUM = [...hs.querySelectorAll('.nu')].map((e, i) => [e, +e.textContent, 12.1 + .35 * i]), TYPE = [[$('to1'), BOX, 6.02, .7]];
-// the password scene, the same way
-const PIN = [['.mail', .3], ['.frm', .3], ['.f1', 4.2], ['.f2', 4.6], ['.f3', 5.4], ['.f4', 5.8], ['.f5', 6.2], ['.f6', 6.6], ['.kc', 8], ['.wp', 9.4]].map(([q, t]) => [ps.querySelector(q), t]), PTYPE = [[$('to8'), BOX, 1.3, .8]];
-const SC = { [HOLD]: { IN, OUT, NUM, TYPE, LAST }, [PASS]: { IN: PIN, OUT: [], NUM: [], TYPE: PTYPE, LAST: 11 } };
-let T = 0, run = 0;
-function act() {
-  const { IN, OUT, NUM, TYPE } = SC[state.step] || SC[HOLD];
-  for (const [e, t] of IN) e.classList.toggle('in', T >= t);
-  for (const [e, t] of OUT) e.classList.toggle('out', T >= t);
-  for (const [e, v, t] of NUM) { const u = Math.min(1, (T - t) / .5); e.textContent = u > 0 ? (v * (1 - (1 - u) ** 3)).toFixed(1) : '' }
-  for (const [e, x, t, d] of TYPE) e.textContent = x.slice(0, Math.max(0, Math.round(x.length * Math.min(1, (T - t) / d))));
+const BOX = ['RCSF', 'fra.gov.eg'].join('@');
+// the pictures are the boat film's own scenes, drawn live: the same moves on the same words (scene.js is made from the film).
+// With the sound on they follow her voice. With the sound off they run through by themselves, a little faster. Then they rest
+var film = null, T = 0, run = 0;
+const js = f => new Promise((ok, no) => { const e = document.createElement('script'); e.src = f; e.onload = ok; e.onerror = () => { e.remove(); no(f) }; document.head.append(e) });
+const stage = () => film ? null : once('film', async () => { await js('gsap.js'); await js('scene.js'); film = self.FILM($('film')); numbers(); if (state.step) { if (au.paused || loaded !== state.step) roll(); else { film.open(state.step); spin(); $('film').classList.add('on') } } });
+function roll() {   // from the first second of this screen
+  const n = state.step, on = film && film.has(n); cancelAnimationFrame(run); T = SEG[n][0]; $('film').classList.toggle('on', !!on);
+  if (on) { film.open(n); film.seek(T); spin() }
 }
-function roll() {
-  const me = state.step, { LAST } = SC[me];
-  T = matchMedia('(prefers-reduced-motion:reduce)').matches ? LAST : 0; cancelAnimationFrame(run); act(); let was = 0;
+function spin() {
+  const n = state.step, [a, z] = SEG[n]; if (!film || !film.has(n)) return; let was = 0, mark = -1, idle = 0; cancelAnimationFrame(run);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { T = z; film.seek(z); if (film.rests(n)) film.rest(n); return }
   const f = now => {
-    const d = was ? Math.min(.1, (now - was) / 1000) : 0, her = !au.paused && loaded === me; was = now;
-    T = Math.max(T, her ? Math.max(au.currentTime, Math.min(1.7, T + d)) : Math.min(LAST, T + d * 2.6)); act(); if (state.step === me && (T < LAST || her)) run = requestAnimationFrame(f);
+    if (state.step !== n) return; const gone = was ? (now - was) / 1000 : 0, d = Math.min(.1, gone), due = a + au.currentTime; was = now; if (au.currentTime !== mark) { mark = au.currentTime; idle = 0 } else idle += gone;
+    const her = !au.paused && loaded === n && idle < 4;   // a voice that does not get going within four seconds holds nothing up
+    T = her ? Math.abs(due - T) > .25 ? due : T + d + (due - T - d) * .12 : Math.min(z, T + d * 1.5); film.seek(Math.min(T, z)); if (T < z || her) run = requestAnimationFrame(f); else rest(n);
   };
   run = requestAnimationFrame(f);
 }
-new ResizeObserver(() => { const a = hs.parentNode, slim = matchMedia('(max-width:900px)').matches; a.style.setProperty('--k', Math.min(1.7, a.clientWidth * .98 / (slim ? 350 : 720), a.clientHeight / (slim ? 304 : 500)).toFixed(3)) }).observe(hs.parentNode);
+function rest(n) { if (!film.rests(n)) return; $('film').classList.remove('on'); setTimeout(() => { if (state.step !== n) return; film.rest(n); $('film').classList.add('on') }, 300) }
 // the two ready emails: a short one that opens in the mail app, and a full one to copy
 const SUB = { [PASS]: 'طلب كلمة المرور: قرار الهيئة رقم 36 لسنة 2026', [HOLD]: 'بيانات مجموعة: قرار الهيئة رقم 36 لسنة 2026' };
 const SHORT = { [PASS]: 'طلب كلمة المرور لتقديم النموذجين.\n\nاسم الشركة: \nإيميل الشركة: \nاسم مسؤول التواصل: \nالمسمى الوظيفي: \nإيميل مسؤول التواصل: \nرقم التواصل: ', [HOLD]: 'الشركة القابضة: \nإجمالي بصمتها الكربونية (طن): \n\nالشركات التابعة الخاضعة للقرار، وإجمالي بصمة كل شركة (طن):\n1. \n2. \n3. \n\nالمسؤول عن الملف: ' };
