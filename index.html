@@ -138,7 +138,7 @@ main{flex:0 1 auto;overflow:hidden auto;padding:2px 18px 9px}
 /* the first screen of a phone with room for it: the four numbers */
 .f0 .s[data-s="0"] .more{display:block}.f0:not(.open) .facts{gap:7px 16px;margin:8px 0 1px}.f0:not(.open) .facts div{border-top-width:2.5px;padding-top:4px}.f0:not(.open) .facts dt{font-size:18px}.f0:not(.open) .facts dd{font-size:13px;line-height:1.5}.f0:not(.open) .left{font-size:12.5px;padding:0 9px;margin-top:2px}.f0:not(.open) .src{display:none}
 
-@media (orientation:portrait) and (max-height:600px){.sending .send{max-height:calc(var(--h,100dvh) - 14px);padding-bottom:12px}.sending .mh{padding-block:8px 6px;margin-bottom:7px}.sp{font-size:15px;line-height:1.5;margin-bottom:8px}.sending .cp{gap:6px}.cp div{padding:5px 12px}.cp dd{font-size:14.5px;line-height:1.4}.stuck .via{margin-top:8px}.stuck .via a{padding:4px 12px}}
+@media (orientation:portrait) and (max-height:600px){.sending .send{max-height:calc(var(--h,100dvh) - 14px);padding-bottom:12px}.sending .mh{padding-block:8px 6px;margin-bottom:7px}.sp{font-size:15px;line-height:1.5;margin-bottom:8px}.sending .cp{gap:6px}.cp>div{padding:5px 12px}.cp dd{font-size:14.5px;line-height:1.4}.stuck .via{margin-top:8px}.stuck .via a{padding:4px 12px}}
 @media (max-width:374px){.top{padding-inline:12px}.top img{height:31px}.det{padding:0 11px;font-size:13px}.act .btn{font-size:15.5px}.help span{font-size:14px}.help a{padding:2px 12px;font-size:15px}.cue{font-size:14px;padding:4px 12px 4px 10px}}
 @media (max-width:335px){.go{gap:6px;padding-inline:10px}.go .btn{padding:7px;font-size:14.5px}.go .back{padding:7px 2px}.steps button{font-size:11.5px}}
 @media (min-width:600px){main{padding-inline:28px}.top,.dock,.go{padding-inline:28px}.s h1{font-size:33px}.sub{font-size:18px}.steps{--c:42px;margin-inline:20px}.steps button{font-size:15px}.cue{font-size:19px;padding:8px 22px 8px 18px;border-radius:30px;right:20px;bottom:12px}.act .btn{min-height:58px;font-size:19px}.help span{font-size:18px}.help a{min-height:50px;padding:2px 24px;font-size:18px}.help .num{display:inline}.go .btn{min-height:56px;font-size:18px}.open .s:not([hidden]) .more{padding-inline:32px}.f0:not(.open) .facts{grid-template-columns:repeat(4,1fr)}.f0:not(.open) .facts dt{font-size:21px}.one .dock:not(.solo) .num{display:none}.one .dock:not(.solo) .help a{width:88px;padding:5px 0 4px;font-size:15px}.one .act .btn{font-size:18px}}
@@ -150,12 +150,16 @@ main{flex:0 1 auto;overflow:hidden auto;padding:2px 18px 9px}
 .open.sending .s:not([hidden]) .more{display:none}.sending .send>*{flex:none}.sp{font-weight:500;font-size:16px;line-height:1.65;color:var(--soft);margin-bottom:12px}.sp b{color:var(--ink)}
 .via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.via a{display:grid;justify-items:center;align-content:center;gap:1px;padding:13px 6px 11px;border:2px solid #A9DCC6;border-radius:18px;background:#fff;color:var(--ink);text-align:center;text-decoration:none;transition:background .2s,border-color .2s,transform .15s}.via a:hover{background:var(--mint);border-color:var(--green)}.via a:active{transform:scale(.98)}
 .via i{display:block;width:38px;height:38px;margin-bottom:4px;border-radius:50%;font:700 20px/38px Poppins;color:#fff}.via .g{background:#C8372D}.via .o{background:#0F64B8}.via svg{width:38px;height:38px;margin-bottom:4px;color:var(--green)}.via b{font-weight:700;font-size:17px;line-height:1.45}.via small{font-size:14px;line-height:1.5;color:var(--soft)}
-.ph,.stuck .lp,.stuck #viaG,.stuck #viaO,.stuck .via small,.stuck .orr{display:none}.stuck .ph{display:inline}
+.ph,.stuck .lp,.stuck #viaG,.stuck #viaO,.stuck .via small{display:none}.stuck .ph{display:inline}.stuck .sp{display:block}
 .stuck .via{grid-template-columns:1fr;order:9;margin:12px 0 0}.stuck .via a{display:flex;justify-content:center;align-items:center;gap:10px;padding:7px 12px}.stuck .via svg{display:none}
-.orr{font-weight:600;font-size:16px;line-height:1.5;margin-bottom:8px}
-.sending .cp{display:flex;flex-direction:column;gap:8px;flex:0 1 auto;min-height:0}.cp div{flex:none}.cp div{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 14px;border-radius:14px;background:#F0F7FA}.cp dt{font-weight:600;font-size:14.5px;color:var(--soft)}.cp dd{font-weight:600;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.st{display:flex;align-items:center;gap:11px;margin-bottom:10px;font-weight:600;font-size:16.5px;line-height:1.5}.st i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ice);color:var(--blue);font:700 15.5px/32px Poppins;text-align:center;transition:.25s}.st span{flex:1}.st small{display:block;font-weight:500;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.key{flex:none;display:inline-flex;align-items:center;gap:5px;font:600 15px Poppins;color:var(--soft)}.key kbd{min-width:32px;padding:3px 9px 4px;border:1.5px solid #B9C9D2;border-bottom-width:3.5px;border-radius:8px;background:#fff;color:var(--ink);font:600 15px/1.4 Poppins;text-align:center}
+.two{padding:6px 10px;margin-inline:-10px;border-radius:14px;transition:background .3s}.went .two{background:var(--yellow)}.went .two i{background:#fff;color:var(--ink)}.went .two .key{color:var(--ink);animation:kk .9s ease-in-out 5}@keyframes kk{40%{transform:scale(1.13)}}
+.sending .cp{display:flex;flex-direction:column;gap:8px;flex:0 1 auto;min-height:0}.cp>div{flex:none;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 14px;border-radius:14px;background:#F0F7FA}.cp dt{font-weight:600;font-size:14.5px;color:var(--soft)}.cp dd{font-weight:600;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
 .cp button{min-height:40px;min-width:84px;padding:2px 14px;border:0;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 2px #8FCFB4;color:var(--green);font-weight:700;font-size:15px}.cp button.ok{background:var(--green);color:#fff;box-shadow:none}
-.cp .tx{flex:0 1 auto;min-height:112px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}.tx dd{grid-column:1/-1;min-height:0;max-height:min(40vh,320px);margin-top:4px;padding:8px 12px;overflow:hidden auto;border-radius:10px;background:#fff;white-space:pre-line;font-weight:500;font-size:14.5px;line-height:1.65;user-select:text;-webkit-user-select:text}
+.cp .tx{flex:0 1 auto;min-height:112px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}.tx dd{grid-column:1/-1;align-self:stretch;min-height:0;max-height:min(40vh,320px);margin-top:4px;padding:8px 12px;overflow:hidden auto;border-radius:10px;background:#fff;white-space:pre-line;font-weight:500;font-size:14.5px;line-height:1.65;user-select:text;-webkit-user-select:text}
+.send:not(.stuck) .cp{gap:0;border:1.5px solid #CFE0E7;border-radius:16px;overflow:hidden}.send:not(.stuck) .cp>div{padding:2px 14px;border-radius:0;border-bottom:1px solid #E1ECF1;background:#F7FBFC}.send:not(.stuck) .cp button{min-height:35px;min-width:0;padding:2px 13px;background:none;box-shadow:none;font-size:14.5px}.send:not(.stuck) .cp button:hover{background:#DDF2EA}.send:not(.stuck) .cp button.ok{background:var(--green)}.send:not(.stuck) .cp dd{font-size:15px}
+.send:not(.stuck) .cp .tx{position:relative;display:block;padding:0;border:0;background:#fff}.send:not(.stuck) .tx dt{display:none}.send:not(.stuck) .tx button{position:absolute;z-index:1;left:12px;top:7px;background:#E8F6F0}.send:not(.stuck) .tx dd{white-space:normal;margin:0;padding:10px 16px 6px;border-radius:0}.tx dd *{font-size:13px!important;line-height:1.5!important}.tx dd p{margin-bottom:7px!important}.tx dd table{width:100%!important;margin-bottom:8px!important}.tx dd td{width:auto!important;padding:3px 9px!important}.tx dd tr td:first-child{width:42%!important}.send[data-n="7"] .tx table:first-of-type td:first-child{width:26%!important}.send[data-n="7"] .tx table:first-of-type td:nth-child(2){width:42%!important}.send[data-n="7"] .tx table:last-of-type td:first-child{width:42%!important}.send[data-n="7"] .tx table:last-of-type td:nth-child(2){width:auto!important}
 
 /* ---------- the opening page: a letter, and one big button */
 .hi{position:absolute;inset:0;z-index:40;overflow:hidden;cursor:pointer;background:linear-gradient(#E3EEF7,#F9F6F0 34%,#FCE9CD 70%,#F6D9B2);transition:opacity .5s;--w:min(66vw,46vh,360px)}
@@ -201,7 +205,7 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
 [data-s="7"] h1,[data-s="8"] h1,[data-s="9"] h1{font-size:clamp(20px,2.45vw,36px)}}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:750px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:750px){.pane{padding-top:13px}.top{margin-bottom:7px}.top img{height:36px}.site{padding:4px 0}.steps{margin-bottom:9px;--c:38px}.steps i{margin-bottom:4px}.ov{font-size:14.5px;line-height:1.2}.s h1,[data-s="7"] h1,[data-s="8"] h1,[data-s="9"] h1{font-size:clamp(19px,2.1vw,28px);line-height:1.2}.sub{font-size:16px;line-height:1.6;margin-bottom:7px}.li{gap:5px}.li p{line-height:1.6}.li i{width:31px;height:31px;line-height:31px}.no,.we,.li+.no,.li+.we,.no+.we{margin-top:7px;padding:4px 14px;font-size:15.5px}.ck{gap:4px}.ck button{padding:3px 14px}.ck small{line-height:1.45}.facts{gap:10px 28px;margin:12px 0}.facts div{padding-top:8px}.fl input{height:44px}.wh{margin:-5px 0 4px}.go{padding:9px 0 10px}.go .btn{min-height:46px}.ply>span{width:46px;height:46px}.cue{bottom:12px}}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:560px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:560px){.pane{padding-top:9px}.top{margin-bottom:4px}.top img{height:30px}.det{min-height:32px}.steps{margin-bottom:5px;--c:31px}.steps button{font-size:13px;padding:0}.dock{margin-top:5px;padding:7px 9px;border-radius:19px}.act .btn,.one .act .btn{min-height:44px;font-size:15px}.one .dock:not(.solo) .help a{min-height:44px;padding:2px 0 1px}.go{padding:7px 0 8px}.go .btn{min-height:42px;font-size:16px}.ply>span{width:42px;height:42px}.mus{top:10px;left:10px;width:40px;height:40px}.wave{bottom:0;height:25px}.cue{right:12px;bottom:7px;font-size:15px;padding:4px 15px 4px 12px}}
-@media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:640px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:640px){.via i,.via svg{display:none}.via a{padding:8px 6px}.via{margin-bottom:10px}.sp{margin-bottom:9px;line-height:1.5}.sending .send{padding-bottom:12px}}
+@media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:640px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-height:640px){.via i,.via svg{display:none}.via a{padding:8px 6px}.via{margin-bottom:10px}.sp{margin-bottom:9px;line-height:1.5}.sending .send{padding-bottom:12px}.st{margin-bottom:7px;font-size:15.5px}.st small{display:none}.st i{width:28px;height:28px;line-height:28px}.two{padding-block:3px}.send:not(.stuck) .cp button{min-height:31px}}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-width:900px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-width:900px){.steps{margin-inline:-4px}.steps button{font-size:12px}.go{gap:7px}.go .btn{flex:1;padding:4px 8px;font-size:15px;white-space:nowrap}.go .back{flex:none;padding:4px 3px}.one .act .copy{display:none}.one .act .btn{padding:3px 8px;font-size:14.5px}.one .act .btn>svg{display:none}.one .dock:not(.solo) .help a{width:54px;font-size:11.5px}.help a,.one .dock[data-n="1"] .help a{padding:2px 12px;font-size:14.5px}.help span{font-size:14px}.help .num{display:none}.det{font-size:13px}.ov{font-size:13.5px}}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-width:1100px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-width:1100px){.one .act .copy{display:none}}
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-width:600px),(min-width:520px) and (min-aspect-ratio:6/5) and (max-width:600px){.solo .help span{display:none}.help a{flex:1}.s h1,[data-s="7"] h1,[data-s="8"] h1,[data-s="9"] h1{font-size:17px}}
@@ -405,13 +409,15 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
 <div class="go" id="go"><button type="button" class="btn back" id="back">السابق</button><button type="button" class="btn" id="next"></button>
   <button type="button" class="ply" id="play"><span><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23.5"/><circle cx="26" cy="26" r="23.5" pathLength="100" id="ring"/></svg><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="i-say" d="M8 19H15L25 10V38L15 29H8ZM32 18a8 8 0 0 1 0 12M37 12a16 16 0 0 1 0 24"/><path class="i-stop" d="M17 12V36M31 12V36"/><path class="i-more" d="M12 14V23H21M12.6 22.4A14 14 0 1 1 11 29"/></svg></span><b id="playT"></b></button></div>
 <div class="send" id="send" role="dialog" aria-modal="true" aria-labelledby="sendT" tabindex="-1">
-  <div class="mh"><b id="sendT"></b><button type="button" data-shut aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 11L37 37M37 11L11 37"/></svg></button></div><p class="sp" id="sendP"></p>
+  <div class="mh"><b id="sendT"></b><button type="button" data-shut aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 11L37 37M37 11L11 37"/></svg></button></div><p class="sp ph">انسخوا من هنا، والصقوا في إيميل جديد من <b>الإيميل الرسمي للشركة</b>.</p>
+  <p class="st lp"><i>1</i><span>اختاروا الإيميل بتاعكم<small>العنوان والموضوع بيتكتبوا لوحدهم، والنص بيتنسخ</small></span></p>
   <div class="via">
     <a id="viaG" target="_blank" rel="noopener" href="https://mail.google.com/"><i class="g">G</i><b>Gmail</b><small>على المتصفح</small></a>
     <a id="viaO" target="_blank" rel="noopener" href="https://outlook.office.com/mail/"><i class="o">O</i><b>Outlook</b><small>على المتصفح</small></a>
     <a id="viaM" href="mailto:RCSF@fra.gov.eg"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9H39V32H9ZM4 39H44M16 16H32V26H16ZM16 17L24 22.500L32 17"/></svg><b><span class="lp">برنامج على الجهاز</span><span class="ph">جرّبوا تاني</span></b><small>Outlook أو Mail</small></a>
   </div>
-  <p class="orr">أو انسخوا كل جزء، والصقوه في إيميل جديد:</p>
+  <p class="st lp two"><i>2</i><span id="sendV"></span><bdi class="key" dir="ltr"><kbd class="c">Ctrl</kbd>+<kbd>V</kbd></bdi></p>
+  <p class="st lp"><i>3</i><span>كمِّلوا الجدول، وابعتوا من <b>الإيميل الرسمي للشركة</b></span></p>
   <dl class="cp">
     <div><dt>إلى</dt><dd><bdi dir="ltr">RCSF@fra.gov.eg</bdi></dd><button type="button" data-cp="to">انسخوا</button></div>
     <div><dt>الموضوع</dt><dd id="cpS"></dd><button type="button" data-cp="su">انسخوا</button></div>
@@ -663,36 +669,65 @@ function spin() {
   run = requestAnimationFrame(f);
 }
 function rest(n) { if (!film.rests(n)) return; $('film').classList.remove('on'); setTimeout(() => { if (state.step !== n) return; film.rest(n); $('film').classList.add('on') }, 300) }
-// ---- the two ready emails. A mail link does nothing on a laptop that has no mail program, so a laptop is asked where to write it: Gmail, Outlook in the browser, or the program on the computer.
-// A phone opens its own mail app, and is asked only when nothing opened. In both, every part can be copied.
-// A mark after the last sign of a line keeps it on the left of the Arabic, also where the mail program writes from left to right.
-// The link for a mail program stays under 2,048 characters, so it takes the centre's shorter name: Chrome and Edge on Windows drop longer mail links without a word
+// ---- the two ready emails.
+// A phone opens its own mail app with the text in it: phones put Arabic on the right by themselves. If nothing opens, the parts are there to copy.
+// A laptop is asked where to write it: Gmail, Outlook in the browser, or a program. A mail link does nothing on a laptop without a mail program. And a link carries only plain text,
+// which Gmail and Outlook start from the left. So there the link brings the address and the subject, and the text is copied, set from the right with a table to fill in, ready to paste
 const SUB = { [PASS]: 'طلب كلمة المرور: قرار الهيئة رقم 36 لسنة 2026', [HOLD]: 'بيانات مجموعة: قرار الهيئة رقم 36 لسنة 2026' };
 const DEAR = 'السادة المركز الإقليمي للتمويل المستدام وأسواق الكربون،\nتحية طيبة وبعد،\n\n', BYE = '\n\nوتفضلوا بقبول فائق الاحترام';
 const TEXT = { [PASS]: 'برجاء موافاتنا بكلمة المرور لتقديم نموذجي القرار رقم 36 لسنة 2026: التقرير السنوي، وإخطار إعدام الشهادات.\n\nاسم الشركة: \nالبريد الإلكتروني للشركة: \nاسم مسؤول التواصل: \nالمسمى الوظيفي: \nالبريد الإلكتروني لمسؤول التواصل: \nرقم التواصل: ',
   [HOLD]: 'نرسل لكم بيانات مجموعتنا وفقًا لتعميم الهيئة:\n\nالشركة القابضة: \nإجمالي بصمتها الكربونية (طن): \n\nالشركات التابعة الخاضعة للقرار، وإجمالي بصمة كل شركة (طن):\n1. \n2. \n3. \n\nبرجاء إفادتنا بطريقة شراء الشهادات.\n\nمسؤول التواصل ورقمه: ' };
-const enc = encodeURIComponent, body = n => (DEAR + TEXT[n] + BYE).replace(/(\D[:،.])( ?)(?=\n|$)/g, '$1\u200f$2'), link = (n, short) => 'mailto:' + BOX + '?subject=' + enc(SUB[n]) + '&body=' + enc((short ? body(n).replace(' وأسواق الكربون', '').replace('نموذجي القرار رقم 36 لسنة 2026:', 'النموذجين:') : body(n)).replace(/\n/g, '\r\n'));
+// Plain. A mark after the last sign of a line keeps it on the left of the Arabic, also where a program writes from left to right.
+// The link stays under 2,048 characters, so it takes the centre's shorter name: Chrome and Edge on Windows drop longer mail links without a word
+const enc = encodeURIComponent, body = n => (DEAR + TEXT[n] + BYE).replace(/(\D[:،.])( ?)(?=\n|$)/g, '$1\u200f$2'), to = n => 'mailto:' + BOX + '?subject=' + enc(SUB[n]);
+const link = n => to(n) + '&body=' + enc(body(n).replace(' وأسواق الكربون', '').replace('نموذجي القرار رقم 36 لسنة 2026:', 'النموذجين:').replace(/\n/g, '\r\n'));
+// Designed: every piece carries its own direction and style, because mail programs keep nothing else
+const FONT = "font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;color:#1B2733;", R = 'direction:rtl;text-align:right;' + FONT, LINE = 'border:1px solid #C3CFD6;padding:6px 12px;vertical-align:middle;';
+const par = (t, gap = 14) => `<p dir="rtl" align="right" style="margin:0 0 ${gap}px;${R}">${t}</p>`;
+const th = (t, w) => `<td dir="rtl" align="right"${w ? ` width="${w}"` : ''} style="${LINE}${R}${w ? 'width:' + w + 'px;' : ''}background:#EEF4F6;font-weight:bold">${t}</td>`;
+const td = (w, latin) => `<td dir="${latin ? 'ltr' : 'rtl'}" align="right" width="${w}" style="${LINE}direction:${latin ? 'ltr' : 'rtl'};text-align:right;${FONT}width:${w}px"><br></td>`;
+const table = rows => `<table dir="rtl" border="0" cellspacing="0" cellpadding="0" width="600" style="border-collapse:collapse;direction:rtl;width:600px;margin:0 0 16px auto">${rows.map(r => '<tr>' + r.join('') + '</tr>').join('')}</table>`;
+const form = rows => table(rows.map(([t, latin]) => [th(t, 240), td(360, latin)]));
+const MAIN = { [PASS]: () => par('برجاء موافاتنا بكلمة المرور الخاصة بشركتنا، لتقديم نموذجي قرار مجلس إدارة الهيئة رقم 36 لسنة 2026: التقرير السنوي للإفصاح عن البصمة الكربونية، وإخطار إعدام شهادات خفض الانبعاثات الكربونية.') + form([['اسم الشركة'], ['البريد الإلكتروني للشركة', 1], ['اسم مسؤول التواصل'], ['المسمى الوظيفي'], ['البريد الإلكتروني لمسؤول التواصل', 1], ['رقم التواصل', 1]]),
+  [HOLD]: () => par('وفقًا لتعميم الهيئة بشأن قرار مجلس الإدارة رقم 36 لسنة 2026، نرسل لكم بيانات مجموعتنا:') + table([[th('الصفة', 130), th('اسم الشركة', 250), th('إجمالي البصمة الكربونية لعام 2025 (طن)', 220)], ...['الشركة القابضة', 'شركة تابعة 1', 'شركة تابعة 2', 'شركة تابعة 3'].map(t => [th(t, 130), td(250), td(220, 1)])]) + par('برجاء مراجعة البيانات، وإفادتنا بطريقة شراء الشهادات: على مستوى المجموعة، أو لكل شركة على حدة.') + form([['اسم مسؤول التواصل'], ['رقم التواصل', 1]]) };
+const page = n => `<div dir="rtl" align="right" style="${R}">${par('<b>السادة المركز الإقليمي للتمويل المستدام وأسواق الكربون،</b>', 2)}${par('تحية طيبة وبعد،')}${MAIN[n]()}${par('وتفضلوا بقبول فائق الاحترام،', 0)}</div>`;
 const LAPTOP = matchMedia('(hover:hover) and (pointer:fine)'), hush = () => { if (!au.paused) { au.pause(); voice('say') } };
-async function copy(b, text, long) {
-  let ok = true; try { await navigator.clipboard.writeText(text) } catch (e) { const t = el('textarea', text); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove() }
+// both forms go on the clipboard at once, inside the press itself: a mail program takes the designed one, a plain box takes the plain one
+function both(html, text) {
+  const d = el('div'); d.innerHTML = html; d.style.cssText = 'position:fixed;top:0;left:0;width:9px;height:9px;overflow:hidden;opacity:0;-webkit-user-select:text;user-select:text'; document.body.append(d);
+  const put = e => { e.preventDefault(); e.stopImmediatePropagation(); e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', text) }, sel = getSelection(); let ok = false;
+  sel.selectAllChildren(d); document.addEventListener('copy', put, true); try { ok = document.execCommand('copy') } catch (e) {} document.removeEventListener('copy', put, true); sel.removeAllRanges(); d.remove(); return ok;
+}
+async function copy(b, text, html, long) {
+  let ok = html && LAPTOP.matches ? both(html, text) : false;
+  if (!ok) { ok = true; try { await navigator.clipboard.writeText(text) } catch (e) { const t = el('textarea', text); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove() } }
   const was = b.dataset.was ||= b.textContent; b.textContent = ok ? long || 'اتنسخ' : 'النسخ مش متاح'; b.classList.toggle('ok', ok); clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = was; b.classList.remove('ok') }, 3500);
 }
 function send(n, stuck) {   // stuck: a phone where no mail app opened
-  const s = $('send'), m = link(n); shut(); s.classList.toggle('stuck', !!stuck); s.dataset.n = n;
-  $('sendT').textContent = stuck ? 'الإيميل مفتحش؟' : 'هتبعتوا الإيميل منين؟'; $('sendP').textContent = stuck ? 'انسخوا من هنا، والصقوا في إيميل جديد من ' : 'اختاروا، وهيفتح لكم مكتوب. كمِّلوا بياناتكم، وابعتوه من '; $('sendP').append(el('b', 'الإيميل الرسمي للشركة'), '.');
-  $('viaG').href = 'https://mail.google.com/mail/?extsrc=mailto&url=' + enc(m); $('viaO').href = 'https://outlook.office.com/mail/deeplink/compose?mailtouri=' + enc(m); $('viaM').href = link(n, true);
-  $('cpS').textContent = SUB[n]; $('cpB').textContent = body(n); $('cpB').scrollTop = 0;
+  const s = $('send'), m = enc(to(n)); shut(); s.classList.remove('went'); s.classList.toggle('stuck', !!stuck); s.dataset.n = n;
+  $('sendT').textContent = stuck ? 'الإيميل مفتحش؟' : 'هتبعتوا الإيميل منين؟'; $('sendV').textContent = 'اضغطوا جوه الإيميل، والصقوا النص';
+  $('viaG').href = 'https://mail.google.com/mail/?extsrc=mailto&url=' + m; $('viaO').href = 'https://outlook.office.com/mail/deeplink/compose?mailtouri=' + m; $('viaM').href = stuck ? link(n) : to(n);
+  $('cpS').textContent = SUB[n]; if (stuck) $('cpB').textContent = body(n); else $('cpB').innerHTML = page(n); $('cpB').scrollTop = 0;
   app.classList.add('open', 'sending'); $('veil').hidden = false; s.scrollTop = 0; s.focus({ preventScroll: true });
 }
-$('send').addEventListener('click', e => { const n = +$('send').dataset.n, c = e.target.closest('[data-cp]'); if (c) copy(c, { to: BOX, su: SUB[n], bo: body(n) }[c.dataset.cp]); else if (e.target.closest('.via a')) hush() });
+// the mail page opens on the left, over the picture, so the steps stay in sight on the right
+const beside = u => { const h = Math.max(520, outerHeight - 70); return open(u, 'iesgmail', `popup=yes,width=${Math.max(640, Math.round(outerWidth * .52))},height=${h},left=${Math.round(screenX)},top=${Math.round(screenY) + 70}`) || open(u, '_blank') };
+if (/Mac/.test(navigator.platform)) all('.key .c').forEach(e => { e.textContent = '⌘' });
+$('send').addEventListener('click', e => {
+  const s = $('send'), n = +s.dataset.n, c = e.target.closest('[data-cp]'), a = e.target.closest('.via a');
+  if (c) return copy(c, { to: BOX, su: SUB[n], bo: body(n) }[c.dataset.cp], c.dataset.cp === 'bo' && page(n));
+  if (!a) return; hush(); if (s.classList.contains('stuck')) return;
+  const ok = both(page(n), body(n)); $('sendV').textContent = ok ? 'النص اتنسخ. اضغطوا جوه الإيميل، والصقوه' : 'انسخوا النص من تحت، والصقوه في الإيميل'; s.classList.add('went');
+  if (a.id !== 'viaM') { e.preventDefault(); beside(a.href) }
+});
 for (const [n, m] of [[HOLD, 'mail'], [PASS, 'mail8']]) {
-  $(m).href = link(n, true);
+  $(m).href = link(n);
   $(m).addEventListener('click', e => {
     if (LAPTOP.matches) { e.preventDefault(); send(n); return }
     hush(); let left = false; const gone = () => { left = true }, on = [[document, 'visibilitychange'], [self, 'pagehide'], [self, 'blur']]; on.forEach(([t, k]) => t.addEventListener(k, gone, { once: true }));
     setTimeout(() => { on.forEach(([t, k]) => t.removeEventListener(k, gone)); if (!left && !document.hidden && state.step === n) send(n, true) }, 1800);
   });
-  for (const c of all('[data-copy="' + n + '"]')) c.addEventListener('click', () => copy(c, 'إلى: ' + BOX + '\nالموضوع: ' + SUB[n] + '\n\n' + body(n), c.matches('.incopy') && 'اتنسخ. الصقوه في إيميل جديد'));
+  for (const c of all('[data-copy="' + n + '"]')) c.addEventListener('click', () => copy(c, 'إلى: ' + BOX + '\nالموضوع: ' + SUB[n] + '\n\n' + body(n), page(n), c.matches('.incopy') && 'اتنسخ. الصقوه في إيميل جديد'));
 }
 // the yellow note on the picture says "press here", so it does what the button beside it does
 $('cue').addEventListener('click', () => { const b = actOf(state.step)?.querySelector('.btn.form'); if (b && b.offsetWidth) b.click(); else (state.step === 3 ? $('s1') : $('ck').querySelector('button')).focus() });
