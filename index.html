@@ -53,11 +53,11 @@ main{flex:0 1 auto;overflow:hidden auto;padding:2px 18px 9px}
 .det{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:0;border-radius:19px;background:var(--ice);color:var(--blue);font-weight:600;font-size:14px;line-height:1.3;white-space:nowrap}.det svg{width:17px;height:17px;flex:none}
 .mus{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--mint);color:var(--green);transition:background .3s,color .3s}.mus svg{display:block;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.mus .off{display:none;stroke-width:4.6}.mus[aria-pressed=false]{color:#66768A;background:#EDF1F4}.mus[aria-pressed=false] .off{display:block}
 
-/* the way: password, holding, five steps */
-.steps{display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin:4px 8px 1px;--c:34px}
-.steps::before,.steps::after{content:"";position:absolute;top:calc(var(--c)/2 - 2.5px);height:5px;border-radius:3px;right:35.714%;left:7.143%;background:#DDE9EE}
-.steps [data-go="7"]::before,.steps [data-go="8"]::before{content:"";position:absolute;z-index:-1;top:calc(var(--c)/2 - 2.5px);left:-50%;width:100%;border-top:5px dotted #CFE0E7}.steps svg{display:block;width:57%;height:57%}
-.steps::after{left:auto;width:calc(57.143%*var(--p,0));background:linear-gradient(270deg,var(--leaf),#0F9B93 55%,var(--sky));transition:width .7s cubic-bezier(.3,.8,.3,1)}
+/* the way: password, holding, five steps, and the offer as the sixth */
+.steps{display:grid;grid-template-columns:repeat(8,1fr);position:relative;margin:4px 8px 1px;--c:34px}
+.steps::before,.steps::after{content:"";position:absolute;top:calc(var(--c)/2 - 2.5px);height:5px;border-radius:3px;right:31.25%;left:18.75%;background:#DDE9EE}
+.steps [data-go="7"]::before,.steps [data-go="8"]::before,.steps [data-go="5"]::before{content:"";position:absolute;z-index:-1;top:calc(var(--c)/2 - 2.5px);left:-50%;width:100%;border-top:5px dotted #CFE0E7}.steps svg{display:block;width:57%;height:57%}
+.steps::after{left:auto;width:calc(50%*var(--p,0));background:linear-gradient(270deg,var(--leaf),#0F9B93 55%,var(--sky));transition:width .7s cubic-bezier(.3,.8,.3,1)}
 .steps button{position:relative;z-index:1;border:0;background:none;padding:0 0 3px;font-weight:500;font-size:12.5px;line-height:1.5;color:var(--soft)}
 .steps i{display:grid;place-items:center;width:var(--c);height:var(--c);margin:0 auto 3px;border-radius:50%;background:#fff;border:3px solid #CFE0E7;font:600 calc(var(--c)*.42)/1 Poppins;color:var(--soft);transition:.3s}
 .steps .done i{background:var(--green);border-color:var(--green);color:#fff}
@@ -233,15 +233,15 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
 
 <div class="pane">
 <div class="top"><img id="logo" src="logo_light.webp" alt="iESG" width="147" height="46"><button type="button" class="det" id="det" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12H41M17 24H41M17 36H41M7 12h.2M7 24h.2M7 36h.2"/></svg>اقروا التفاصيل</button><a class="site" href="https://iesgadvisory.com">iesgadvisory.com</a><button type="button" class="mus" id="mus" aria-pressed="true" aria-label="الموسيقى"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 35V12L37 8V31"/><circle cx="12.5" cy="35" r="4.8"/><circle cx="32.5" cy="31" r="4.8"/><path class="off" d="M7 8L41 42"/></svg></button></div>
-<nav class="steps" id="steps" aria-label="الخطوات الخمس">
-  <button type="button" data-go="8"><i><svg width="25" height="25" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="32" r="9"/><path d="M22.5 25.5L41 7M34 14L40 20M28 20L33 25"/></svg></i>المرور</button><button type="button" data-go="7"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>قابضة؟</button><button type="button" data-go="1"><i>1</i>جهِّزوا</button><button type="button" data-go="2"><i>2</i>قدِّموا</button><button type="button" data-go="3"><i>3</i>احفظوا</button><button type="button" data-go="4"><i>4</i>اشتروا</button><button type="button" data-go="5"><i>5</i>أعدِموا</button>
+<nav class="steps" id="steps" aria-label="الخطوات">
+  <button type="button" data-go="8"><i><svg width="25" height="25" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="32" r="9"/><path d="M22.5 25.5L41 7M34 14L40 20M28 20L33 25"/></svg></i>المرور</button><button type="button" data-go="7"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43V9L27 4V43M27 16H39V43M5 43H43M16 15h4M16 22h4M16 29h4M16 36h4M32 23h2.5M32 30h2.5M32 37h2.5" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>قابضة؟</button><button type="button" data-go="1"><i>1</i>جهِّزوا</button><button type="button" data-go="2"><i>2</i>قدِّموا</button><button type="button" data-go="3"><i>3</i>احفظوا</button><button type="button" data-go="4"><i>4</i>اشتروا</button><button type="button" data-go="5"><i>5</i>أعدِموا</button><button type="button" data-go="9"><i>6</i>العرض</button>
 </nav>
 
 <main id="main">
 <section class="s" data-s="0">
   <p class="ov">مبروك!</p>
   <h1 tabindex="-1">تقرير البصمة الكربونية اتحقق منه… <span>الرحلة لسه ما خلصتش</span></h1>
-  <p class="sub">الأول <b>كلمة المرور</b>، وبعدها خمس خطوات: من تقديم التقرير للهيئة لحد إعدام شهادات الكربون.</p>
+  <p class="sub">الأول <b>كلمة المرور</b>، وبعدها خمس خطوات: من تقديم التقرير للهيئة لحد إعدام شهادات الكربون. والسادسة: <b>عرض تقرير 2026</b>.</p>
   <div class="more" id="more0"><div class="mh"><b></b><button type="button" data-shut aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 11L37 37M37 11L11 37"/></svg></button></div><p class="ms"></p>
   <dl class="facts">
     <div><dt>31 ديسمبر 2026</dt><dd>آخر يوم لتقديم تقرير 2025<br><span class="left" id="left" hidden></span></dd></div>
@@ -316,7 +316,7 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
   <p class="sub"><span class="c4">من <b>البورصة المصرية</b>.</span> <span class="c5">المطلوب يغطي <b><bdi>20%</bdi></b> من انبعاثاتكم.</span><span id="need4"></span></p>
   <div class="more" id="more4"><div class="mh"><b></b><button type="button" data-shut aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 11L37 37M37 11L11 37"/></svg></button></div><p class="ms"></p>
   <ol class="li">
-    <li><i>1</i><p>اتعاقدوا مع إحدى <b>شركات السمسرة المصرح لها بالتعامل على الشهادات الكربونية فقط</b></p></li>
+    <li><i>1</i><p>اتعاقدوا مع إحدى <b>شركات السمسرة المصرح لها بالتعامل على شهادات خفض الانبعاثات الكربونية</b></p></li>
     <li><i>2</i><p>طلّعوا <b>كود موحد</b> باسم الشركة، أو استخدموا كودكم الحالي بالبورصة</p></li>
     <li><i>3</i><p>اختاروا المشروع والسعر، وادّوا <b>أمر الشراء</b></p></li>
     <li><i>4</i><p>سجّلوها محاسبيًا: <b>أصل غير ملموس</b></p></li>
@@ -378,16 +378,16 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
   </div>
 </section>
 <section class="s" data-s="9" hidden>
-  <p class="ov">الرحلة الجاية</p>
+  <p class="ov">الخطوة السادسة: الرحلة الجاية</p>
   <h1 tabindex="-1">للعملاء الجدد والحاليين: <span>نساعدكم في تقرير 2026</span></h1>
-  <p class="sub">التقرير مطلوب <b>كل سنة</b>، مع نهاية السنة المالية للشركة.</p>
+  <p class="sub">التقرير مطلوب كل سنة، مع نهاية السنة المالية للشركة.</p>
   <div class="more" id="more9"><div class="mh"><b></b><button type="button" data-shut aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 11L37 37M37 11L11 37"/></svg></button></div><p class="ms"></p>
   <ol class="li">
-    <li><i>1</i><p><b>عرض سعر</b> لتقرير سنة 2026</p></li>
-    <li><i>2</i><p><b>تجهيز التقرير:</b> نجمع الفواتير والمستندات، ونحسب الانبعاثات، ونكتب التقرير</p></li>
-    <li><i>3</i><p><b>اختيار جهة التحقق</b> من الجهات المقيدة في سجل الهيئة، والاختيار ليكم</p></li>
+    <li><i>1</i><p>اضغطوا على <b>اطلبوا عرض فني ومالي</b></p></li>
+    <li><i>2</i><p>اكتبوا <b>اسم الشركة وعدد الفروع والإيميل</b></p></li>
+    <li><i>3</i><p>هنساعدكم <b>تجهّزوا التقرير، وتختاروا جهات التحقق</b></p></li>
   </ol>
-  <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>كلمونا دلوقتي، ونبدأ معاكم من أول خطوة</span></p>
+  <p class="we"><img src="icon.webp" alt="iESG" loading="lazy"><span>جهات التحقق من سجل الهيئة، والاختيار ليكم</span></p>
   <p class="src">المصدر: المادة الأولى من قرار الهيئة العامة للرقابة المالية رقم 36 لسنة 2026.</p>
   </div>
 </section>
@@ -399,11 +399,11 @@ main{flex:1 1 0;min-height:0;margin:0 -9px;padding:0 9px;overflow:hidden}
   <div class="act" data-s="1" hidden></div>
   <div class="act" data-s="2" hidden><a class="btn form" target="_blank" rel="noopener" href="https://fra.gov.eg/%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%b3%d9%86%d9%88%d9%8a-%d9%84%d8%a5%d9%81%d8%b5%d8%a7%d8%ad-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7-2/">افتحوا النموذج 1 على موقع الهيئة<svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14L12 36M14 12H36V34"/></svg></a></div>
   <div class="act" data-s="3" hidden><button type="button" class="btn form" id="calc"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5H37V43H11ZM18 13H30M18 23h.2M24 23h.2M30 23h.2M18 30h.2M24 30h.2M30 30h.2M18 37h.2M24 37h6"/></svg><span>احسبوا عدد شهاداتكم وآخر موعد</span></button></div>
-  <div class="act" data-s="4" hidden><a class="btn form" href="tel:+201009243209"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg><span>محتاجين مساعدة؟ كلمونا دلوقتي <bdi class="num lap" dir="ltr">0100 924 3209</bdi></span></a></div>
+  <div class="act" data-s="4" hidden><a class="btn form" href="tel:+201288880978"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg><span>محتاجين مساعدة؟ كلمونا دلوقتي <bdi class="num lap" dir="ltr">0128 888 0978</bdi></span></a></div>
   <div class="act" data-s="5" hidden><a class="btn form" target="_blank" rel="noopener" href="https://fra.gov.eg/%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a5%d8%ae%d8%b7%d8%a7%d8%b1-%d8%a5%d8%b9%d8%af%d8%a7%d9%85-%d8%b4%d9%87%d8%a7%d8%af%d8%a7%d8%aa-%d8%ae%d9%81%d8%b6-%d8%a7%d9%84%d8%a7%d9%86%d8%a8%d8%b9%d8%a7%d8%ab-2/">افتحوا النموذج 2 على موقع الهيئة<svg width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14L12 36M14 12H36V34"/></svg></a></div>
-  <div class="act" data-s="6" hidden><a class="btn form" id="send6" target="_blank" rel="noopener" href="https://wa.me/201127609222"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5H41V34H23L13 42V34H7ZM16 17.5H32M16 25H26"/></svg><span>ابعتوا لنا الإيصال على واتساب</span></a></div>
-  <div class="act" data-s="9" hidden><a class="btn form" href="tel:+201009243209"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg><span>كلمونا واطلبوا عرض سعر <bdi class="num lap" dir="ltr">0100 924 3209</bdi></span></a></div>
-  <div class="help"><span id="helpT">محتاجين مساعدة؟</span><a id="wa" target="_blank" rel="noopener" href="https://wa.me/201127609222"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5H41V34H23L13 42V34H7ZM16 17.5H32M16 25H26"/></svg>واتساب</a><a id="call" href="tel:+201009243209"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg>كلمونا<bdi class="num" dir="ltr">0100 924 3209</bdi></a></div>
+  <div class="act" data-s="6" hidden><a class="btn form" id="send6" target="_blank" rel="noopener" href="https://wa.me/201288880978"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5H41V34H23L13 42V34H7ZM16 17.5H32M16 25H26"/></svg><span>ابعتوا لنا الإيصال على واتساب</span></a></div>
+  <div class="act" data-s="9" hidden><a class="btn form" id="offer" target="_blank" rel="noopener" href="https://iesgadvisory.com/guide/offer"><span>اطلبوا عرض فني ومالي</span></a></div>
+  <div class="help"><span id="helpT">محتاجين مساعدة؟</span><a id="wa" target="_blank" rel="noopener" href="https://wa.me/201288880978"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5H41V34H23L13 42V34H7ZM16 17.5H32M16 25H26"/></svg>واتساب</a><a id="call" href="tel:+201288880978"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5H17L21 16.5L15.5 20.5C18 26 22 30 27.5 32.5L31.5 27L42.5 31V38C42.5 41 40.5 42.7 37.5 42.5C20.5 41 7 27.5 5.5 10.5C5.3 7.5 7 5.5 10 5.5Z"/></svg>كلمونا<bdi class="num" dir="ltr">0128 888 0978</bdi></a></div>
 </div>
 
 <div class="go" id="go"><button type="button" class="btn back" id="back">السابق</button><button type="button" class="btn" id="next"></button>
@@ -489,8 +489,8 @@ function go(n, user, back) {
   all('.art').forEach(a => a.classList.toggle('on', a.dataset.a.split(' ').includes(String(n))));
   all('#steps button').forEach(b => { const i = +b.dataset.go; b.classList.toggle('done', i === PASS ? k > 0 || n === HOLD : i !== HOLD && i < k); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current') });
   $('steps').style.setProperty('--p', Math.max(0, Math.min(1, (k - 1) / 4)));
-  $('go').classList.toggle('zero', n === 0); $('next').textContent = n === 0 ? 'يلا نبدأ' : n === NEW ? 'ارجعوا للبداية' : n === 6 ? 'التالي: تقرير 2026' : n === 5 ? 'كده خلصنا' : n === PASS ? 'التالي: شركة قابضة؟' : 'التالي: ' + NAME[k + 1];
-  $('helpT').textContent = HELP[n] || 'محتاجين مساعدة؟'; $('wa').hidden = n === 6; $('wa').href = WA(n === NEW ? OFFER : ASK(n)); $('call').hidden = n === 4 || n === NEW;
+  $('go').classList.toggle('zero', n === 0); $('next').textContent = n === 0 ? 'يلا نبدأ' : n === NEW ? 'ارجعوا للبداية' : n === 6 ? 'التالي: اطلبوا عرض' : n === 5 ? 'كده خلصنا' : n === PASS ? 'التالي: شركة قابضة؟' : 'التالي: ' + NAME[k + 1];
+  $('helpT').textContent = HELP[n] || 'محتاجين مساعدة؟'; $('wa').hidden = n === 6; $('wa').href = WA(n === NEW ? OFFER : ASK(n)); $('call').hidden = n === 4;
   fit(); point(-1);
   if (user || au.paused || !film) roll();
   if (user) { au.pause(); if (state.sound) speak(true); else voice('say'); save(); if (!back) keep(1); cur().querySelector('h1').focus({ preventScroll: true }) }
@@ -540,11 +540,11 @@ document.addEventListener('click', e => { if (e.target.closest('[data-shut]')) s
 
 // ---- WhatsApp opens with a message that already names the step
 const ABOUT = ['تقديم تقرير البصمة الكربونية', 'تجهيز ملفات التقديم', 'النموذج 1: التقرير السنوي للإفصاح عن البصمة الكربونية', 'إيصال التقديم والكود التسجيلي', 'شراء شهادات خفض الانبعاثات الكربونية', 'النموذج 2: إخطار إعدام شهادات خفض الانبعاثات الكربونية', 'تقديم تقرير البصمة الكربونية', 'بيانات الشركة القابضة والشركات التابعة', 'طلب كلمة المرور لتقديم النموذجين'];
-const RULE = '، وفقًا لقرار الهيئة رقم 36 لسنة 2026.\n\nاسم الشركة: ', ASK = n => 'تحية طيبة،\nلدينا استفسار بخصوص ' + ABOUT[n] + RULE + '\nالاستفسار: ', WA = x => 'https://wa.me/201127609222?text=' + encodeURIComponent(x);
-const HELP = { 2: 'سؤال عن النموذج؟', 4: 'أو ابعتوا لنا', 5: 'سؤال عن النموذج؟', 9: 'أو ابعتوا لنا' }, OFFER = 'تحية طيبة،\nنرغب في الحصول على عرض سعر لإعداد تقرير البصمة الكربونية لسنة 2026، والمساعدة في اختيار جهة التحقق.\n\nاسم الشركة: \nاسم مسؤول التواصل: \nرقم التواصل: '; $('send6').href = WA('تحية طيبة،\nمرفق إيصال تقديم التقرير السنوي للإفصاح عن البصمة الكربونية' + RULE);
+const RULE = '، وفقًا لقرار الهيئة رقم 36 لسنة 2026.\n\nاسم الشركة: ', ASK = n => 'تحية طيبة،\nلدينا استفسار بخصوص ' + ABOUT[n] + RULE + '\nالاستفسار: ', WA = x => 'https://wa.me/201288880978?text=' + encodeURIComponent(x);
+const HELP = { 2: 'سؤال عن النموذج؟', 4: 'أو ابعتوا لنا', 5: 'سؤال عن النموذج؟', 9: 'أو ابعتوا لنا' }, OFFER = 'تحية طيبة،\nنرغب في الحصول على عرض فني ومالي لإعداد تقرير البصمة الكربونية لسنة 2026، والمساعدة في اختيار جهة التحقق.\n\nاسم الشركة: \nعدد الفروع: \nالإيميل: '; $('send6').href = WA('تحية طيبة،\nمرفق إيصال تقديم التقرير السنوي للإفصاح عن البصمة الكربونية' + RULE);
 
 // ---- the note on the picture that points at the button: [the second of the film, the words]
-const POINT = { 8: [14.6, 'الإيميل مكتوب وجاهز: اضغطوا هنا'], 7: [33.5, 'الإيميل مكتوب وجاهز: اضغطوا هنا'], 1: [52.9, 'علّموا على اللي جاهز عندكم'], 2: [60.2, 'اللينك جاهز: اضغطوا وقدِّموا'], 3: [79.9, 'جرّبوا على أرقامكم من هنا'], 4: [87.7, 'نساعدكم في الشراء: كلمونا من هنا'], 5: [100.6, 'اللينك جاهز: اضغطوا وقدِّموا'], 6: [105.9, 'ابعتوه من هنا على واتساب'], 9: [117.27, 'اطلبوا عرض السعر من هنا'] };
+const POINT = { 8: [14.6, 'الإيميل مكتوب وجاهز: اضغطوا هنا'], 7: [33.5, 'الإيميل مكتوب وجاهز: اضغطوا هنا'], 1: [52.9, 'علّموا على اللي جاهز عندكم'], 2: [60.2, 'اللينك جاهز: اضغطوا وقدِّموا'], 3: [79.9, 'جرّبوا على أرقامكم من هنا'], 4: [97.87, 'نساعدكم في الشراء: كلمونا من هنا'], 5: [100.6, 'اللينك جاهز: اضغطوا وقدِّموا'], 6: [105.9, 'ابعتوه من هنا على واتساب'], 9: [119.4, 'اطلبوا العرض من هنا'] };
 let pointed = null;
 function point(t) { const p = POINT[state.step], on = !!p && t >= p[0]; if (t < 0) pointed = null; if (on === pointed) return; pointed = on; if (on) $('cueT').textContent = p[1]; $('cue').classList.toggle('on', on); all('.act').forEach(e => e.classList.toggle('pulse', on && !e.hidden)) }
 
@@ -560,10 +560,10 @@ document.addEventListener('keydown', e => { if ($('hi') || e.target.closest('inp
 
 // her voice: one file per screen, cut from the boat film. It plays, stops, and waits for the next button.
 // SEG = the seconds of the film that belong to a screen. CUES = [second of the film, which lines light up until the next mark]
-const SEG = {"0":[0.5,6.98],"8":[7.42,26.64],"7":[29.3,49.53],"1":[49.93,56.4],"2":[56.8,70.78],"3":[71.17,83.28],"4":[83.67,95.15],"5":[95.55,103.83],"6":[104.22,110.02],"9":[111.28,123.05]},
-  CUES = {"0":[],"8":[[12.49,".li li:nth-child(1)"],[16.27,".li li:nth-child(2)"],[18.61,".li li:nth-child(3),.c2"],[23.7,".c3"],[26.04,""]],"7":[[31.05,".c7"],[33.45,".li li:nth-child(1)"],[35.1,".li li:nth-child(2)"],[39.33,".we"],[43.15,".we,.w1"],[44.18,".we,.w2"],[45.56,".c8"],[48.59,""]],"1":[[52.88,"#ck button:nth-child(1)"],[55.45,""]],"2":[[60.17,".li li:nth-child(1)"],[61.88,".li li:nth-child(3)"],[65.7,".li li:nth-child(4)"],[67.35,".no"],[70.31,""]],"3":[[73.94,".li li:nth-child(1)"],[75.97,".li li:nth-child(2)"],[79.95,".li li:nth-child(3)"],[82.97,""]],"4":[[86.33,".c4"],[87.7,".li li:nth-child(1)"],[92.22,".c5"],[94.62,""]],"5":[[98.46,".li li:nth-child(1)"],[100.67,".li li:nth-child(3)"],[102.4,""]],"6":[[105.92,".c6"],[107.94,""],[109.31,""]],"9":[[118.81,".li li:nth-child(1)"],[119.47,".li li:nth-child(2)"],[121.28,".li li:nth-child(3)"],[122.3,""]]};
+const SEG = {"0":[0.5,6.98],"8":[7.42,26.64],"7":[29.3,49.53],"1":[49.93,56.4],"2":[56.8,70.78],"3":[71.17,83.28],"4":[83.67,102.2],"5":[95.55,103.83],"6":[104.22,110.02],"9":[111.28,136.08]},
+  CUES = {"0":[],"8":[[12.49,".li li:nth-child(1)"],[16.27,".li li:nth-child(2)"],[18.61,".li li:nth-child(3),.c2"],[23.7,".c3"],[26.04,""]],"7":[[31.05,".c7"],[33.45,".li li:nth-child(1)"],[35.1,".li li:nth-child(2)"],[39.33,".we"],[43.15,".we,.w1"],[44.18,".we,.w2"],[45.56,".c8"],[48.59,""]],"1":[[52.88,"#ck button:nth-child(1)"],[55.45,""]],"2":[[60.17,".li li:nth-child(1)"],[61.88,".li li:nth-child(3)"],[65.7,".li li:nth-child(4)"],[67.35,".no"],[70.31,""]],"3":[[73.94,".li li:nth-child(1)"],[75.97,".li li:nth-child(2)"],[79.95,".li li:nth-child(3)"],[82.97,""]],"4":[[86.87,".c4"],[88.23,".li li:nth-child(1)"],[93.86,".c5"],[97.37,""]],"5":[[98.46,".li li:nth-child(1)"],[100.67,".li li:nth-child(3)"],[102.4,""]],"6":[[105.92,".c6"],[107.94,""],[109.31,""]],"9":[[119.3,".li li:nth-child(1)"],[122.32,".li li:nth-child(2)"],[126.47,".li li:nth-child(3)"],[130.62,""]]};
 const FILE = n => 'voice-' + n + '.mp3', TUNE = 'music.mp3', IMG = n => n + '.webp'; let loaded = -1;
-const HOLDS = {"7": [45.2, 6.35]}, TAPS = {"0":[[8.15,"#wa"],[9.31,"#call"]],"8":[[21.59,"#mail8"],[22.91,"#mail8"]],"7":[[18.71,"#mail"],[20.03,"#mail"]],"2":[[16.41,".act[data-s=\"2\"] .btn"],[17.25,".act[data-s=\"2\"] .btn"]],"4":[[12.81,"#wa"],[13.97,".act[data-s=\"4\"] .btn"]],"5":[[9.75,".act[data-s=\"5\"] .btn"],[10.59,".act[data-s=\"5\"] .btn"]],"9":[[5.44,".act[data-s=\"9\"] .btn"],[7.53,".act[data-s=\"9\"] .btn"]]};   // [second of the film, how long it waits]; [second of her voice, the button]
+const HOLDS = {"7": [45.2, 6.35]}, TAPS = {"0":[[8.15,"#wa"],[9.31,"#call"]],"8":[[21.59,"#mail8"],[22.91,"#mail8"]],"7":[[18.71,"#mail"],[20.03,"#mail"]],"2":[[16.41,".act[data-s=\"2\"] .btn"],[17.25,".act[data-s=\"2\"] .btn"]],"4":[[16.17,"#wa"],[17.07,".act[data-s=\"4\"] .btn"]],"5":[[9.75,".act[data-s=\"5\"] .btn"],[10.59,".act[data-s=\"5\"] .btn"]],"9":[[9.12,".act[data-s=\"9\"] .btn"],[21.85,"#wa"],[22.92,"#call"]]};   // [second of the film, how long it waits]; [second of her voice, the button]
 const sec = (n, u) => { const f = SEG[n][0] + u, h = HOLDS[n]; return !h || f <= h[0] ? f : Math.max(h[0], f - h[1]) };
 let tapped = null; const tap = t => { const x = (TAPS[state.step] || []).filter(x => x[0] <= t).pop() || null; if (x === tapped) return; tapped = x; all('.tap').forEach(e => e.classList.remove('tap')); void app.offsetWidth; if (x) document.querySelector(x[1])?.classList.add('tap') };
 const au = new Audio(); au.preload = 'none'; let hot = '', tick = 0;
