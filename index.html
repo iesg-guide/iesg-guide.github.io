@@ -665,12 +665,13 @@ function spin() {
 function rest(n) { if (!film.rests(n)) return; $('film').classList.remove('on'); setTimeout(() => { if (state.step !== n) return; film.rest(n); $('film').classList.add('on') }, 300) }
 // ---- the two ready emails. A mail link does nothing on a laptop that has no mail program, so a laptop is asked where to write it: Gmail, Outlook in the browser, or the program on the computer.
 // A phone opens its own mail app, and is asked only when nothing opened. In both, every part can be copied.
-// The link for a mail program stays under 2,000 characters, so it takes the centre's shorter name: Chrome and Edge on Windows drop longer mail links without a word
+// A mark after the last sign of a line keeps it on the left of the Arabic, also where the mail program writes from left to right.
+// The link for a mail program stays under 2,048 characters, so it takes the centre's shorter name: Chrome and Edge on Windows drop longer mail links without a word
 const SUB = { [PASS]: 'طلب كلمة المرور: قرار الهيئة رقم 36 لسنة 2026', [HOLD]: 'بيانات مجموعة: قرار الهيئة رقم 36 لسنة 2026' };
 const DEAR = 'السادة المركز الإقليمي للتمويل المستدام وأسواق الكربون،\nتحية طيبة وبعد،\n\n', BYE = '\n\nوتفضلوا بقبول فائق الاحترام';
 const TEXT = { [PASS]: 'برجاء موافاتنا بكلمة المرور لتقديم نموذجي القرار رقم 36 لسنة 2026: التقرير السنوي، وإخطار إعدام الشهادات.\n\nاسم الشركة: \nالبريد الإلكتروني للشركة: \nاسم مسؤول التواصل: \nالمسمى الوظيفي: \nالبريد الإلكتروني لمسؤول التواصل: \nرقم التواصل: ',
-  [HOLD]: 'نرسل لكم بيانات مجموعتنا، وفقًا لتعميم الهيئة:\n\nالشركة القابضة: \nإجمالي بصمتها الكربونية (طن): \n\nالشركات التابعة الخاضعة للقرار، وإجمالي بصمة كل شركة (طن):\n1. \n2. \n3. \n\nبرجاء إفادتنا بطريقة شراء الشهادات.\n\nالمسؤول عن الملف: \nرقم التواصل: ' };
-const enc = encodeURIComponent, body = n => DEAR + TEXT[n] + BYE, link = (n, short) => 'mailto:' + BOX + '?subject=' + enc(SUB[n]) + '&body=' + enc((short ? body(n).replace(' وأسواق الكربون', '') : body(n)).replace(/\n/g, '\r\n'));
+  [HOLD]: 'نرسل لكم بيانات مجموعتنا وفقًا لتعميم الهيئة:\n\nالشركة القابضة: \nإجمالي بصمتها الكربونية (طن): \n\nالشركات التابعة الخاضعة للقرار، وإجمالي بصمة كل شركة (طن):\n1. \n2. \n3. \n\nبرجاء إفادتنا بطريقة شراء الشهادات.\n\nمسؤول التواصل ورقمه: ' };
+const enc = encodeURIComponent, body = n => (DEAR + TEXT[n] + BYE).replace(/(\D[:،.])( ?)(?=\n|$)/g, '$1\u200f$2'), link = (n, short) => 'mailto:' + BOX + '?subject=' + enc(SUB[n]) + '&body=' + enc((short ? body(n).replace(' وأسواق الكربون', '').replace('نموذجي القرار رقم 36 لسنة 2026:', 'النموذجين:') : body(n)).replace(/\n/g, '\r\n'));
 const LAPTOP = matchMedia('(hover:hover) and (pointer:fine)'), hush = () => { if (!au.paused) { au.pause(); voice('say') } };
 async function copy(b, text, long) {
   let ok = true; try { await navigator.clipboard.writeText(text) } catch (e) { const t = el('textarea', text); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove() }
